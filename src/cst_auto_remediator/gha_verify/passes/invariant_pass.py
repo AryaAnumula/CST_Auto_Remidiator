@@ -48,11 +48,39 @@ def run_stages_1_to_7(yaml_str: str) -> str:
 def get_mutated_paths(context: VerificationContext) -> set[tuple[str, ...]]:
     """Determine the hierarchical paths of mutated steps from the planner."""
     mutated = set()
-    from cst_auto_remediator.gha_verify.utils import get_mutated_step_indices
+    from cst_auto_remediator.gha_verify.utils import get_mutated_step_indices, find_entry_value, to_primitive
+    from cst_auto_remediator.gha_semantic.builder import build_semantic_model
     mutated_indices = get_mutated_step_indices(context)
+    
+    orig_sem = context.original_semantic or build_semantic_model(context.original_cst)
+    rem_sem = context.remediated_semantic
+    if rem_sem is None:
+        try:
+            from cst_auto_remediator.yaml_cst.parser import parse_yaml
+            from cst_auto_remediator.yaml_cst.builder import build_cst
+            doc, meta = parse_yaml(context.remediated_yaml.encode("utf-8"))
+            rem_cst = build_cst(doc, meta)
+            rem_sem = build_semantic_model(rem_cst)
+        except Exception:
+            pass
+
     for job_id, idx in mutated_indices:
         mutated.add(("jobs", job_id, "steps", str(idx), "run"))
-        mutated.add(("jobs", job_id, "steps", str(idx), "env"))
+        
+        # Check if env was actually added/modified
+        env_modified = True
+        if orig_sem and rem_sem and orig_sem.workflow and rem_sem.workflow:
+            oj = orig_sem.workflow.jobs.get(job_id)
+            rj = rem_sem.workflow.jobs.get(job_id)
+            if oj and rj and idx < len(oj.steps) and idx < len(rj.steps):
+                env_orig = to_primitive(find_entry_value(oj.steps[idx].node, "env"))
+                env_rem = to_primitive(find_entry_value(rj.steps[idx].node, "env"))
+                if env_orig == env_rem:
+                    env_modified = False
+        
+        if env_modified:
+            mutated.add(("jobs", job_id, "steps", str(idx), "env"))
+            
     return mutated
 
 

@@ -83,41 +83,50 @@ def classify_env_variable(var_name: str, scope: ScopeMetadata | None) -> TrustLe
     If the variable matches a declared env key, check if its value contains
     any untrusted expression. If so, propagate the UNTRUSTED status (taint tracking).
     """
-    if scope is None or var_name not in scope.env:
-        return TrustLevel.UNKNOWN
+    current_scope = scope
+    while current_scope is not None:
+        matched_key = None
+        for key in current_scope.env:
+            if key.upper() == var_name.upper():
+                matched_key = key
+                break
 
-    val_node = scope.env[var_name]
-    val_text = val_node.value
-    if not isinstance(val_text, str):
-        return TrustLevel.TRUSTED  # Literal non-string is safe
+        if matched_key is not None:
+            val_node = current_scope.env[matched_key]
+            val_text = val_node.value
+            if not isinstance(val_text, str):
+                return TrustLevel.TRUSTED  # Literal non-string is safe
 
-    # Recursively check expression sites inside the variable declaration
-    from cst_auto_remediator.gha_semantic.scanner import extract_expression_sites
-    sites = extract_expression_sites(val_node)
-    if not sites:
-        return TrustLevel.TRUSTED  # Static string is safe
+            # Recursively check expression sites inside the variable declaration
+            from cst_auto_remediator.gha_semantic.scanner import extract_expression_sites
+            sites = extract_expression_sites(val_node)
+            if not sites:
+                return TrustLevel.TRUSTED  # Static string is safe
 
-    # Classify nested sites
-    untrusted_found = False
-    unknown_found = False
-    for site in sites:
-        sub_paths = extract_paths(site.expression_body)
-        for p in sub_paths:
-            p_norm = normalize_path(p)
-            # Avoid infinite recursion if env.A references env.A (should not occur in valid yaml)
-            if p_norm.startswith("env.") and p_norm[4:] == var_name:
-                continue
-            sub_trust, _ = classify_single_path(p_norm, scope.parent_scope)
-            if sub_trust is TrustLevel.UNTRUSTED or sub_trust is TrustLevel.MIXED:
-                untrusted_found = True
-            elif sub_trust is TrustLevel.UNKNOWN:
-                unknown_found = True
+            # Classify nested sites
+            untrusted_found = False
+            unknown_found = False
+            for site in sites:
+                sub_paths = extract_paths(site.expression_body)
+                for p in sub_paths:
+                    p_norm = normalize_path(p)
+                    # Avoid infinite recursion if env.A references env.A (should not occur in valid yaml)
+                    if p_norm.startswith("env.") and p_norm[4:].upper() == var_name.upper():
+                        continue
+                    sub_trust, _ = classify_single_path(p_norm, current_scope.parent_scope)
+                    if sub_trust is TrustLevel.UNTRUSTED or sub_trust is TrustLevel.MIXED:
+                        untrusted_found = True
+                    elif sub_trust is TrustLevel.UNKNOWN:
+                        unknown_found = True
 
-    if untrusted_found:
-        return TrustLevel.UNTRUSTED
-    if unknown_found:
-        return TrustLevel.UNKNOWN
-    return TrustLevel.TRUSTED
+            if untrusted_found:
+                return TrustLevel.UNTRUSTED
+            if unknown_found:
+                return TrustLevel.UNKNOWN
+            return TrustLevel.TRUSTED
+        current_scope = current_scope.parent_scope
+
+    return TrustLevel.UNKNOWN
 
 
 def classify_expression(expr_body: str, scope: ScopeMetadata | None) -> tuple[TrustLevel, SourceKind]:

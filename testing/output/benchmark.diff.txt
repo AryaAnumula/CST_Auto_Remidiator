@@ -1,0 +1,181 @@
+--- C:\CST\testing\inputs\benchmark.yml
+
++++ C:\CST\testing\output\benchmark.output.yml
+
+@@ -29,90 +29,126 @@
+
+       ####################################################################
+ 
+       - name: Echo issue title
+-        run: echo "${{ github.event.issue.title }}"
++        env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: echo "$ISSUE_TITLE"
+ 
+       - name: Print issue title
+-        run: printf '%s\n' "${{ github.event.issue.title }}"
++        env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: printf '%s\n' "$ISSUE_TITLE"
+ 
+       - name: Grep issue title
+-        run: printf '%s\n' "${{ github.event.issue.title }}" | grep "bug"
++        env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: printf '%s\n' "$ISSUE_TITLE" | grep "bug"
+ 
+       - name: Sed issue title
+-        run: printf '%s\n' "${{ github.event.issue.title }}" | sed 's/BUG/bug/g'
++        env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: printf '%s\n' "$ISSUE_TITLE" | sed 's/BUG/bug/g'
+ 
+       - name: Python issue title
+-        run: python process.py "${{ github.event.issue.title }}"
++        env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: python process.py "$ISSUE_TITLE"
+ 
+       ####################################################################
+       # ISSUE BODY
+       ####################################################################
+ 
+       - name: Echo issue body
+-        run: echo "${{ github.event.issue.body }}"
++        env:
++          ISSUE_BODY: ${{ github.event.issue.body }}
++        run: echo "$ISSUE_BODY"
+ 
+       - name: Save issue body
+-        run: printf '%s\n' "${{ github.event.issue.body }}" > issue.txt
++        env:
++          ISSUE_BODY: ${{ github.event.issue.body }}
++        run: printf '%s\n' "$ISSUE_BODY" > issue.txt
+ 
+       ####################################################################
+       # COMMENT BODY
+       ####################################################################
+ 
+       - name: Echo comment
+-        run: echo "${{ github.event.comment.body }}"
++        env:
++          COMMENT_BODY: ${{ github.event.comment.body }}
++        run: echo "$COMMENT_BODY"
+ 
+       - name: Comment lint
+-        run: printf '%s\n' "${{ github.event.comment.body }}" | grep TODO
++        env:
++          COMMENT_BODY: ${{ github.event.comment.body }}
++        run: printf '%s\n' "$COMMENT_BODY" | grep TODO
+ 
+       ####################################################################
+       # PR TITLE
+       ####################################################################
+ 
+       - name: Commitlint
+-        run: printf '%s\n' "${{ github.event.pull_request.title }}" | npx commitlint
++        env:
++          PULL_REQUEST_TITLE: ${{ github.event.pull_request.title }}
++        run: printf '%s\n' "$PULL_REQUEST_TITLE" | npx commitlint
+ 
+       - name: Echo PR title
+-        run: echo "${{ github.event.pull_request.title }}"
++        env:
++          PULL_REQUEST_TITLE: ${{ github.event.pull_request.title }}
++        run: echo "$PULL_REQUEST_TITLE"
+ 
+       - name: Python PR title
+-        run: python update.py "${{ github.event.pull_request.title }}"
++        env:
++          PULL_REQUEST_TITLE: ${{ github.event.pull_request.title }}
++        run: python update.py "$PULL_REQUEST_TITLE"
+ 
+       ####################################################################
+       # PR BODY
+       ####################################################################
+ 
+       - name: Echo PR body
+-        run: echo "${{ github.event.pull_request.body }}"
++        env:
++          PULL_REQUEST_BODY: ${{ github.event.pull_request.body }}
++        run: echo "$PULL_REQUEST_BODY"
+ 
+       - name: Save PR body
+-        run: printf '%s\n' "${{ github.event.pull_request.body }}" > pr_body.txt
++        env:
++          PULL_REQUEST_BODY: ${{ github.event.pull_request.body }}
++        run: printf '%s\n' "$PULL_REQUEST_BODY" > pr_body.txt
+ 
+       ####################################################################
+       # REVIEW BODY
+       ####################################################################
+ 
+       - name: Review body
+-        run: echo "${{ github.event.review.body }}"
++        env:
++          REVIEW_BODY: ${{ github.event.review.body }}
++        run: echo "$REVIEW_BODY"
+ 
+       ####################################################################
+       # REVIEW COMMENT
+       ####################################################################
+ 
+       - name: Review comment
+-        run: printf '%s\n' "${{ github.event.review_comment.body }}"
++        env:
++          REVIEW_COMMENT_BODY: ${{ github.event.review_comment.body }}
++        run: printf '%s\n' "$REVIEW_COMMENT_BODY"
+ 
+       ####################################################################
+       # HEAD COMMIT MESSAGE
+       ####################################################################
+ 
+       - name: Commit message
+-        run: echo "${{ github.event.head_commit.message }}"
++        env:
++          HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
++        run: echo "$HEAD_COMMIT_MESSAGE"
+ 
+       ####################################################################
+       # WORKFLOW INPUT
+       ####################################################################
+ 
+       - name: Dispatch input
+-        run: printf '%s\n' "${{ github.event.inputs.custom_message }}"
++        env:
++          INPUTS_CUSTOM_MESSAGE: ${{ github.event.inputs.custom_message }}
++        run: printf '%s\n' "$INPUTS_CUSTOM_MESSAGE"
+ 
+       ####################################################################
+       # MULTIPLE EXPRESSIONS
+@@ -129,17 +165,25 @@
+
+       ####################################################################
+ 
+       - name: Pipeline
+-        run: printf '%s\n' "${{ github.event.pull_request.title }}" | tr '[:upper:]' '[:lower:]'
++        env:
++          PULL_REQUEST_TITLE: ${{ github.event.pull_request.title }}
++        run: printf '%s\n' "$PULL_REQUEST_TITLE" | tr '[:upper:]' '[:lower:]'
+ 
+       - name: Double pipeline
+-        run: printf '%s\n' "${{ github.event.issue.title }}" | sed 's/ /-/g' | grep bug
++        env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: printf '%s\n' "$ISSUE_TITLE" | sed 's/ /-/g' | grep bug
+ 
+       ####################################################################
+       # REDIRECTION
+       ####################################################################
+ 
+       - name: Redirect
+-        run: echo "${{ github.event.issue.title }}" > title.txt
++        env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: echo "$ISSUE_TITLE" > title.txt
+ 
+       - name: Append
+-        run: echo "${{ github.event.comment.body }}" >> comments.txt
++        env:
++          COMMENT_BODY: ${{ github.event.comment.body }}
++        run: echo "$COMMENT_BODY" >> comments.txt

@@ -1,0 +1,24 @@
+name: Block Scalar Styles Workflow
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Style 1 (pipe)
+        run: |
+          echo "Line 1"
+      - name: Style 2 (greater)
+        run: >
+          echo "Line 2"
+      - name: Style 3 (pipe minus)
+        run: |-
+          echo "Line 3"
+      - name: Style 4 (greater minus)
+        run: >-
+          echo "Line 4"
+      - name: Style 5 (pipe plus)
+        run: |+
+          echo "Line 5"
+      - name: Style 6 (greater plus)
+        run: >+
+          echo "Line 6"

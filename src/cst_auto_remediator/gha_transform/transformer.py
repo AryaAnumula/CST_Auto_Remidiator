@@ -120,9 +120,12 @@ class CSTTransformer:
             if isinstance(entry.key, YamlScalar) and entry.key.value == "env":
                 if not isinstance(entry.value, YamlMapping):
                     raise Stage6InvariantError("step env entry must be a mapping for transformation")
-                new_env_entries = list(entry.value.entries)
-                new_env_entries.extend(_make_env_entry(env) for env in mutation.env_entries)
-                entries.append(entry.with_value(entry.value.with_entries(new_env_entries)))
+                if mutation.env_entries:
+                    new_env_entries = list(entry.value.entries)
+                    new_env_entries.extend(_make_env_entry(env) for env in mutation.env_entries)
+                    entries.append(entry.with_value(entry.value.with_entries(new_env_entries)))
+                else:
+                    entries.append(entry)
                 env_inserted = True
                 continue
 

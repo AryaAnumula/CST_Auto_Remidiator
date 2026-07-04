@@ -1,0 +1,11 @@
+name: Unsupported Shell Workflow
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - name: Test shell
+        run: echo "UNSUPPORTED_SHELL: PowerShell on Linux is not allowed."

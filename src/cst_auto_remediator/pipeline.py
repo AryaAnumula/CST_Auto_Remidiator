@@ -62,6 +62,118 @@ def semantic_verify(patched_yaml: str, patched_steps: set[tuple[str, int]]) -> b
         return False
 
 
+def _to_absolute_offsets(
+    original_text: str,
+    span: Any,
+    relative_start: int,
+    relative_end: int,
+    style_obj: Any = None,
+) -> tuple[int, int]:
+    if span is None:
+        return relative_start, relative_end
+        
+    # Normalize original_text to LF newlines to match index offsets cleanly
+    lf_text = original_text.replace("\r\n", "\n")
+    lines = lf_text.splitlines(keepends=True)
+    
+    if span.line >= len(lines):
+        return relative_start, relative_end
+        
+    # Determine the style of the scalar
+    style = ""
+    if hasattr(style_obj, "style"):
+        style = style_obj.style
+    elif isinstance(style_obj, str):
+        style = style_obj
+        
+    is_block = style in ("LITERAL", "FOLDED", "block")
+    
+    if not is_block:
+        # Non-block (plain or quoted) scalar mapping
+        offset = 0
+        for i in range(span.line):
+            offset += len(lines[i])
+            
+        start_token_offset = offset + span.column
+        
+        from ruamel.yaml.scalarstring import SingleQuotedScalarString, DoubleQuotedScalarString
+        is_quoted = isinstance(style_obj, (SingleQuotedScalarString, DoubleQuotedScalarString))
+        if not is_quoted and hasattr(style_obj, "style"):
+            is_quoted = style_obj.style in ("SINGLE_QUOTED", "DOUBLE_QUOTED")
+            
+        if is_quoted:
+            abs_start = start_token_offset + 1 + relative_start
+        else:
+            abs_start = start_token_offset + relative_start
+        abs_end = abs_start + (relative_end - relative_start)
+        return abs_start, abs_end
+        
+    # Block scalar mapping
+    # Locate block indentation level by scanning subsequent non-empty lines
+    start_line_idx = span.line
+    indent = None
+    for i in range(start_line_idx + 1, len(lines)):
+        line_text = lines[i]
+        stripped = line_text.lstrip()
+        if stripped and not stripped.startswith('#'):
+            indent = len(line_text) - len(stripped)
+            break
+            
+    if indent is None:
+        indent = span.column + 2
+        
+    # Compute character start offsets for each line in lf_text
+    line_starts = []
+    curr = 0
+    for l in lines:
+        line_starts.append(curr)
+        curr += len(l)
+        
+    # Trace the characters in parsed scalar to map relative indices to absolute offsets
+    parsed_idx = 0
+    mapped_abs_start = None
+    mapped_abs_end = None
+    
+    orig_line_idx = start_line_idx + 1
+    
+    while orig_line_idx < len(lines):
+        orig_line_text = lines[orig_line_idx]
+        stripped = orig_line_text.strip()
+        
+        if not stripped:
+            # Empty or whitespace-only line maps to a single '\n' in parsed text
+            if parsed_idx == relative_start:
+                mapped_abs_start = line_starts[orig_line_idx]
+            parsed_idx += 1
+            if parsed_idx == relative_end:
+                mapped_abs_end = line_starts[orig_line_idx] + len(orig_line_text)
+                break
+            orig_line_idx += 1
+            continue
+            
+        # Normal line: indentation spaces are stripped, content length is mapped
+        content_len = len(orig_line_text) - indent
+        
+        if mapped_abs_start is None and parsed_idx <= relative_start < parsed_idx + content_len:
+            offset_in_content = relative_start - parsed_idx
+            mapped_abs_start = line_starts[orig_line_idx] + indent + offset_in_content
+            
+        if mapped_abs_end is None and parsed_idx <= relative_end <= parsed_idx + content_len:
+            offset_in_content = relative_end - parsed_idx
+            mapped_abs_end = line_starts[orig_line_idx] + indent + offset_in_content
+            break
+            
+        parsed_idx += content_len
+        orig_line_idx += 1
+        
+    if mapped_abs_start is None:
+        mapped_abs_start = relative_start
+    if mapped_abs_end is None:
+        mapped_abs_end = relative_end
+        
+    return mapped_abs_start, mapped_abs_end
+
+
 def remediate_file(
     path: str | Path,
     *,
@@ -77,13 +189,16 @@ def remediate_file(
     ingest_result = ingest(file_path)
 
     if isinstance(ingest_result, IngestFailure):
-        return None, [
+        report = [
             ReportEntry(
                 file=_report_file_path(file_path),
                 action=Action.BAILED,
                 reason=ingest_result.reason,
             ).to_dict()
         ]
+        if return_context:
+            return None, report, None
+        return None, report
 
     document = ingest_result.document
     metadata = ingest_result.metadata
@@ -253,7 +368,7 @@ def remediate_file(
         if step_map is None:
             continue
         if is_step_already_remediated(step_map, env_site):
-            report_entries.append({
+            entry_dict = {
                 "file": _report_file_path(file_path),
                 "job_id": env_site.job_id,
                 "step": env_site.step_index,
@@ -266,7 +381,12 @@ def remediate_file(
                 "scalar_type": env_site.scalar_type.value,
                 "start_offset": env_site.start_offset,
                 "end_offset": env_site.end_offset,
-            })
+            }
+            if return_context:
+                abs_start, abs_end = _to_absolute_offsets(original_text, env_site.span, env_site.start_offset, env_site.end_offset, env_site.run_value)
+                entry_dict["startOffset"] = abs_start
+                entry_dict["endOffset"] = abs_end
+            report_entries.append(entry_dict)
 
     # 2. Add run expressions to the report
     remediated_names = {}
@@ -320,7 +440,7 @@ def remediate_file(
                 style = step.run_command.command.style if step.run_command else "PLAIN"
                 scalar_type = "block" if style in ("LITERAL", "FOLDED") else "plain"
 
-                report_entries.append({
+                entry_dict = {
                     "file": _report_file_path(file_path),
                     "job_id": job_id,
                     "step": step.step_index,
@@ -333,7 +453,12 @@ def remediate_file(
                     "scalar_type": scalar_type,
                     "start_offset": expr.start_offset,
                     "end_offset": expr.end_offset,
-                })
+                }
+                if return_context:
+                    abs_start, abs_end = _to_absolute_offsets(original_text, expr.node.span, expr.start_offset, expr.end_offset, step.run_command.command if step.run_command else None)
+                    entry_dict["startOffset"] = abs_start
+                    entry_dict["endOffset"] = abs_end
+                report_entries.append(entry_dict)
 
     if return_context:
         try:

@@ -79,6 +79,7 @@ class ExpressionSite:
     start_offset: int
     end_offset: int
     run_value: str
+    span: Any = None
 
 
 @dataclass

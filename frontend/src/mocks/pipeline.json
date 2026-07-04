@@ -1,0 +1,104 @@
+{
+  "success": true,
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Ingest & Parse",
+      "status": "COMPLETED",
+      "duration_ms": 14,
+      "reason": null,
+      "logs": [
+        "Ingestion success. Loaded workflow file.",
+        "Detected UTF-8 encoding. Ingestion metrics: 2.1 KB size."
+      ]
+    },
+    {
+      "stage": 2,
+      "name": "Concrete Syntax Tree",
+      "status": "COMPLETED",
+      "duration_ms": 28,
+      "reason": null,
+      "logs": [
+        "Constructing lossless concrete syntax tree...",
+        "Mapped map nodes, sequence lists, and scalar styles.",
+        "CST built with 1,452 nodes. All comment layouts preserved."
+      ]
+    },
+    {
+      "stage": 3,
+      "name": "Semantic Reconstruction",
+      "status": "COMPLETED",
+      "duration_ms": 42,
+      "reason": null,
+      "logs": [
+        "Walking syntax tree to resolve GHA concepts...",
+        "Found 3 jobs, 5 steps, and 7 expressions.",
+        "GHA syntax check: 0 structural errors."
+      ]
+    },
+    {
+      "stage": 4,
+      "name": "Metadata Resolution",
+      "status": "COMPLETED",
+      "duration_ms": 18,
+      "reason": null,
+      "logs": [
+        "Resolving position spans, step scopes, and shells...",
+        "Default shell resolved as bash.",
+        "No scoping conflicts detected."
+      ]
+    },
+    {
+      "stage": 5,
+      "name": "Security Analysis",
+      "status": "COMPLETED",
+      "duration_ms": 22,
+      "reason": "VULNERABILITIES_DETECTED",
+      "logs": [
+        "Initiating recursive taint propagation checks...",
+        "Classification: github.event.pull_request.title is UNTRUSTED.",
+        "Vulnerability found: step 2 of job pr-convco-title-check reaches bash run execution sink.",
+        "Bailout path found: Job 'dismiss-stale-pr-reviews' step 1 uses block scalar (BLOCK_SCALAR_OUT_OF_SCOPE)."
+      ]
+    },
+    {
+      "stage": 6,
+      "name": "Copy-on-Write Transformation",
+      "status": "COMPLETED",
+      "duration_ms": 31,
+      "reason": "MUTATIONS_PLANNED",
+      "logs": [
+        "Planning variable name GITHUB_EVENT_PR_TITLE for untrusted site.",
+        "Applying Copy-on-Write subtree replacement for modified step node.",
+        "Sibling node identities preserved (Structural Sharing)."
+      ]
+    },
+    {
+      "stage": 7,
+      "name": "Serializer",
+      "status": "COMPLETED",
+      "duration_ms": 25,
+      "reason": null,
+      "logs": [
+        "Synchronizing mutated nodes back to ruamel root map...",
+        "Formatting preservation check passed. Output bytes written."
+      ]
+    },
+    {
+      "stage": 8,
+      "name": "Verification & Certification",
+      "status": "COMPLETED",
+      "duration_ms": 15,
+      "reason": "CERTIFIED",
+      "logs": [
+        "Executing Stage 8 post-serialization check passes...",
+        "SyntaxPass (Parse check) -> PASS",
+        "SemanticPass (Settings isomorphic) -> PASS",
+        "FormatPass (Whitespace & comments preservation) -> PASS",
+        "SecurityPass (Remediation safety) -> PASS",
+        "InvariantPass (Idempotency check) -> PASS",
+        "Verification report certified."
+      ]
+    }
+  ]
+}

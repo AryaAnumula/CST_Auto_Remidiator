@@ -44,6 +44,7 @@ def _collect_sites_from_text(
     step_id: str | None,
     text: str,
     scalar: ScalarType,
+    span: Any = None,
 ) -> list[ExpressionSite]:
     sites: list[ExpressionSite] = []
     for expr_text, start, end in find_expressions(text):
@@ -60,6 +61,7 @@ def _collect_sites_from_text(
                 start_offset=start,
                 end_offset=end,
                 run_value=text,
+                span=span,
             )
         )
     return sites
@@ -92,6 +94,17 @@ def traverse_jobs(document: object) -> list[ExpressionSite]:
             step_id = step.get("id")
             step_id_str = str(step_id) if step_id is not None else None
 
+            run_span = None
+            step_lc = getattr(step, "lc", None)
+            if step_lc is not None:
+                try:
+                    res = step_lc.value("run")
+                    if res is not None:
+                        from cst_auto_remediator.yaml_cst.nodes import SourceSpan
+                        run_span = SourceSpan(res[0], res[1])
+                except Exception:
+                    pass
+
             sites.extend(
                 _collect_sites_from_text(
                     job_id=str(job_id),
@@ -99,6 +112,7 @@ def traverse_jobs(document: object) -> list[ExpressionSite]:
                     step_id=step_id_str,
                     text=run_text,
                     scalar=scalar,
+                    span=run_span,
                 )
             )
 
@@ -135,14 +149,27 @@ def traverse_env_bindings(document: object) -> list[ExpressionSite]:
             step_id = step.get("id")
             step_id_str = str(step_id) if step_id is not None else None
 
-            for _env_key, env_value in env.items():
+            env_lc = getattr(env, "lc", None)
+            for env_key, env_value in env.items():
                 env_text = _string_value(env_value)
+                
+                env_span = None
+                if env_lc is not None:
+                    try:
+                        res = env_lc.value(env_key)
+                        if res is not None:
+                            from cst_auto_remediator.yaml_cst.nodes import SourceSpan
+                            env_span = SourceSpan(res[0], res[1])
+                    except Exception:
+                        pass
+
                 for site in _collect_sites_from_text(
                     job_id=str(job_id),
                     step_index=step_index,
                     step_id=step_id_str,
                     text=env_text,
                     scalar=ScalarType.PLAIN,
+                    span=env_span,
                 ):
                     if site.classification is Classification.UNTRUSTED:
                         sites.append(site)

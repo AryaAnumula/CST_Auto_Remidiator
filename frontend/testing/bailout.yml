@@ -1,0 +1,10 @@
+name: Block Scalar Bailout Workflow
+on: [issues]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Multi-line run with injection risk
+        run: |
+          echo "Updating issue stats..."
+          echo "${{ github.event.issue.body }}"

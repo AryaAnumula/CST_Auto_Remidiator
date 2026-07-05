@@ -222,7 +222,7 @@ def remediate_file(
     analysis = analyze_workflow(semantic.workflow, wrapper)
 
     # Replicate legacy overrides for backward compatibility in the public API
-    pending_env_names: dict[tuple[str, int], set[str]] = {}
+    pending_env_names: dict[tuple[str, int], dict[str, str]] = {}
     jobs = document.get("jobs", {})
 
     for job_id, job_node in semantic.workflow.jobs.items():
@@ -275,13 +275,14 @@ def remediate_file(
                         continue
 
                     # 3. Generated Name Collision detection
-                    used = pending_env_names.setdefault(step_key, set())
+                    used = pending_env_names.setdefault(step_key, {})
                     if env_name.upper() in used:
-                        object.__setattr__(classif, "decision", AnalysisDecision.BAILOUT)
-                        object.__setattr__(classif, "bailout_reason", ReasonCode.GENERATED_NAME_COLLISION)
-                        continue
-
-                    used.add(env_name.upper())
+                        if used[env_name.upper()] != expr.expression_text:
+                            object.__setattr__(classif, "decision", AnalysisDecision.BAILOUT)
+                            object.__setattr__(classif, "bailout_reason", ReasonCode.GENERATED_NAME_COLLISION)
+                            continue
+                    else:
+                        used[env_name.upper()] = expr.expression_text
 
     # Step-level bailing check: if any expression in a step is BAILED, we bail on the entire step
     for job_id, job_node in semantic.workflow.jobs.items():

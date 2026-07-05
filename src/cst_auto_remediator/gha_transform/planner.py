@@ -111,7 +111,16 @@ class MutationPlanner:
             from cst_auto_remediator.validate import env_var_for_expression
             existing_var_name = env_var_for_expression(classification.scope, expr.expression_text)
 
-            if existing_var_name is not None:
+            # Check if we already planned a variable for this exact expression in this step
+            existing_planned = None
+            for entry in builder.env_entries:
+                if entry.expression_text == expr.expression_text:
+                    existing_planned = entry.name
+                    break
+
+            if existing_planned is not None:
+                env_var_name = existing_planned
+            elif existing_var_name is not None:
                 env_var_name = existing_var_name
             else:
                 env_var_name = gen_safe_var_name(

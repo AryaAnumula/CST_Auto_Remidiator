@@ -1,0 +1,9 @@
+name: T006_single_body
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          PULL_REQUEST_BODY: ${{ github.event.pull_request.body }}
+        run: echo "$PULL_REQUEST_BODY"

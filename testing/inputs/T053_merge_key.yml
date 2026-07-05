@@ -1,0 +1,11 @@
+name: T053_merge_key
+on: push
+
+.default_step: &default_step
+  runs-on: ubuntu-latest
+
+jobs:
+  test:
+    <<: *default_step
+    steps:
+      - run: echo "${{ github.event.issue.title }}"

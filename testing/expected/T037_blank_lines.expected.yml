@@ -1,0 +1,14 @@
+name: T037_blank_lines
+
+
+on: push
+
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: echo "$ISSUE_TITLE"

@@ -1,0 +1,8 @@
+name: T077_sh
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.event.issue.title }}"
+        shell: sh

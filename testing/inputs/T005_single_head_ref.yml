@@ -1,0 +1,7 @@
+name: T005_single_head_ref
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.head_ref }}"

@@ -1,0 +1,10 @@
+name: T024_job_env
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      PR_TITLE: ${{ github.event.pull_request.title }}
+    steps:
+      - env: {}
+        run: echo "$PR_TITLE"

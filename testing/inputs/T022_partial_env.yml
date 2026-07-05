@@ -1,0 +1,9 @@
+name: T022_partial_env
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: 'echo "Vulnerable: ${{ github.event.pull_request.title }}"'

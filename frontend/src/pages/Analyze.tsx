@@ -671,8 +671,13 @@ export const Analyze: React.FC = () => {
                     <div className="flex justify-between">
                       <span className="text-slate-500">Context Location:</span>
                       <span className="text-slate-300">
-                        Offsets {selectedDiagnostic.start_offset}:{selectedDiagnostic.end_offset} (
-                        {selectedDiagnostic.scalar_type} scalar)
+                        Offsets {selectedDiagnostic.start_offset}:{selectedDiagnostic.end_offset}{" "}
+                        {selectedDiagnostic.startOffset !== undefined && (
+                          <span className="text-slate-500">
+                            (Absolute: {selectedDiagnostic.startOffset}:{selectedDiagnostic.endOffset})
+                          </span>
+                        )}{" "}
+                        ({selectedDiagnostic.scalar_type} scalar)
                       </span>
                     </div>
                   </div>

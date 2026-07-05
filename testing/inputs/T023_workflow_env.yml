@@ -1,0 +1,12 @@
+name: T023_workflow_env
+on: push
+env:
+  PR_TITLE: ${{ github.event.pull_request.title }}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: 'echo "Workflow env is safe because it is not in run directly, but wait: run references it"'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+      - run: echo "${{ env.PR_TITLE }}"

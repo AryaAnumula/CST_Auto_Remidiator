@@ -1,0 +1,8 @@
+name: T051_anchor
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - &run_cmd
+        run: echo "${{ github.event.issue.title }}"

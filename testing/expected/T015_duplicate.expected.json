@@ -1,0 +1,34 @@
+[
+  {
+    "file": "T015_duplicate.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "BAILED",
+    "reason": "GENERATED_NAME_COLLISION",
+    "env_var_added": null,
+    "expression_text": "${{ github.event.issue.title }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "plain",
+    "start_offset": 6,
+    "end_offset": 37,
+    "startOffset": 101,
+    "endOffset": 132
+  },
+  {
+    "file": "T015_duplicate.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "BAILED",
+    "reason": "GENERATED_NAME_COLLISION",
+    "env_var_added": null,
+    "expression_text": "${{ github.event.issue.title }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "plain",
+    "start_offset": 38,
+    "end_offset": 69,
+    "startOffset": 133,
+    "endOffset": 164
+  }
+]

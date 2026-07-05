@@ -1,0 +1,14 @@
+# This is a workflow level comment
+name: T036_comments # Inline name comment
+on: push # Trigger comment
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # Step level comment
+      - name: Test step
+        # Another comment before run
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: echo "$ISSUE_TITLE"                    # Trailing comment

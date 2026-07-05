@@ -182,14 +182,80 @@ def _existing_env_keys(step: CommentedMap) -> set[str]:
     return {str(key).upper() for key in env.keys()}
 
 
-def env_var_for_expression(step: CommentedMap, expression_text: str) -> str | None:
-    """Return the env key whose value equals *expression_text*, if any."""
-    env = step.get("env")
-    if not isinstance(env, CommentedMap):
+import re
+
+def get_env_var_reference(expr_text: str) -> str | None:
+    expr_text = expr_text.strip()
+    if expr_text.startswith("${{") and expr_text.endswith("}}"):
+        expr_body = expr_text[3:-2].strip()
+    else:
+        expr_body = expr_text
+        
+    # Match env.VAR_NAME
+    if expr_body.lower().startswith("env."):
+        return expr_body[4:].strip()
+    # Match env['VAR_NAME'] or env["VAR_NAME"]
+    m = re.match(r'^env\[\s*[\'"]([\w-]+)[\'"]\s*\]$', expr_body, re.IGNORECASE)
+    if m:
+        return m.group(1).strip()
+    return None
+
+
+def env_var_for_expression(scope_or_step: Any, expression_text: str) -> str | None:
+    """
+    Return the env key whose value equals *expression_text*, or which is directly
+    referenced by *expression_text*, using case-insensitive lookup but returning
+    the original case-preserved key name. Supports lexical scopes.
+    """
+    from cst_auto_remediator.gha_metadata.nodes import ScopeMetadata
+    from ruamel.yaml.comments import CommentedMap
+    
+    if isinstance(scope_or_step, CommentedMap):
+        # Fallback to local step env mapping (legacy compatibility)
+        env = scope_or_step.get("env")
+        if not isinstance(env, CommentedMap):
+            return None
+        local_envs = [{"casing_map": {str(k).upper(): str(k) for k in env.keys()}, "env": {str(k): v for k, v in env.items()}}]
+    elif isinstance(scope_or_step, ScopeMetadata):
+        # Walk lexical scopes in order: Step -> Job -> Workflow
+        local_envs = []
+        curr = scope_or_step
+        while curr is not None:
+            if curr.parent_scope is not None:
+                local_keys = set(curr.env.keys()) - set(curr.parent_scope.env.keys())
+            else:
+                local_keys = set(curr.env.keys())
+                
+            local_dict = {k: curr.env[k] for k in local_keys}
+            casing_map = {k.upper(): k for k in local_keys}
+            local_envs.append({
+                "casing_map": casing_map,
+                "env": local_dict
+            })
+            curr = curr.parent_scope
+    else:
         return None
-    for key, value in env.items():
-        if str(value).strip() == expression_text.strip():
-            return str(key)
+
+    expression_text_clean = expression_text.strip()
+    
+    # 1. Direct env reference lookup (e.g. env.VAR_NAME)
+    ref_var = get_env_var_reference(expression_text_clean)
+    if ref_var is not None:
+        ref_var_upper = ref_var.upper()
+        for scope_data in local_envs:
+            casing_map = scope_data["casing_map"]
+            if ref_var_upper in casing_map:
+                return casing_map[ref_var_upper]
+
+    # 2. Context expression lookup (value match)
+    for scope_data in local_envs:
+        env_dict = scope_data["env"]
+        casing_map = scope_data["casing_map"]
+        for key, val_node in env_dict.items():
+            val_str = getattr(val_node, "value", val_node)
+            if str(val_str).strip() == expression_text_clean:
+                return casing_map[key.upper()]
+                
     return None
 
 

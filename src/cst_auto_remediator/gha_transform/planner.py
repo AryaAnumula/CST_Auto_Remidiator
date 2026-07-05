@@ -108,13 +108,8 @@ class MutationPlanner:
                 continue
 
             # Check if there is an existing variable in the scope that binds this exact expression
-            existing_var_name = None
-            if classification.scope and classification.scope.scope_type == "step":
-                for env_name, env_val in classification.scope.env.items():
-                    val_str = env_val.value if hasattr(env_val, "value") else str(env_val)
-                    if str(val_str).strip() == expr.expression_text.strip() or str(val_str).strip() == expr.expression_body.strip():
-                        existing_var_name = env_name
-                        break
+            from cst_auto_remediator.validate import env_var_for_expression
+            existing_var_name = env_var_for_expression(classification.scope, expr.expression_text)
 
             if existing_var_name is not None:
                 env_var_name = existing_var_name

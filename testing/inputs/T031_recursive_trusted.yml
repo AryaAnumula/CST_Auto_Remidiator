@@ -1,0 +1,10 @@
+name: T031_recursive_trusted
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          A: ${{ env.B }}
+          B: ${{ github.repository }}
+        run: echo "${{ env.A }}"

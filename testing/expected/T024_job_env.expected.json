@@ -1,0 +1,18 @@
+[
+  {
+    "file": "T024_job_env.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "PATCHED",
+    "reason": null,
+    "env_var_added": "PR_TITLE",
+    "expression_text": "${{ env.PR_TITLE }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "plain",
+    "start_offset": 6,
+    "end_offset": 25,
+    "startOffset": 163,
+    "endOffset": 182
+  }
+]

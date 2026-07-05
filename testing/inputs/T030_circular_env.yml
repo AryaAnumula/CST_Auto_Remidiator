@@ -1,0 +1,10 @@
+name: T030_circular_env
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          A: ${{ env.B }}
+          B: ${{ env.A }}
+        run: echo "${{ env.A }}"

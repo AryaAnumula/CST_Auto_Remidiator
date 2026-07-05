@@ -40,7 +40,7 @@ def extract_paths(expr_body: str) -> list[str]:
     return results
 
 
-def classify_single_path(normalized_path: str, scope: ScopeMetadata | None) -> tuple[TrustLevel, SourceKind]:
+def classify_single_path(normalized_path: str, scope: ScopeMetadata | None, visited_vars: set[str] | None = None) -> tuple[TrustLevel, SourceKind]:
     """Determine trust level and source kind for a single normalized dot-path."""
     if normalized_path.startswith("github.event.") or normalized_path.startswith("github.event["):
         return TrustLevel.UNTRUSTED, SourceKind.GITHUB_CONTEXT
@@ -71,18 +71,27 @@ def classify_single_path(normalized_path: str, scope: ScopeMetadata | None) -> t
 
     if normalized_path.startswith("env."):
         var_name = normalized_path[4:]
-        trust = classify_env_variable(var_name, scope)
+        trust = classify_env_variable(var_name, scope, visited_vars)
         return trust, SourceKind.ENVIRONMENT
 
     return TrustLevel.UNKNOWN, SourceKind.UNKNOWN
 
 
-def classify_env_variable(var_name: str, scope: ScopeMetadata | None) -> TrustLevel:
+def classify_env_variable(var_name: str, scope: ScopeMetadata | None, visited_vars: set[str] | None = None) -> TrustLevel:
     """
     Perform analytical data-flow classification on environment variables.
     If the variable matches a declared env key, check if its value contains
     any untrusted expression. If so, propagate the UNTRUSTED status (taint tracking).
     """
+    if visited_vars is None:
+        visited_vars = set()
+
+    var_key = var_name.upper()
+    if var_key in visited_vars:
+        return TrustLevel.UNKNOWN
+
+    visited_vars = visited_vars | {var_key}
+
     current_scope = scope
     while current_scope is not None:
         matched_key = None
@@ -113,7 +122,7 @@ def classify_env_variable(var_name: str, scope: ScopeMetadata | None) -> TrustLe
                     # Avoid infinite recursion if env.A references env.A (should not occur in valid yaml)
                     if p_norm.startswith("env.") and p_norm[4:].upper() == var_name.upper():
                         continue
-                    sub_trust, _ = classify_single_path(p_norm, current_scope.parent_scope)
+                    sub_trust, _ = classify_single_path(p_norm, current_scope, visited_vars)
                     if sub_trust is TrustLevel.UNTRUSTED or sub_trust is TrustLevel.MIXED:
                         untrusted_found = True
                     elif sub_trust is TrustLevel.UNKNOWN:

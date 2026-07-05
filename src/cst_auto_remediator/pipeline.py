@@ -210,7 +210,7 @@ def remediate_file(
     from cst_auto_remediator.gha_metadata.engine import MetadataWrapper
     from cst_auto_remediator.gha_analysis.analyzer import analyze_workflow
     from cst_auto_remediator.gha_analysis.nodes import AnalysisDecision
-    from cst_auto_remediator.gha_metadata.providers import PositionProvider, ExpressionProvider
+    from cst_auto_remediator.gha_metadata.providers import PositionProvider, ExpressionProvider, ScopeProvider
     from cst_auto_remediator.validate import detect_sink, env_var_for_expression, is_step_already_remediated, _existing_env_keys
 
     cst = build_cst(document, metadata)
@@ -261,7 +261,8 @@ def remediate_file(
                         continue
 
                     # If the expression is already bound in the step env, reuse it and skip name collision check
-                    existing_binding = env_var_for_expression(step_map, expr.expression_text) if step_map is not None else None
+                    scope_meta = wrapper.get(ScopeProvider, step) if wrapper is not None else None
+                    existing_binding = env_var_for_expression(scope_meta, expr.expression_text)
                     if existing_binding is not None:
                         continue
 

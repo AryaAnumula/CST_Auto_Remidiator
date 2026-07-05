@@ -1,0 +1,18 @@
+[
+  {
+    "file": "T005_single_head_ref.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "PATCHED",
+    "reason": null,
+    "env_var_added": "HEAD_REF",
+    "expression_text": "${{ github.head_ref }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "plain",
+    "start_offset": 6,
+    "end_offset": 28,
+    "startOffset": 107,
+    "endOffset": 129
+  }
+]

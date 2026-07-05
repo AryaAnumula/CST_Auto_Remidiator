@@ -1,0 +1,11 @@
+name: T026_shadowing
+on: push
+env:
+  PR_TITLE: ${{ github.repository }}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: echo "${{ env.PR_TITLE }}"

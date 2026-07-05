@@ -1,0 +1,11 @@
+name: T061_multiple_jobs
+on: push
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.event.issue.title }}"
+  second:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Safe step"

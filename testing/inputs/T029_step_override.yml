@@ -1,0 +1,13 @@
+name: T029_step_override
+on: push
+env:
+  TITLE: "workflow-level (safe)"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      TITLE: "job-level (safe)"
+    steps:
+      - env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: echo "${{ env.TITLE }}"

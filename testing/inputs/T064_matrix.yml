@@ -1,0 +1,10 @@
+name: T064_matrix
+on: push
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - run: echo "${{ github.event.issue.title }}"

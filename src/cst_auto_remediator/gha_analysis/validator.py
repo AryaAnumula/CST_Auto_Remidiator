@@ -20,8 +20,8 @@ def is_runner_supported(runner_default_shell: str) -> bool:
 
 
 def is_style_supported(style: str) -> bool:
-    """PLAIN, SINGLE_QUOTED, and DOUBLE_QUOTED are supported. Block scalars are not."""
-    return style.upper() in ("PLAIN", "SINGLE_QUOTED", "DOUBLE_QUOTED")
+    """PLAIN, SINGLE_QUOTED, DOUBLE_QUOTED, LITERAL, and FOLDED are supported."""
+    return style.upper() in ("PLAIN", "SINGLE_QUOTED", "DOUBLE_QUOTED", "LITERAL", "FOLDED")
 
 
 def is_expression_single_quoted(run_value: str, start: int, end: int) -> bool:

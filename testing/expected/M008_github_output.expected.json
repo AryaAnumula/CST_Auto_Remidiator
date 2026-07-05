@@ -1,0 +1,18 @@
+[
+  {
+    "file": "M008_github_output.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "PATCHED",
+    "reason": null,
+    "env_var_added": "PULL_REQUEST_TITLE",
+    "expression_text": "${{ github.event.pull_request.title }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "block",
+    "start_offset": 12,
+    "end_offset": 50,
+    "startOffset": 131,
+    "endOffset": 169
+  }
+]

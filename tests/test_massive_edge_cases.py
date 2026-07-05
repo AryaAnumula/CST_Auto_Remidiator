@@ -86,7 +86,7 @@ jobs:
           echo "folded"
           ${{ github.event.issue.title }}
 """,
-        True, "success", ["ANA003"]
+        True, "success", ["ANA004"]
     ),
     "literal_scalars": (
         b"""name: Literal Scalars
@@ -99,7 +99,7 @@ jobs:
           echo "literal"
           ${{ github.event.issue.title }}
 """,
-        True, "success", ["ANA003"]
+        True, "success", ["ANA004"]
     ),
     "nested_env": (
         b"""name: Nested Env

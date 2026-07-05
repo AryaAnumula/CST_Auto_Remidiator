@@ -112,12 +112,99 @@ def analyze_workflow(workflow: Any, metadata: Any) -> SecurityAnalysisResult:
                 decision = AnalysisDecision.SAFE
                 expr_diags = []
 
-                # Block Scalar check
+                # Block Scalar check and V2 multi-line bailout engine
                 style = step.run_command.command.style if step.run_command else "PLAIN"
+                is_block = style in ("LITERAL", "FOLDED")
+                block_bailout = None
+
+                if is_block:
+                    doc_meta = workflow.node.metadata if workflow.node else None
+                    if doc_meta is not None and hasattr(doc_meta, "line_ending"):
+                        line_ending = doc_meta.line_ending
+                    elif isinstance(doc_meta, dict):
+                        line_ending = doc_meta.get("line_ending", "\n")
+                    else:
+                        line_ending = "\n"
+                    from cst_auto_remediator.gha_semantic.nodes import Diagnostic
+                    
+                    if line_ending == "\r\n":
+                        block_bailout = BailoutReason.CRLF_DETECTED
+                        expr_diags.append(
+                            Diagnostic(
+                                code="B12",
+                                message="CRLF line endings detected in block scalar",
+                                span=expr.node.span,
+                                level="error"
+                            )
+                        )
+                    else:
+                        from cst_auto_remediator.gha_analysis.multiline import (
+                            BlockScalarAnalyzer,
+                            HeredocDetector,
+                            SubshellDetector,
+                            EvalDetector,
+                        )
+                        analyzer = BlockScalarAnalyzer(step.run_command.command)
+                        discovered = analyzer.discover_expressions()
+                        
+                        expr_info = None
+                        for info in discovered:
+                            if info["start_offset"] == expr.start_offset:
+                                expr_info = info
+                                break
+                                
+                        if expr_info:
+                            line_text = expr_info["line_text"]
+                            script_text = analyzer.text
+                            
+                            if HeredocDetector.is_inside_heredoc(line_text, script_text):
+                                block_bailout = BailoutReason.HEREDOC_DELIMITER
+                                expr_diags.append(
+                                    Diagnostic(
+                                        code="B01",
+                                        message=f"Expression inside heredoc: '{expr.expression_text}'",
+                                        span=expr.node.span,
+                                        level="error"
+                                    )
+                                )
+                            elif SubshellDetector.is_inside_subshell(line_text, script_text):
+                                block_bailout = BailoutReason.NESTED_SUBSHELL_MULTILINE
+                                expr_diags.append(
+                                    Diagnostic(
+                                        code="B02",
+                                        message=f"Expression inside subshell: '{expr.expression_text}'",
+                                        span=expr.node.span,
+                                        level="error"
+                                    )
+                                )
+                            elif EvalDetector.is_eval_sink(line_text, script_text):
+                                block_bailout = BailoutReason.EVAL_SINK
+                                expr_diags.append(
+                                    Diagnostic(
+                                        code="B03",
+                                        message=f"Expression inside eval/sh -c sink: '{expr.expression_text}'",
+                                        span=expr.node.span,
+                                        level="error"
+                                    )
+                                )
+                            elif style == "FOLDED" and "\n" in expr.expression_text:
+                                block_bailout = BailoutReason.FOLDED_SCALAR_AMBIGUOUS
+                                expr_diags.append(
+                                    Diagnostic(
+                                        code="B11",
+                                        message=f"Expression spans folded lines: '{expr.expression_text}'",
+                                        span=expr.node.span,
+                                        level="error"
+                                    )
+                                )
+
                 if not is_style_supported(style):
                     bailout = BailoutReason.BLOCK_SCALAR
                     decision = AnalysisDecision.BAILOUT
                     expr_diags.append(make_ana003(expr.node.span, style))
+                elif block_bailout is not None:
+                    bailout = block_bailout
+                    decision = AnalysisDecision.BAILOUT
 
                 # Unsupported Runner check
                 elif not is_runner_ok:

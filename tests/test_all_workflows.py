@@ -99,8 +99,8 @@ def test_edge_cases_general() -> None:
         elif path.name == "block_scalars.yml":
             decisions = [c.decision.name for c in analysis.expression_classifications.values()]
             diags = [d.code for d in analysis.diagnostics]
-            assert "BAILOUT" in decisions
-            assert "ANA003" in diags
+            assert "REMEDIATE" in decisions
+            assert "ANA004" in diags
 
         elif path.name == "quoted_block.yml":
             decisions = [c.decision.name for c in analysis.expression_classifications.values()]

@@ -143,7 +143,7 @@ def test_multiple_jobs_and_steps() -> None:
     assert "jobs.job2.steps.0.run.exprs.0" in result.expression_classifications
 
 
-def test_block_scalar_bailout() -> None:
+def test_block_scalar_remediation() -> None:
     content = (
         b"jobs:\n"
         b"  build:\n"
@@ -156,9 +156,58 @@ def test_block_scalar_bailout() -> None:
 
     assert result.statistics.total_expressions == 1
     classif = result.expression_classifications["jobs.build.steps.0.run.exprs.0"]
+    assert classif.decision is AnalysisDecision.REMEDIATE
+    assert classif.bailout_reason is BailoutReason.NONE
+    assert classif.diagnostics[0].code == "ANA004"
+
+
+def test_block_scalar_v2_bailouts() -> None:
+    # 1. Heredoc (B01)
+    content_heredoc = (
+        b"jobs:\n"
+        b"  build:\n"
+        b"    steps:\n"
+        b"      - run: |\n"
+        b"          cat <<EOF\n"
+        b"          ${{ github.event.issue.title }}\n"
+        b"          EOF\n"
+    )
+    workflow, wrapper = _get_resources(content_heredoc)
+    result = analyze_workflow(workflow, wrapper)
+    classif = result.expression_classifications["jobs.build.steps.0.run.exprs.0"]
     assert classif.decision is AnalysisDecision.BAILOUT
-    assert classif.bailout_reason is BailoutReason.BLOCK_SCALAR
-    assert classif.diagnostics[0].code == "ANA003"
+    assert classif.bailout_reason is BailoutReason.HEREDOC_DELIMITER
+    assert classif.diagnostics[0].code == "B01"
+
+    # 2. Multiline Subshell (B02)
+    content_subshell = (
+        b"jobs:\n"
+        b"  build:\n"
+        b"    steps:\n"
+        b"      - run: |\n"
+        b"          res=$(echo \"${{ github.event.issue.title }}\")\n"
+    )
+    workflow, wrapper = _get_resources(content_subshell)
+    result = analyze_workflow(workflow, wrapper)
+    classif = result.expression_classifications["jobs.build.steps.0.run.exprs.0"]
+    assert classif.decision is AnalysisDecision.BAILOUT
+    assert classif.bailout_reason is BailoutReason.NESTED_SUBSHELL_MULTILINE
+    assert classif.diagnostics[0].code == "B02"
+
+    # 3. Eval (B03)
+    content_eval = (
+        b"jobs:\n"
+        b"  build:\n"
+        b"    steps:\n"
+        b"      - run: |\n"
+        b"          eval \"${{ github.event.issue.title }}\"\n"
+    )
+    workflow, wrapper = _get_resources(content_eval)
+    result = analyze_workflow(workflow, wrapper)
+    classif = result.expression_classifications["jobs.build.steps.0.run.exprs.0"]
+    assert classif.decision is AnalysisDecision.BAILOUT
+    assert classif.bailout_reason is BailoutReason.EVAL_SINK
+    assert classif.diagnostics[0].code == "B03"
 
 
 def test_unsupported_shell_and_runner_bailouts() -> None:

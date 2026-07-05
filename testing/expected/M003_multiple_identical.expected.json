@@ -1,0 +1,34 @@
+[
+  {
+    "file": "M003_multiple_identical.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "BAILED",
+    "reason": "GENERATED_NAME_COLLISION",
+    "env_var_added": null,
+    "expression_text": "${{ github.event.issue.title }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "block",
+    "start_offset": 6,
+    "end_offset": 37,
+    "startOffset": 130,
+    "endOffset": 161
+  },
+  {
+    "file": "M003_multiple_identical.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "BAILED",
+    "reason": "GENERATED_NAME_COLLISION",
+    "env_var_added": null,
+    "expression_text": "${{ github.event.issue.title }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "block",
+    "start_offset": 48,
+    "end_offset": 79,
+    "startOffset": 182,
+    "endOffset": 213
+  }
+]

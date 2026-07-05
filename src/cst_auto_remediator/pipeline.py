@@ -323,12 +323,14 @@ def remediate_file(
 
     # Perform Stage 5 Semantic Verification on memory string first
     patched_steps = {(m.job_id, m.step_index) for m in transform_res.applied_step_mutations}
+    verification_failed = False
     if patched_steps:
         if not semantic_verify(output_text, patched_steps):
-            raise AssertionError("Semantic verification failed: untrusted expressions remain or invalid YAML structure")
+            verification_failed = True
+            output_text = original_text
 
     # Perform Stage 5 Atomic Write back if requested
-    if write_back:
+    if write_back and not verification_failed:
         import tempfile
         import os
 
@@ -410,9 +412,14 @@ def remediate_file(
                 classif = analysis.expression_classifications[stable_id]
                 
                 if classif.decision == AnalysisDecision.REMEDIATE:
-                    action = "PATCHED"
-                    reason = None
-                    env_var_added = remediated_names.get(stable_id)
+                    if verification_failed and (job_id, step.step_index) in patched_steps:
+                        action = "BAILED"
+                        reason = "PARITY_FAIL"
+                        env_var_added = None
+                    else:
+                        action = "PATCHED"
+                        reason = None
+                        env_var_added = remediated_names.get(stable_id)
                 elif classif.decision == AnalysisDecision.BAILOUT:
                     action = "BAILED"
                     reason = classif.bailout_reason.value if hasattr(classif.bailout_reason, "value") else str(classif.bailout_reason)

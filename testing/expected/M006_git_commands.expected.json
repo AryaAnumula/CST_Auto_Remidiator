@@ -1,0 +1,34 @@
+[
+  {
+    "file": "M006_git_commands.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "BAILED",
+    "reason": "GENERATED_NAME_COLLISION",
+    "env_var_added": null,
+    "expression_text": "${{ github.head_ref }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "block",
+    "start_offset": 18,
+    "end_offset": 40,
+    "startOffset": 136,
+    "endOffset": 158
+  },
+  {
+    "file": "M006_git_commands.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "BAILED",
+    "reason": "GENERATED_NAME_COLLISION",
+    "env_var_added": null,
+    "expression_text": "${{ github.head_ref }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "block",
+    "start_offset": 56,
+    "end_offset": 78,
+    "startOffset": 184,
+    "endOffset": 206
+  }
+]

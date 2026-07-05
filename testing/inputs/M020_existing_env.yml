@@ -1,0 +1,10 @@
+name: M020 Existing Env
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          echo "Issue: ${{ github.event.issue.title }}"

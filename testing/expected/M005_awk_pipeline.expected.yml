@@ -1,0 +1,11 @@
+name: M005 Awk Pipeline
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          PULL_REQUEST_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          body="$PULL_REQUEST_BODY"
+          echo "$body" | awk '{print $1}'

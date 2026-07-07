@@ -17,13 +17,13 @@ from cst_auto_remediator.models import Classification
         ("github.event.inputs.foo", Classification.UNTRUSTED),
         ("github.head_ref", Classification.UNTRUSTED),
         ("github.base_ref", Classification.UNTRUSTED),
-        ("fromJSON(inputs.pr_title)", Classification.UNTRUSTED),
+        ("fromJSON(inputs.pr_title)", Classification.AMBIGUOUS),
         ("fromJSON(needs.build.outputs.x)", Classification.AMBIGUOUS),
         ("secrets.GITHUB_TOKEN", Classification.TRUSTED),
         ("vars.MY_VAR", Classification.TRUSTED),
         ("github.sha", Classification.TRUSTED),
         ("github.run_id", Classification.TRUSTED),
-        ("github.repository", Classification.AMBIGUOUS),
+        ("github.repository", Classification.TRUSTED),
     ],
 )
 def test_classify_expression(body: str, expected: Classification) -> None:

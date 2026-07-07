@@ -81,9 +81,15 @@ def to_ruamel(node: YamlNode) -> Any:
         elif node.style == "DOUBLE_QUOTED":
             return DoubleQuotedScalarString(node.value)
         elif node.style == "FOLDED":
-            return FoldedScalarString(node.value)
+            val = node.value
+            if isinstance(val, str) and not val.endswith("\n"):
+                val += "\n"
+            return FoldedScalarString(val)
         elif node.style == "LITERAL":
-            return LiteralScalarString(node.value)
+            val = node.value
+            if isinstance(val, str) and not val.endswith("\n"):
+                val += "\n"
+            return LiteralScalarString(val)
         else:
             if node.value is None:
                 return None
@@ -212,7 +218,7 @@ def detect_indentation(text: str) -> tuple[int, int, int]:
                 p_stripped = p_line.lstrip()
                 if p_stripped and p_stripped.endswith(':') and not p_stripped.startswith('#'):
                     p_spaces = len(p_line) - len(p_stripped)
-                    if p_spaces < seq_spaces:
+                    if p_spaces <= seq_spaces:
                         parent_spaces = p_spaces
                         break
             if parent_spaces is not None:
@@ -226,42 +232,84 @@ def detect_indentation(text: str) -> tuple[int, int, int]:
 def restore_blank_lines(original_text: str, serialized_text: str) -> str:
     """
     Restore blank lines from original_text into serialized_text based on the
-    non-blank lines that follow them.
+    non-blank lines that follow them, using sequence alignment to handle mutations.
     """
+    import difflib
     line_ending = "\r\n" if "\r\n" in original_text else "\n"
     orig_lines = original_text.splitlines()
     ser_lines = serialized_text.splitlines()
 
-    preceding_blanks: dict[str, list[list[str]]] = {}
-
+    orig_non_blank = []
+    orig_blanks = []
     current_blanks = []
     for line in orig_lines:
         if not line.strip():
-            current_blanks.append(line)
+            current_blanks.append("")
         else:
-            key = line.strip()
-            preceding_blanks.setdefault(key, []).append(current_blanks)
+            orig_non_blank.append(line)
+            orig_blanks.append(current_blanks)
             current_blanks = []
 
-    final_lines = []
-    consumed_counts: dict[str, int] = {}
+    orig_trailing_blanks = current_blanks
 
+    ser_non_blank = []
     for line in ser_lines:
-        if not line.strip():
-            continue
+        if line.strip():
+            ser_non_blank.append(line)
 
-        key = line.strip()
-        if key in preceding_blanks:
-            idx = consumed_counts.get(key, 0)
-            if idx < len(preceding_blanks[key]):
-                blanks = preceding_blanks[key][idx]
-                final_lines.extend(blanks)
-                consumed_counts[key] = idx + 1
+    orig_stripped = [line.strip() for line in orig_non_blank]
+    ser_stripped = [line.strip() for line in ser_non_blank]
 
+    ser_preceding_blanks = [[] for _ in range(len(ser_non_blank))]
+
+    def is_similar(l1: str, l2: str) -> bool:
+        l1_clean = l1.strip()
+        l2_clean = l2.strip()
+        if not l1_clean or not l2_clean:
+            return False
+        if l1_clean == l2_clean:
+            return True
+        # Check common prefix up to space, '=', or ':'
+        prefix1 = l1_clean.split("=")[0].split(":")[0].strip()
+        prefix2 = l2_clean.split("=")[0].split(":")[0].strip()
+        if len(prefix1) >= 3 and prefix1 == prefix2:
+            return True
+        return False
+
+    i, j = 0, 0
+    while i < len(orig_stripped) and j < len(ser_stripped):
+        if is_similar(orig_stripped[i], ser_stripped[j]):
+            ser_preceding_blanks[j] = orig_blanks[i]
+            i += 1
+            j += 1
+        else:
+            matched = False
+            for w in range(1, 10):
+                if j + w < len(ser_stripped) and is_similar(orig_stripped[i], ser_stripped[j + w]):
+                    j += w
+                    ser_preceding_blanks[j] = orig_blanks[i]
+                    i += 1
+                    j += 1
+                    matched = True
+                    break
+                elif i + w < len(orig_stripped) and is_similar(orig_stripped[i + w], ser_stripped[j]):
+                    i += w
+                    ser_preceding_blanks[j] = orig_blanks[i]
+                    i += 1
+                    j += 1
+                    matched = True
+                    break
+            if not matched:
+                ser_preceding_blanks[j] = orig_blanks[i]
+                i += 1
+                j += 1
+
+    final_lines = []
+    for idx, line in enumerate(ser_non_blank):
+        final_lines.extend(ser_preceding_blanks[idx])
         final_lines.append(line)
 
-    if current_blanks:
-        final_lines.extend(current_blanks)
+    final_lines.extend(orig_trailing_blanks)
 
     return line_ending.join(final_lines) + line_ending
 
@@ -324,5 +372,9 @@ def serialize_document(
         serialized_str = serialized_str.replace("\r\n", "\n").replace("\n", "\r\n")
     else:
         serialized_str = serialized_str.replace("\r\n", "\n")
+
+    if original_text is not None and not original_text.endswith(line_ending):
+        if serialized_str.endswith(line_ending):
+            serialized_str = serialized_str[:-len(line_ending)]
 
     return serialized_str.encode(encoding)

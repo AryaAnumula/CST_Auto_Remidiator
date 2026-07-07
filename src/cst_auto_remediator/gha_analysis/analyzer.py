@@ -112,130 +112,82 @@ def analyze_workflow(workflow: Any, metadata: Any) -> SecurityAnalysisResult:
                 decision = AnalysisDecision.SAFE
                 expr_diags = []
 
-                # Block Scalar check and V2 multi-line bailout engine
+                # Block Scalar check and execution context resolution
                 style = step.run_command.command.style if step.run_command else "PLAIN"
-                is_block = style in ("LITERAL", "FOLDED")
-                block_bailout = None
+                script_text = step.run_command.command.value if step.run_command else ""
 
-                if is_block:
-                    doc_meta = workflow.node.metadata if workflow.node else None
-                    if doc_meta is not None and hasattr(doc_meta, "line_ending"):
-                        line_ending = doc_meta.line_ending
-                    elif isinstance(doc_meta, dict):
-                        line_ending = doc_meta.get("line_ending", "\n")
-                    else:
-                        line_ending = "\n"
-                    from cst_auto_remediator.gha_semantic.nodes import Diagnostic
+                from cst_auto_remediator.gha_analysis.execution_context import ExecutionContextResolver, ContextDecision
+                context_decision, context_bailout = ExecutionContextResolver.resolve_context_decision(
+                    expression_text=expr.expression_text,
+                    start_offset=expr.start_offset,
+                    end_offset=expr.end_offset,
+                    script_text=script_text,
+                    shell_meta=shell_meta,
+                    style=style,
+                    trust_level=trust,
+                )
+
+                if context_decision is ContextDecision.BAIL:
+                    decision = AnalysisDecision.BAILOUT
+                    bailout = context_bailout
                     
-                    if line_ending == "\r\n":
-                        block_bailout = BailoutReason.CRLF_DETECTED
+                    from cst_auto_remediator.gha_semantic.nodes import Diagnostic
+                    if bailout is BailoutReason.HEREDOC_DELIMITER:
                         expr_diags.append(
                             Diagnostic(
-                                code="B12",
-                                message="CRLF line endings detected in block scalar",
+                                code="B01",
+                                message=f"Expression inside heredoc: '{expr.expression_text}'",
                                 span=expr.node.span,
                                 level="error"
                             )
                         )
-                    else:
-                        from cst_auto_remediator.gha_analysis.multiline import (
-                            BlockScalarAnalyzer,
-                            HeredocDetector,
-                            SubshellDetector,
-                            EvalDetector,
+                    elif bailout is BailoutReason.NESTED_SUBSHELL_MULTILINE:
+                        expr_diags.append(
+                            Diagnostic(
+                                code="B02",
+                                message=f"Expression inside subshell: '{expr.expression_text}'",
+                                span=expr.node.span,
+                                level="error"
+                            )
                         )
-                        analyzer = BlockScalarAnalyzer(step.run_command.command)
-                        discovered = analyzer.discover_expressions()
-                        
-                        expr_info = None
-                        for info in discovered:
-                            if info["start_offset"] == expr.start_offset:
-                                expr_info = info
-                                break
-                                
-                        if expr_info:
-                            line_text = expr_info["line_text"]
-                            script_text = analyzer.text
-                            
-                            if HeredocDetector.is_inside_heredoc(line_text, script_text):
-                                block_bailout = BailoutReason.HEREDOC_DELIMITER
-                                expr_diags.append(
-                                    Diagnostic(
-                                        code="B01",
-                                        message=f"Expression inside heredoc: '{expr.expression_text}'",
-                                        span=expr.node.span,
-                                        level="error"
-                                    )
-                                )
-                            elif SubshellDetector.is_inside_subshell(line_text, script_text):
-                                block_bailout = BailoutReason.NESTED_SUBSHELL_MULTILINE
-                                expr_diags.append(
-                                    Diagnostic(
-                                        code="B02",
-                                        message=f"Expression inside subshell: '{expr.expression_text}'",
-                                        span=expr.node.span,
-                                        level="error"
-                                    )
-                                )
-                            elif EvalDetector.is_eval_sink(line_text, script_text):
-                                block_bailout = BailoutReason.EVAL_SINK
-                                expr_diags.append(
-                                    Diagnostic(
-                                        code="B03",
-                                        message=f"Expression inside eval/sh -c sink: '{expr.expression_text}'",
-                                        span=expr.node.span,
-                                        level="error"
-                                    )
-                                )
-                            elif style == "FOLDED" and "\n" in expr.expression_text:
-                                block_bailout = BailoutReason.FOLDED_SCALAR_AMBIGUOUS
-                                expr_diags.append(
-                                    Diagnostic(
-                                        code="B11",
-                                        message=f"Expression spans folded lines: '{expr.expression_text}'",
-                                        span=expr.node.span,
-                                        level="error"
-                                    )
-                                )
-
-                if not is_style_supported(style):
-                    bailout = BailoutReason.BLOCK_SCALAR
-                    decision = AnalysisDecision.BAILOUT
-                    expr_diags.append(make_ana003(expr.node.span, style))
-                elif block_bailout is not None:
-                    bailout = block_bailout
-                    decision = AnalysisDecision.BAILOUT
-
-                # Unsupported Runner check
-                elif not is_runner_ok:
-                    bailout = BailoutReason.UNSUPPORTED_RUNNER
-                    decision = AnalysisDecision.BAILOUT
-                    expr_diags.append(make_ana002(expr.node.span, shell_meta.runner_default))
-
-                # Unsupported Shell check
-                elif not is_shell_ok:
-                    bailout = BailoutReason.UNSUPPORTED_SHELL
-                    decision = AnalysisDecision.BAILOUT
-                    expr_diags.append(make_ana002(expr.node.span, shell_meta.effective_shell))
-
-                # Single Quoted expression check
-                elif is_expression_single_quoted(step.run_command.command.value, expr.start_offset, expr.end_offset):
-                    decision = AnalysisDecision.SKIP
-                    # Quoting prevents shell expansion of variables, rendering it safe in its current form but skipped
-                    expr_diags.append(make_ana005(expr.node.span, expr.expression_text))
-
-                # Risk and Trust assessment for active execution sink
-                else:
-                    if trust in (TrustLevel.UNTRUSTED, TrustLevel.MIXED):
-                        decision = AnalysisDecision.REMEDIATE
-                        expr_diags.append(make_ana004(expr.node.span, expr.expression_text))
-                    elif trust is TrustLevel.UNKNOWN:
-                        bailout = BailoutReason.UNKNOWN_SOURCE
-                        decision = AnalysisDecision.BAILOUT
+                    elif bailout is BailoutReason.EVAL_SINK:
+                        expr_diags.append(
+                            Diagnostic(
+                                code="B03",
+                                message=f"Expression inside eval/sh -c sink: '{expr.expression_text}'",
+                                span=expr.node.span,
+                                level="error"
+                            )
+                        )
+                    elif bailout is BailoutReason.FOLDED_SCALAR_AMBIGUOUS:
+                        expr_diags.append(
+                            Diagnostic(
+                                code="B11",
+                                message=f"Expression spans folded lines: '{expr.expression_text}'",
+                                span=expr.node.span,
+                                level="error"
+                            )
+                        )
+                    elif bailout is BailoutReason.UNSUPPORTED_SHELL:
+                        expr_diags.append(make_ana002(expr.node.span, shell_meta.effective_shell if shell_meta else "unknown"))
+                    elif bailout is BailoutReason.UNSUPPORTED_RUNNER:
+                        expr_diags.append(make_ana002(expr.node.span, shell_meta.runner_default if shell_meta else "unknown"))
+                    elif bailout is BailoutReason.BLOCK_SCALAR:
+                        expr_diags.append(make_ana003(expr.node.span, style))
+                    else:
                         expr_diags.append(make_ana001(expr.node.span, expr.expression_text))
+                        
+                elif context_decision is ContextDecision.SKIP:
+                    if is_expression_single_quoted(script_text, expr.start_offset, expr.end_offset):
+                        decision = AnalysisDecision.SKIP
+                        expr_diags.append(make_ana005(expr.node.span, expr.expression_text))
                     else:
                         decision = AnalysisDecision.SAFE
                         expr_diags.append(make_ana005(expr.node.span, expr.expression_text))
+                        
+                else: # ContextDecision.PATCHABLE
+                    decision = AnalysisDecision.REMEDIATE
+                    expr_diags.append(make_ana004(expr.node.span, expr.expression_text))
 
                 # Update Decision Statistics
                 if decision is AnalysisDecision.SAFE:
@@ -293,6 +245,47 @@ def analyze_workflow(workflow: Any, metadata: Any) -> SecurityAnalysisResult:
                     diagnostics=[],
                 )
                 expression_classifications[stable_id] = classification
+
+    # Step-level bailing check: if any expression in a step is BAILED, we bail on the entire step
+    for job_id, job in workflow.jobs.items():
+        for step in job.steps:
+            run_exprs = step.run_command.expression_sites if step.run_command is not None else []
+            
+            bailed_reason = None
+            for expr in run_exprs:
+                expr_meta = metadata.get(ExpressionProvider, expr)
+                stable_id = expr_meta.stable_id if expr_meta else None
+                if stable_id and stable_id in expression_classifications:
+                    classif = expression_classifications[stable_id]
+                    if classif.decision == AnalysisDecision.BAILOUT:
+                        bailed_reason = classif.bailout_reason
+                        break
+            
+            if bailed_reason is not None:
+                for expr in run_exprs:
+                    expr_meta = metadata.get(ExpressionProvider, expr)
+                    stable_id = expr_meta.stable_id if expr_meta else None
+                    if stable_id and stable_id in expression_classifications:
+                        classif = expression_classifications[stable_id]
+                        if classif.decision == AnalysisDecision.REMEDIATE:
+                            object.__setattr__(classif, "decision", AnalysisDecision.BAILOUT)
+                            object.__setattr__(classif, "bailout_reason", bailed_reason)
+
+    # Recalculate stats based on final classifications
+    stats["safe"] = 0
+    stats["needs_remediation"] = 0
+    stats["bailouts"] = 0
+    stats["skipped"] = 0
+    for classif in expression_classifications.values():
+        decision = classif.decision
+        if decision is AnalysisDecision.SAFE:
+            stats["safe"] += 1
+        elif decision is AnalysisDecision.REMEDIATE:
+            stats["needs_remediation"] += 1
+        elif decision is AnalysisDecision.BAILOUT:
+            stats["bailouts"] += 1
+        elif decision is AnalysisDecision.SKIP:
+            stats["skipped"] += 1
 
     # Consolidate statistics dataclass
     statistics = AnalysisStatistics(

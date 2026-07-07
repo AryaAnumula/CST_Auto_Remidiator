@@ -110,11 +110,11 @@ def test_stage6_integration_mixed_fixture_only_remediate_sites_transformed() -> 
     assert result.cst is not None
     assert result.cst is not cst_in
 
-    # Two REMEDIATE steps: step 1 (body) and step 3 (eval — Stage 5 does not bail on eval).
+    # Two REMEDIATE steps: step 1 (body) and step 2 (block scalar). Step 3 (eval) is bailed.
     assert len(result.applied_step_mutations) == 2
     mutated_indices = {m.step_index for m in result.applied_step_mutations}
-    assert mutated_indices == {1, 3}, (
-        f"Expected steps 1 and 3 to be mutated, got indices: {mutated_indices}"
+    assert mutated_indices == {1, 2}, (
+        f"Expected steps 1 and 2 to be mutated, got indices: {mutated_indices}"
     )
 
     # Verify structural sharing via is-identity.
@@ -139,8 +139,8 @@ def test_stage6_integration_mixed_fixture_only_remediate_sites_transformed() -> 
 
     assert out_steps.items[0] is in_steps.items[0], "already-remediated step must be same object"
     assert out_steps.items[1] is not in_steps.items[1], "REMEDIATE step 1 must be a new object"
-    assert out_steps.items[2] is in_steps.items[2], "block-scalar step must be same object"
-    assert out_steps.items[3] is not in_steps.items[3], "REMEDIATE step 3 must be a new object"
+    assert out_steps.items[2] is not in_steps.items[2], "block-scalar step must be mutated"
+    assert out_steps.items[3] is in_steps.items[3], "eval step must not be mutated (bailed)"
 
     # Verify output content via semantic rebuild.
     rebuilt = build_semantic_model(result.cst)

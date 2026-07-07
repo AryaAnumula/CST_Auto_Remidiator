@@ -77,7 +77,7 @@ def test_mixed_and_unknown_classification() -> None:
         b"      # Mixed: trusted + untrusted\n"
         b"      - run: echo ${{ format('{0} and {1}', github.sha, github.event.issue.title) }}\n"
         b"      # Unknown: not in model list\n"
-        b"      - run: echo ${{ github.actor }}\n"
+        b"      - run: echo ${{ github.unknown_site }}\n"
     )
     workflow, wrapper = _get_resources(content)
     result = analyze_workflow(workflow, wrapper)

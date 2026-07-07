@@ -211,7 +211,7 @@ def remediate_file(
     from cst_auto_remediator.gha_analysis.analyzer import analyze_workflow
     from cst_auto_remediator.gha_analysis.nodes import AnalysisDecision
     from cst_auto_remediator.gha_metadata.providers import PositionProvider, ExpressionProvider, ScopeProvider
-    from cst_auto_remediator.validate import detect_sink, env_var_for_expression, is_step_already_remediated, _existing_env_keys
+    from cst_auto_remediator.validate import env_var_for_expression, is_step_already_remediated, _existing_env_keys
 
     cst = build_cst(document, metadata)
     semantic = build_semantic_model(cst)
@@ -253,13 +253,6 @@ def remediate_file(
 
                 classif = analysis.expression_classifications[stable_id]
                 if classif.decision == AnalysisDecision.REMEDIATE:
-                    # 1. Eval / Command Substitution Sink detection
-                    sink = detect_sink(expr.node.value, expr.start_offset, expr.end_offset)
-                    if sink is not None:
-                        object.__setattr__(classif, "decision", AnalysisDecision.BAILOUT)
-                        object.__setattr__(classif, "bailout_reason", sink)
-                        continue
-
                     # If the expression is already bound in the step env, reuse it and skip name collision check
                     scope_meta = wrapper.get(ScopeProvider, step) if wrapper is not None else None
                     existing_binding = env_var_for_expression(scope_meta, expr.expression_text)
@@ -284,28 +277,6 @@ def remediate_file(
                     else:
                         used[env_name.upper()] = expr.expression_text
 
-    # Step-level bailing check: if any expression in a step is BAILED, we bail on the entire step
-    for job_id, job_node in semantic.workflow.jobs.items():
-        for step in job_node.steps:
-            run_exprs = step.run_command.expression_sites if step.run_command is not None else []
-            
-            bailed_reason = None
-            for expr in run_exprs:
-                expr_meta = wrapper.get(ExpressionProvider, expr)
-                if expr_meta and expr_meta.stable_id in analysis.expression_classifications:
-                    classif = analysis.expression_classifications[expr_meta.stable_id]
-                    if classif.decision == AnalysisDecision.BAILOUT:
-                        bailed_reason = classif.bailout_reason
-                        break
-            
-            if bailed_reason is not None:
-                for expr in run_exprs:
-                    expr_meta = wrapper.get(ExpressionProvider, expr)
-                    if expr_meta and expr_meta.stable_id in analysis.expression_classifications:
-                        classif = analysis.expression_classifications[expr_meta.stable_id]
-                        if classif.decision == AnalysisDecision.REMEDIATE:
-                            object.__setattr__(classif, "decision", AnalysisDecision.BAILOUT)
-                            object.__setattr__(classif, "bailout_reason", bailed_reason)
 
     # Run Stage 6 Planner and Transformer
     from cst_auto_remediator.gha_transform.planner import MutationPlanner
@@ -427,6 +398,10 @@ def remediate_file(
                     if reason == "BLOCK_SCALAR":
                         action = "SKIPPED"
                         reason = "BLOCK_SCALAR_OUT_OF_SCOPE"
+                    elif reason == "EVAL_SINK":
+                        reason = "SINK_EVAL"
+                    elif reason == "NESTED_SUBSHELL_MULTILINE":
+                        reason = "SINK_COMMAND_SUBSTITUTION"
                     env_var_added = None
                 elif classif.decision == AnalysisDecision.SKIP:
                     action = "SKIPPED"

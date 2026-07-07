@@ -126,9 +126,10 @@ class FormatPass:
                 )
             )
         else:
-            # Check trailing newline preservation
-            orig_trailing = context.original_yaml.endswith("\n") or context.original_yaml.endswith("\r")
-            rem_trailing = context.remediated_yaml.endswith("\n") or context.remediated_yaml.endswith("\r")
+            orig_stripped = context.original_yaml.rstrip(" \t")
+            rem_stripped = context.remediated_yaml.rstrip(" \t")
+            orig_trailing = orig_stripped.endswith("\n") or orig_stripped.endswith("\r")
+            rem_trailing = rem_stripped.endswith("\n") or rem_stripped.endswith("\r")
             if orig_trailing != rem_trailing:
                 findings.append(
                     VerificationFinding(

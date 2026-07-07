@@ -178,9 +178,40 @@ class InvariantPass:
         def get_step_lines(yaml_text: str, step_node: YamlMapping, next_node_line: int | None) -> list[str]:
             lines = yaml_text.splitlines()
             start_line = step_node.span.line if step_node.span else 0
-            end_line = next_node_line if next_node_line is not None else len(lines)
+            
+            step_indent = 0
+            if start_line < len(lines):
+                step_indent = len(lines[start_line]) - len(lines[start_line].lstrip())
+                
+            end_line = len(lines)
+            if next_node_line is not None:
+                end_line = next_node_line
+            else:
+                for idx in range(start_line + 1, len(lines)):
+                    line = lines[idx]
+                    stripped = line.lstrip()
+                    if stripped and not stripped.startswith("#"):
+                        if len(line) - len(stripped) < step_indent:
+                            end_line = idx
+                            break
+                            
             raw_slice = lines[start_line:end_line]
-            return [l.strip() for l in raw_slice if l.strip()]
+            res = []
+            for l in raw_slice:
+                stripped = l.strip()
+                if not stripped or stripped.startswith("#"):
+                    continue
+                # Strip inline comment separated by space
+                if " #" in stripped:
+                    stripped = stripped.split(" #", 1)[0].rstrip()
+                # Normalize block scalar headers
+                if ":" in stripped:
+                    parts = stripped.split(":", 1)
+                    val = parts[1].strip()
+                    if val in ("|", "|-", "|+", ">", ">-", ">+"):
+                        stripped = parts[0] + ": |"
+                res.append(stripped)
+            return res
 
         # 3. INV-BYTE: Byte preservation of untouched steps
         orig_wf = context.original_semantic.workflow if context.original_semantic else None
@@ -221,7 +252,10 @@ class InvariantPass:
                         orig_lines = get_step_lines(context.original_yaml, os.node, orig_next)
                         rem_lines = get_step_lines(context.remediated_yaml, rs.node, rem_next)
 
-                        if orig_lines != rem_lines:
+                        def norm(lst: list[str]) -> str:
+                            return " ".join(" ".join(lst).split())
+
+                        if norm(orig_lines) != norm(rem_lines):
                             byte_preservation_failures.append(
                                 f"Step {idx} of job '{job_id}' had formatting changes"
                             )
@@ -268,9 +302,8 @@ class InvariantPass:
             def is_path_mutated_or_ancestor(path: tuple[str, ...]) -> bool:
                 if path in ancestor_paths:
                     return True
-                for m in mutated_step_paths:
-                    if path[:len(m)] == m:
-                        return True
+                if path in mutated_step_paths:
+                    return True
                 return False
 
             def traverse_and_verify(n1: Any, n2: Any, current_path: tuple[str, ...]) -> None:

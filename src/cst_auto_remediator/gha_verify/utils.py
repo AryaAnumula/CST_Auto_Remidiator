@@ -25,7 +25,12 @@ def to_primitive(node: Any) -> Any:
     if isinstance(node, YamlSequence):
         return [to_primitive(item) for item in node.items]
     if isinstance(node, YamlScalar):
-        return node.value
+        val = node.value
+        if isinstance(val, str):
+            val = "\n".join(line.rstrip() for line in val.splitlines())
+            if node.value.endswith("\n"):
+                val += "\n"
+        return val
     # Support mapping-like/sequence-like properties of ruamel custom types
     if hasattr(node, "keys") and hasattr(node, "values"):
         return {str(k): to_primitive(node[k]) for k in node.keys()}
@@ -67,6 +72,10 @@ def get_mutated_step_indices(context: Any) -> set[tuple[str, int]]:
             for idx, (os, rs) in enumerate(zip(oj.steps, rj.steps)):
                 run_orig = to_primitive(find_entry_value(os.node, "run"))
                 run_rem = to_primitive(find_entry_value(rs.node, "run"))
+                if isinstance(run_orig, str):
+                    run_orig = "\n".join("" if not l.strip() else l for l in run_orig.splitlines()) + ("\n" if run_orig.endswith("\n") else "")
+                if isinstance(run_rem, str):
+                    run_rem = "\n".join("" if not l.strip() else l for l in run_rem.splitlines()) + ("\n" if run_rem.endswith("\n") else "")
                 if run_orig != run_rem:
                     mutated.add((job_id, idx))
     return mutated

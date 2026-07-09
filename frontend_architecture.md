@@ -87,7 +87,7 @@ frontend/
 │   │   ├── analysis.ts           # Taint findings and diagnostic types
 │   │   ├── pipeline.ts           # Stages 1-8 status definitions
 │   │   ├── verification.ts       # Stage 8 verification reports
-│   │   ├── compiler.ts           # AST/CST metrics definitions
+│   │   ├── compiler.ts           # CST metrics definitions
 │   │   └── api.ts                # API request/response types
 │   ├── lib/                      # Standard utility modules
 │   │   ├── utils.ts              # cn helper (clsx + tailwind-merge)
@@ -135,7 +135,7 @@ Routing is configured via React Router v6 using lazy-loaded route declarations t
 ```
 Layout (Sidebar + Navbar)
  ├── Dashboard
- │    ├── Card (Compiler Stats: AST nodes, Expressions found)
+ │    ├── Card (Compiler Stats: CST nodes, Expressions found)
  │    ├── Card (Verification Status: Health score)
  │    └── Card (Recent Analyses table)
  ├── Analyze

@@ -1,0 +1,19 @@
+--- C:\CST\testing\inputs\M013_blank_lines.yml
+
++++ C:\CST\testing\output\M013_blank_lines.output.yml
+
+@@ -4,9 +4,10 @@
+
+   test:
+     runs-on: ubuntu-latest
+     steps:
+-      - run: |
++      - env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: |
+           echo "start"
+-          
+-          echo ${{ github.event.issue.title }}
++          echo $ISSUE_TITLE
+           
+           echo "end"

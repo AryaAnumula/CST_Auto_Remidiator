@@ -11,9 +11,7 @@
     "classification": "UNTRUSTED",
     "scalar_type": "plain",
     "start_offset": 0,
-    "end_offset": 38,
-    "startOffset": 289,
-    "endOffset": 327
+    "end_offset": 38
   },
   {
     "file": "multi_step_mixed.yml",
@@ -27,25 +25,21 @@
     "classification": "UNTRUSTED",
     "scalar_type": "plain",
     "start_offset": 17,
-    "end_offset": 54,
-    "startOffset": 440,
-    "endOffset": 477
+    "end_offset": 54
   },
   {
     "file": "multi_step_mixed.yml",
     "job_id": "mixed",
     "step": 2,
     "step_id": null,
-    "action": "BAILED",
-    "reason": "CRLF_DETECTED",
-    "env_var_added": null,
+    "action": "PATCHED",
+    "reason": null,
+    "env_var_added": "PULL_REQUEST_TITLE",
     "expression_text": "${{ github.event.pull_request.title }}",
     "classification": "UNTRUSTED",
     "scalar_type": "block",
     "start_offset": 33,
-    "end_offset": 71,
-    "startOffset": 577,
-    "endOffset": 615
+    "end_offset": 71
   },
   {
     "file": "multi_step_mixed.yml",
@@ -59,8 +53,6 @@
     "classification": "UNTRUSTED",
     "scalar_type": "plain",
     "start_offset": 11,
-    "end_offset": 49,
-    "startOffset": 671,
-    "endOffset": 709
+    "end_offset": 49
   }
 ]

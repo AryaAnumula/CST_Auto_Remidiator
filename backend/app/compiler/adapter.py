@@ -94,7 +94,7 @@ class RealCompilerService(CompilerService):
         decision = "SAFE"
         has_untrusted = any(d.classification == "UNTRUSTED" for d in diagnostics)
         has_bailout = any(
-            d.action in ("BAILED", "SKIPPED") and d.reason in (
+            d.action == "BAILED" or d.reason in (
                 "BLOCK_SCALAR_OUT_OF_SCOPE", "ENV_NAME_COLLISION", "GENERATED_NAME_COLLISION"
             )
             for d in diagnostics
@@ -323,7 +323,7 @@ class RealCompilerService(CompilerService):
 
             has_untrusted = any(d.classification == "UNTRUSTED" for d in diagnostics)
             has_bailout = any(
-                d.action in ("BAILED", "SKIPPED") and d.reason in (
+                d.action == "BAILED" or d.reason in (
                     "BLOCK_SCALAR_OUT_OF_SCOPE", "ENV_NAME_COLLISION", "GENERATED_NAME_COLLISION"
                 )
                 for d in diagnostics
@@ -332,7 +332,7 @@ class RealCompilerService(CompilerService):
             bailout_reason = None
             if has_bailout:
                 for d in diagnostics:
-                    if d.action in ("BAILED", "SKIPPED") and d.reason in (
+                    if d.action == "BAILED" or d.reason in (
                         "BLOCK_SCALAR_OUT_OF_SCOPE", "ENV_NAME_COLLISION", "GENERATED_NAME_COLLISION"
                     ):
                         bailout_reason = d.reason

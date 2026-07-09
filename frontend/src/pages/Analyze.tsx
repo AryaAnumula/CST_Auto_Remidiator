@@ -468,51 +468,87 @@ export const Analyze: React.FC = () => {
                   </span>
                 </div>
                 <div className="flex-1 overflow-auto py-4 select-text">
-                  {originalContent.split(/\r?\n/).map((line, idx) => {
-                    const isTarget =
-                      selectedDiagnostic &&
-                      selectedDiagnostic.line === idx + 1
-
-                    if (isTarget && selectedDiagnostic) {
-                      const colStart = selectedDiagnostic.column - 1
-                      const exprLen =
-                        selectedDiagnostic.expressionLength ||
-                        selectedDiagnostic.expression_text.length
-
-                      const before = line.substring(0, colStart)
-                      const expr = line.substring(colStart, colStart + exprLen)
-                      const after = line.substring(colStart + exprLen)
-
-                      return (
-                        <div
-                          key={idx}
-                          className="flex items-start px-4 py-0.5 bg-amber-500/5 border-l-2 border-amber-500/50"
-                        >
-                          <span className="w-8 text-[10px] text-amber-500/40 select-none text-right pr-3 font-mono shrink-0">
+                  {(() => {
+                    const lines = originalContent.split(/\r?\n/)
+                    if (!selectedDiagnostic) {
+                      return lines.map((line, idx) => (
+                        <div key={idx} className="flex items-start px-4 py-0.5">
+                          <span className="w-8 text-[10px] text-slate-600 select-none text-right pr-3 font-mono shrink-0">
                             {idx + 1}
                           </span>
-                          <pre className="whitespace-pre font-mono min-w-0 text-slate-200">
-                            <span>{before}</span>
-                            <span className="bg-amber-500/20 text-amber-300 border border-amber-500/30 px-1 py-0.5 rounded font-bold animate-pulse font-mono">
-                              {expr}
+                          <pre className="whitespace-pre font-mono min-w-0 text-slate-400">
+                            {line}
+                          </pre>
+                        </div>
+                      ))
+                    }
+
+                    const targetStart = selectedDiagnostic.startOffset
+                    const targetEnd = selectedDiagnostic.endOffset
+                    const classification = selectedDiagnostic.classification
+
+                    let lineBgClass = "bg-blue-500/5 border-l-2 border-blue-500/50"
+                    let textHighlightClass = "bg-blue-500/20 text-blue-300 border border-blue-500/30 px-1 py-0.5 rounded font-bold font-mono"
+                    let lineNumClass = "w-8 text-[10px] text-blue-500/40 select-none text-right pr-3 font-mono shrink-0"
+
+                    if (classification === "UNTRUSTED") {
+                      lineBgClass = "bg-red-500/5 border-l-2 border-red-500/50"
+                      textHighlightClass = "bg-red-500/20 text-red-200 border border-red-500/30 px-1 py-0.5 rounded font-bold animate-pulse font-mono"
+                      lineNumClass = "w-8 text-[10px] text-red-500/40 select-none text-right pr-3 font-mono shrink-0"
+                    } else if (classification === "AMBIGUOUS") {
+                      lineBgClass = "bg-amber-500/5 border-l-2 border-amber-500/50"
+                      textHighlightClass = "bg-amber-500/20 text-amber-200 border border-amber-500/30 px-1 py-0.5 rounded font-bold font-mono"
+                      lineNumClass = "w-8 text-[10px] text-amber-500/40 select-none text-right pr-3 font-mono shrink-0"
+                    } else if (classification === "TRUSTED") {
+                      lineBgClass = "bg-emerald-500/5 border-l-2 border-emerald-500/50"
+                      textHighlightClass = "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-1 py-0.5 rounded font-bold font-mono"
+                      lineNumClass = "w-8 text-[10px] text-emerald-500/40 select-none text-right pr-3 font-mono shrink-0"
+                    }
+
+                    let currentOffset = 0
+                    return lines.map((line, idx) => {
+                      const start = currentOffset
+                      const end = currentOffset + line.length
+                      currentOffset += line.length + 1 // +1 for the stripped \n character
+
+                      const intersectStart = Math.max(start, targetStart)
+                      const intersectEnd = Math.min(end, targetEnd)
+
+                      if (intersectStart < intersectEnd) {
+                        const colStart = intersectStart - start
+                        const colEnd = intersectEnd - start
+                        const before = line.substring(0, colStart)
+                        const expr = line.substring(colStart, colEnd)
+                        const after = line.substring(colEnd)
+
+                        return (
+                          <div key={idx} className={`flex items-start px-4 py-0.5 ${lineBgClass}`}>
+                            <span className={lineNumClass}>
+                              {idx + 1}
                             </span>
-                            <span>{after}</span>
+                            <pre className="whitespace-pre font-mono min-w-0 text-slate-200">
+                              <span>{before}</span>
+                              <span className={textHighlightClass}>
+                                {expr}
+                              </span>
+                              <span>{after}</span>
+                            </pre>
+                          </div>
+                        )
+                      }
+
+                      return (
+                        <div key={idx} className="flex items-start px-4 py-0.5">
+                          <span className="w-8 text-[10px] text-slate-600 select-none text-right pr-3 font-mono shrink-0">
+                            {idx + 1}
+                          </span>
+                          <pre className="whitespace-pre font-mono min-w-0 text-slate-400">
+                            {line}
                           </pre>
                         </div>
                       )
-                    }
-
-                    return (
-                      <div key={idx} className="flex items-start px-4 py-0.5">
-                        <span className="w-8 text-[10px] text-slate-600 select-none text-right pr-3 font-mono shrink-0">
-                          {idx + 1}
-                        </span>
-                        <pre className="whitespace-pre font-mono min-w-0 text-slate-400">
-                          {line}
-                        </pre>
-                      </div>
-                    )
-                  })}
+                    })
+                  })()}
                 </div>
               </div>
 

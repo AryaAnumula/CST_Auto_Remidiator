@@ -11,7 +11,7 @@ export interface Diagnostic {
 }
 
 export interface CompilerMetrics {
-  astNodesParsed: number
+  cstNodesParsed: number
   expressionsFound: number
   trustedContexts: number
   untrustedContexts: number

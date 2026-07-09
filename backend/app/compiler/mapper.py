@@ -83,7 +83,7 @@ def calculate_analyze_metrics(diagnostics: List[DiagnosticEntry]) -> AnalyzeMetr
             untrusted += 1
         
         # Bailed / Bailed actions
-        if d.action in ("BAILED", "SKIPPED") and d.reason in (
+        if d.action == "BAILED" or d.reason in (
             "BLOCK_SCALAR_OUT_OF_SCOPE", "ENV_NAME_COLLISION", "GENERATED_NAME_COLLISION"
         ):
             bailout += 1

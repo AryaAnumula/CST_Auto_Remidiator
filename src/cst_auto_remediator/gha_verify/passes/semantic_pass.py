@@ -16,6 +16,7 @@ from cst_auto_remediator.gha_verify.report import (
 from cst_auto_remediator.yaml_cst.builder import build_cst
 from cst_auto_remediator.gha_semantic.builder import build_semantic_model
 from cst_auto_remediator.yaml_cst.parser import parse_yaml
+from cst_auto_remediator.yaml_cst.nodes import YamlMapping, YamlScalar
 
 from cst_auto_remediator.gha_verify.utils import (
     to_primitive,
@@ -40,7 +41,7 @@ class SemanticPass:
         if rem_semantic is None:
             try:
                 doc, meta = parse_yaml(context.remediated_yaml.encode("utf-8"))
-                rem_cst = build_cst(doc, meta)
+                rem_cst = build_cst(doc, meta, context.remediated_yaml)
                 rem_semantic = build_semantic_model(rem_cst)
             except Exception as e:
                 findings.append(
@@ -259,6 +260,11 @@ class SemanticPass:
                 run_orig = to_primitive(find_entry_value(os.node, "run"))
                 run_rem = to_primitive(find_entry_value(rs.node, "run"))
 
+                if isinstance(run_orig, str):
+                    run_orig = "\n".join("" if not l.strip() else l for l in run_orig.splitlines()) + ("\n" if run_orig.endswith("\n") else "")
+                if isinstance(run_rem, str):
+                    run_rem = "\n".join("" if not l.strip() else l for l in run_rem.splitlines()) + ("\n" if run_rem.endswith("\n") else "")
+
                 if run_orig == run_rem:
                     # If run command did not change, there must be NO added env variables
                     if added_env_keys:
@@ -299,7 +305,36 @@ class SemanticPass:
                     reconstruction_failed = False
                     reason = ""
                     
-                    combined_env = {**orig_env, **{k: rem_env[k] for k in added_env_keys}}
+                    # Retrieve job-level env variables
+                    job_env_orig = {}
+                    job_env_rem = {}
+                    job_env_orig_node = find_entry_value(oj.node, "env") if oj.node else None
+                    if job_env_orig_node and isinstance(job_env_orig_node, YamlMapping):
+                        job_env_orig = {entry.key.value: to_primitive(entry.value) for entry in job_env_orig_node.entries if isinstance(entry.key, YamlScalar)}
+                    job_env_rem_node = find_entry_value(rj.node, "env") if rj.node else None
+                    if job_env_rem_node and isinstance(job_env_rem_node, YamlMapping):
+                        job_env_rem = {entry.key.value: to_primitive(entry.value) for entry in job_env_rem_node.entries if isinstance(entry.key, YamlScalar)}
+
+                    # Retrieve workflow-level env variables
+                    wf_env_orig = {}
+                    wf_env_rem = {}
+                    if orig_wf and orig_wf.node and isinstance(orig_wf.node.root, YamlMapping):
+                        wf_env_orig_node = find_entry_value(orig_wf.node.root, "env")
+                        if wf_env_orig_node and isinstance(wf_env_orig_node, YamlMapping):
+                            wf_env_orig = {entry.key.value: to_primitive(entry.value) for entry in wf_env_orig_node.entries if isinstance(entry.key, YamlScalar)}
+                    if rem_wf and rem_wf.node and isinstance(rem_wf.node.root, YamlMapping):
+                        wf_env_rem_node = find_entry_value(rem_wf.node.root, "env")
+                        if wf_env_rem_node and isinstance(wf_env_rem_node, YamlMapping):
+                            wf_env_rem = {entry.key.value: to_primitive(entry.value) for entry in wf_env_rem_node.entries if isinstance(entry.key, YamlScalar)}
+
+                    # Build combined scoped env
+                    full_orig_env = {**wf_env_orig, **job_env_orig, **orig_env}
+                    full_rem_env = {**wf_env_rem, **job_env_rem, **rem_env}
+                    
+                    # Added keys (should be only at the step level)
+                    added_env_keys = set(full_rem_env.keys()) - set(full_orig_env.keys())
+                    
+                    combined_env = {**full_orig_env, **{k: full_rem_env[k] for k in added_env_keys}}
 
                     for site in sorted(sites, key=lambda s: s.start_offset):
                         # Text before expression site must match
@@ -317,12 +352,25 @@ class SemanticPass:
 
                         # Check if site was replaced by a safe environment variable
                         replaced = False
+                        import re
                         for var_name, env_val in combined_env.items():
                             replacement_str = f"${var_name}"
                             if run_rem[j:].startswith(replacement_str):
-                                # Env value must match the original expression text or expression body
+                                # Env value must match the original expression text or expression body,
+                                # OR if it is an existing env lookup (site.expression_body starts with 'env.')
                                 val_str = str(env_val)
-                                if val_str.strip() in (site.expression_text.strip(), site.expression_body.strip()):
+                                is_env_lookup = False
+                                body_lower = site.expression_body.strip().lower()
+                                if body_lower.startswith("env."):
+                                    part = body_lower[4:]
+                                    if part == var_name.lower():
+                                        is_env_lookup = True
+                                elif body_lower.startswith("env[") or body_lower.startswith("env[\"") or body_lower.startswith("env['"):
+                                    m_key = re.search(r"env\[\s*['\"]?([\w-]+)['\"]?\s*\]", body_lower)
+                                    if m_key and m_key.group(1) == var_name.lower():
+                                        is_env_lookup = True
+
+                                if is_env_lookup or val_str.strip() in (site.expression_text.strip(), site.expression_body.strip()):
                                     if var_name in added_env_keys:
                                         used_vars.add(var_name)
                                     i = site.end_offset
@@ -342,9 +390,9 @@ class SemanticPass:
 
                     if not reconstruction_failed:
                         # Check remaining trailing text
-                        if run_orig[i:] != run_rem[j:]:
+                        if run_orig[i:].rstrip() != run_rem[j:].rstrip():
                             reconstruction_failed = True
-                            reason = f"trailing text mismatch: expected {run_orig[i:]!r}, got {run_rem[j:]!r}"
+                            reason = f"trailing text mismatch: expected {run_orig[i:].rstrip()!r}, got {run_rem[j:].rstrip()!r}"
 
                     if reconstruction_failed:
                         mismatches.append(

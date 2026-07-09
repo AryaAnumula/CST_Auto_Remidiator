@@ -1,0 +1,10 @@
+name: M019 Folded Ambiguous
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          ISSUE: ${{ github.event.issue. title }}
+        run: >
+          echo $ISSUE

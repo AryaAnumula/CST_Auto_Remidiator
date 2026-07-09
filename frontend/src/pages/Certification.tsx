@@ -80,7 +80,7 @@ export const Certification: React.FC = () => {
       <div className="flex-grow flex flex-col items-center justify-center p-12 select-none">
         <Loader2 className="h-10 w-10 text-emerald-500 animate-spin mb-4" />
         <span className="text-slate-300 font-semibold text-sm">Running Stage 8 verification invariants...</span>
-        <span className="text-xs text-slate-500 mt-1 font-mono">Comparing AST node schemas...</span>
+        <span className="text-xs text-slate-500 mt-1 font-mono">Comparing CST node schemas...</span>
       </div>
     )
   }
@@ -121,8 +121,8 @@ export const Certification: React.FC = () => {
       status: findings.length === 0 ? "PASS" : "WARNING",
     },
     {
-      name: "Abstract Node Invariance",
-      description: "Concrete syntax tree identities match original AST reference nodes.",
+      name: "CST Node Invariance",
+      description: "Concrete syntax tree identities match original CST reference nodes.",
       status: checkStatus("INV_NODE") !== "FAIL" ? "PASS" : "FAIL",
     },
   ]
@@ -279,7 +279,7 @@ export const Certification: React.FC = () => {
         <div className="bg-card border border-border rounded-2xl flex flex-col min-h-[250px]">
           <div className="h-11 bg-zinc-900 border-b border-border flex items-center px-5 select-none shrink-0">
             <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider font-mono">
-              AST Structural Invariant Table
+              CST Structural Invariant Table
             </h3>
           </div>
           <div className="flex-1 overflow-auto">
@@ -365,7 +365,7 @@ export const Certification: React.FC = () => {
                       </p>
                       {finding.path && (
                         <span className="text-[9px] text-slate-500 font-mono mt-1 block">
-                          AST Path: {finding.path}
+                          CST Path: {finding.path}
                         </span>
                       )}
                     </div>

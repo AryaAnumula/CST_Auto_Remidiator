@@ -139,6 +139,36 @@ def _extract_env_map(mapping_node: Any) -> dict[str, YamlScalar]:
     return {}
 
 
+def _find_entry(mapping: YamlMapping, key_name: str) -> YamlKeyValue | None:
+    for entry in mapping.entries:
+        if isinstance(entry.key, YamlScalar) and entry.key.value == key_name:
+            return entry
+    return None
+
+
+def _extract_trigger_events(root: Any) -> set[str]:
+    events = set()
+    if not isinstance(root, YamlMapping):
+        return events
+    on_entry = _find_entry(root, "on")
+    if on_entry is None or on_entry.value is None:
+        return events
+    
+    val = on_entry.value
+    if isinstance(val, YamlScalar):
+        if val.value:
+            events.add(str(val.value).lower().strip())
+    elif isinstance(val, YamlSequence):
+        for item in val.items:
+            if isinstance(item, YamlScalar) and item.value:
+                events.add(str(item.value).lower().strip())
+    elif isinstance(val, YamlMapping):
+        for entry in val.entries:
+            if isinstance(entry.key, YamlScalar) and entry.key.value:
+                events.add(str(entry.key.value).lower().strip())
+    return events
+
+
 class ScopeProvider(MetadataProvider):
     @classmethod
     def dependencies(cls) -> list[type[MetadataProvider]]:
@@ -149,10 +179,12 @@ class ScopeProvider(MetadataProvider):
 
         # 1. Workflow Scope
         wf_env = _extract_env_map(workflow.node.root)
+        wf_triggers = _extract_trigger_events(workflow.node.root)
         wf_scope = ScopeMetadata(
             scope_type="workflow",
             env=wf_env,
             parent_scope=None,
+            trigger_events=wf_triggers,
         )
         result[id(workflow)] = wf_scope
 
@@ -164,6 +196,7 @@ class ScopeProvider(MetadataProvider):
                 scope_type="job",
                 env=job_env,
                 parent_scope=wf_scope,
+                trigger_events=wf_triggers,
             )
             result[id(job)] = job_scope
 
@@ -176,6 +209,7 @@ class ScopeProvider(MetadataProvider):
                     scope_type="step",
                     env=step_env,
                     parent_scope=job_scope,
+                    trigger_events=wf_triggers,
                 )
                 result[id(step)] = step_scope
 

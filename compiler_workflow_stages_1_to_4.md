@@ -117,7 +117,7 @@ The complete compiler pipeline contains eight distinct stages, separating ingest
                                      ▼
                       +------------------------------+
                       |           Stage 6            |
-                      |     AST-to-AST Transform     |
+                      |      CST Transformation      |
                       +------------------------------+
                                      │
                                      ▼
@@ -314,7 +314,7 @@ Stage 3 enforces the GHA schema using ten diagnostic validation rules:
 7. Construct the `Workflow` object hierarchy wrapping the corresponding Green CST nodes, and return it within the `SemanticBuildResult`.
 
 #### Architectural Notes
-Rather than discarding the CST to build an independent semantic AST, Stage 3 wraps the generic Green nodes. This keeps the semantic tree lightweight and maintains a link to the original syntax representation. This link is critical for Stages 6 and 8, allowing the transformer to locate target nodes in the CST and rewrite them without losing formatting.
+Rather than discarding the CST to build an independent semantic model, Stage 3 wraps the generic Green nodes. This keeps the semantic tree lightweight and maintains a link to the original syntax representation. This link is critical for Stages 6 and 8, allowing the transformer to locate target nodes in the CST and rewrite them without losing formatting.
 
 ---
 
@@ -734,7 +734,7 @@ CST_Auto_Remidiator/
 │   ├── models.py               # Shared data types, enums, and dataclasses
 │   ├── ingest.py               # Ingestion orchestrator for Stage 1 validation
 │   ├── classify.py             # Security classification rules for Stage 5 (Taint analysis)
-│   ├── traverse.py             # AST search logic for Stage 5 traversal
+│   ├── traverse.py             # Legacy expression search logic (Deprecated)
 │   ├── validate.py             # Validation checks and collision rules for Stage 5
 │   ├── mutate.py               # Tree refactoring and serialization logic for Stages 6/8
 │   ├── pipeline.py             # End-to-end orchestration pipeline
@@ -789,7 +789,7 @@ Semantic nodes in Stage 3 wrap generic Green CST nodes rather than copying their
 
 ## 9. Testing Summary
 
-The project maintains a comprehensive test suite (120+ tests) verifying code safety boundaries, AST transformations, and E2E compiler execution:
+The project maintains a comprehensive test suite (120+ tests) verifying code safety boundaries, CST transformations, and E2E compiler execution:
 
 ### Ingestion and Parsing Tests (`test_parser.py`)
 * Validates file size limits (rejects files > 2 MB with `FileTooLargeError`).
@@ -832,7 +832,7 @@ The project maintains a comprehensive test suite (120+ tests) verifying code saf
 | **Stage 5** | Security Analysis | *Planned* | Classifies expression taint variables and plans target variable transformations. |
 | **Stage 6** | Transformation | *Planned* | Generates environment variable bindings and replaces vulnerable expressions with shell variables. |
 | **Stage 7** | Verification | *Planned* | Post-mutation validation to ensure that no untrusted expressions remain. |
-| **Stage 8** | Lossless Serializer | *Planned* | Emits the remediated AST back to disk, preserving newlines, styling, and formatting byte-for-byte. |
+| **Stage 8** | Lossless Serializer | *Planned* | Emits the remediated CST back to disk, preserving newlines, styling, and formatting byte-for-byte. |
 
 ---
 
@@ -848,10 +848,10 @@ The project maintains a comprehensive test suite (120+ tests) verifying code saf
 
 ### Stage 7: Verification (Planned)
 * **Goal:** Validate the modified workflow to ensure it is safe to write back to disk.
-* **Details:** Performs a final check on the mutated AST to verify that all untrusted expressions have been successfully removed from executable steps.
+* **Details:** Performs a final check on the mutated CST to verify that all untrusted expressions have been successfully removed from executable steps.
 
 ### Stage 8: Lossless Serializer (Planned)
-* **Goal:** Serialize the AST back to disk while preserving formatting.
+* **Goal:** Serialize the CST back to disk while preserving formatting.
 * **Details:** Writes the mutated syntax tree back to the filesystem, preserving original formatting, newlines, comments, and quoting styles outside of the modified regions.
 
 ---
@@ -886,13 +886,13 @@ The following diagram illustrates the lifecycle of a workflow file as it moves t
             ▼
     Remediation Plan (Planned Patches, Variable Binding selections)
             │
-            │  [Stage 6: AST-to-AST Transformer] (Planned)
+            │  [Stage 6: CST Transformer] (Planned)
             ▼
-     Mutated AST (Surgically rewritten Red/CST nodes)
+     Mutated CST (Surgically rewritten Concrete Syntax Tree nodes)
             │
             │  [Stage 7: Post-Mutation Verifier] (Planned)
             ▼
-     Verified AST (Confirmed free of untrusted inline expressions)
+     Verified CST (Confirmed free of untrusted inline expressions)
             │
             │  [Stage 8: Serializer] (Planned)
             ▼

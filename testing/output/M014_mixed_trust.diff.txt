@@ -1,0 +1,16 @@
+--- C:\CST\testing\inputs\M014_mixed_trust.yml
+
++++ C:\CST\testing\output\M014_mixed_trust.output.yml
+
+@@ -4,6 +4,8 @@
+
+   test:
+     runs-on: ubuntu-latest
+     steps:
+-      - run: |
++      - env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: |
+           echo "${{ github.sha }}" # Trusted
+-          echo "${{ github.event.issue.title }}" # Untrusted
++          echo "$ISSUE_TITLE" # Untrusted

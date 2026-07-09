@@ -6,7 +6,7 @@ Immutable, typed metadata datatypes computed over the semantic GHA tree.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -39,6 +39,7 @@ class ScopeMetadata:
     scope_type: str  # "workflow", "job", "step"
     env: dict[str, YamlScalar]
     parent_scope: ScopeMetadata | None
+    trigger_events: set[str] = field(default_factory=set)
 
 
 @dataclass(frozen=True)

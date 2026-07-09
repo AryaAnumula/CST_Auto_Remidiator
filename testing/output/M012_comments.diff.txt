@@ -1,0 +1,16 @@
+--- C:\CST\testing\inputs\M012_comments.yml
+
++++ C:\CST\testing\output\M012_comments.output.yml
+
+@@ -4,6 +4,8 @@
+
+   test:
+     runs-on: ubuntu-latest
+     steps:
+-      - run: |
++      - env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: |
+           # This is a comment
+-          echo ${{ github.event.issue.title }} # Inline comment
++          echo $ISSUE_TITLE # Inline comment

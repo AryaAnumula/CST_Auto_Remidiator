@@ -29,9 +29,11 @@ jobs:
         run: echo ${{ secrets.GITHUB_TOKEN }} | gh auth login --with-token
         shell: bash
       - name: Dismiss approvals
+        env:
+          NUMBER: ${{ github.event.number }}
         run: |
-          gh api "repos/${{ github.repository }}/pulls/${{ github.event.number }}/reviews" \
+          gh api "repos/${{ github.repository }}/pulls/$NUMBER/reviews" \
             --jq '.[] | select(.state == "APPROVED") | .id' \
             | xargs -I '{}' gh api --method=PUT -f message="Dismissed due to PR edit." \
-            "repos/${{ github.repository }}/pulls/${{ github.event.number }}/reviews/{}/dismissals"
+            "repos/${{ github.repository }}/pulls/$NUMBER/reviews/{}/dismissals"
         shell: bash

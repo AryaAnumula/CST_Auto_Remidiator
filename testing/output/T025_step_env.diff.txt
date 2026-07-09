@@ -1,0 +1,11 @@
+--- C:\CST\testing\inputs\T025_step_env.yml
+
++++ C:\CST\testing\output\T025_step_env.output.yml
+
+@@ -6,4 +6,4 @@
+
+     steps:
+       - env:
+           MY_VAR: ${{ github.event.pull_request.title }}
+-        run: echo "${{ env.MY_VAR }}"
++        run: echo "$MY_VAR"

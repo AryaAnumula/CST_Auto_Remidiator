@@ -30,7 +30,7 @@ class SecurityPass:
         # Re-run Stage 5 on the remediated output
         try:
             rem_doc, rem_meta = parse_yaml(context.remediated_yaml.encode("utf-8"))
-            rem_cst = build_cst(rem_doc, rem_meta)
+            rem_cst = build_cst(rem_doc, rem_meta, context.remediated_yaml)
             rem_semantic = build_semantic_model(rem_cst)
 
             if rem_semantic.workflow is None:

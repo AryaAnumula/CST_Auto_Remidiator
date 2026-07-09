@@ -114,4 +114,4 @@ Command executed:
 .venv\Scripts\python.exe -m pytest tests/ -v
 ```
 Outcome: **199 PASSED** (100% success)
-* Tested concrete syntax tree conversions, AST diff builders, stage-by-stage pipelines, and Stage 8 invariants validations.
+* Tested concrete syntax tree conversions, CST diff builders, stage-by-stage pipelines, and Stage 8 invariants validations.

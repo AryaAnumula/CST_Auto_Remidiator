@@ -10,12 +10,12 @@ This document reports the correctness audit of the **CST Auto-Remediator Compile
 |---|---|---|---|
 | **Stage 1** | Ingest & Parse | Parses standard, multi-document, and empty GHA YAML. Detects and reports syntax errors without crashing. Handles UTF-8 and unicode sequences cleanly. | **PASS** |
 | **Stage 2** | Concrete Syntax Tree | Builds a lossless tree representation preserving all comment locations, spacing styles, quotes, indentation depths, and token sequences. | **PASS** |
-| **Stage 3** | Semantic Reconstruction | Maps CST mappings and sequences into typed AST structures (`Workflow`, `Job`, `Step`, `Command`). Correctly parses multi-job workflows, needs-dependencies, defaults, and matrix strategies. | **PASS** |
+| **Stage 3** | Semantic Reconstruction | Maps CST mappings and sequences into typed Semantic structures (`Workflow`, `Job`, `Step`, `Command`). Correctly parses multi-job workflows, needs-dependencies, defaults, and matrix strategies. | **PASS** |
 | **Stage 4** | Metadata Resolution | Maps exact character offsets, line/column coordinates, and environment scopes to every expression node. Supports parent scope lookup. | **PASS** |
 | **Stage 5** | Security Analysis | Scans and classifies expressions using strict taint-propagation rules. Recursively tracks environment values instead of classifying `env.*` by name alone. | **PASS** |
 | **Stage 6** | Mutation Planning | Builds a deterministic list of mutations. Automatically skips block scalars, unsupported runners/shells, and pre-existing safe environment bindings. | **PASS** |
 | **Stage 7** | Serialization | Serializes changes back to text via Copy-on-Write modifications. Comments, formatting styles, and spacing are 100% preserved. | **PASS** |
-| **Stage 8** | Verification | Executes a series of post-serialization validations (INV_COW, INV_NODE, INV_ENV) comparing the original AST to the final serialized string. | **PASS** |
+| **Stage 8** | Verification | Executes a series of post-serialization validations (INV_COW, INV_NODE, INV_ENV) comparing the original CST to the final serialized string. | **PASS** |
 
 ---
 

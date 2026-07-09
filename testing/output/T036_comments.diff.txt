@@ -1,0 +1,13 @@
+--- C:\CST\testing\inputs\T036_comments.yml
+
++++ C:\CST\testing\output\T036_comments.output.yml
+
+@@ -9,4 +9,6 @@
+
+       # Step level comment
+       - name: Test step
+         # Another comment before run
+-        run: echo "${{ github.event.issue.title }}" # Trailing comment
++        env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: echo "$ISSUE_TITLE"                    # Trailing comment

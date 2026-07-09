@@ -1,0 +1,14 @@
+--- C:\CST\testing\inputs\T011_two_untrusted.yml
+
++++ C:\CST\testing\output\T011_two_untrusted.output.yml
+
+@@ -4,4 +4,7 @@
+
+   test:
+     runs-on: ubuntu-latest
+     steps:
+-      - run: echo "${{ github.event.issue.title }}-${{ github.event.issue.body }}"
++      - env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++          ISSUE_BODY: ${{ github.event.issue.body }}
++        run: echo "$ISSUE_TITLE-$ISSUE_BODY"

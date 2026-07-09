@@ -1,0 +1,62 @@
+name: Perf Sentinel — trigger on perf-regression label
+
+on:
+  issues:
+    types: [labeled]
+
+jobs:
+  trigger-perf-sentinel:
+    # Only run when the perf-regression label is added
+    if: >
+      github.event.label.name == 'perf-regression' ||
+      github.event.label.name == 'perf-sentinel' ||
+      github.event.label.name == 'performance'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Notify issue — pipeline starting
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: [
+                '## 🔬 Perf Sentinel triggered',
+                '',
+                `Label \`${context.payload.label.name}\` detected. Starting automated performance analysis.`,
+                '',
+                '**Pipeline**:',
+                '1. 🔍 **Triage** — profiling the endpoint and identifying root cause',
+                '2. 🧪 **Hypothesis testing** — 3 parallel Devin sessions will implement and benchmark competing fixes',
+                '3. ⚖️ **Judgment** — winner selected by p95 improvement; recommendation posted here',
+                '',
+                `Track progress: ${{ secrets.PERF_SENTINEL_URL }}/dashboard`,
+              ].join('\n')
+            });
+
+      - name: Call Perf Sentinel orchestrator
+        run: |
+          RESPONSE=$(curl -s -w "\n%{http_code}" \
+            -X POST \
+            "${{ secrets.PERF_SENTINEL_URL }}/trigger/${{ github.event.issue.number }}" \
+            -H "Content-Type: application/json")
+
+          HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
+          BODY=$(echo "$RESPONSE" | head -n-1)
+
+          echo "Response: $BODY"
+          echo "HTTP status: $HTTP_CODE"
+
+          if [ "$HTTP_CODE" -ne 200 ] && [ "$HTTP_CODE" -ne 202 ]; then
+            echo "Orchestrator returned error status $HTTP_CODE"
+            exit 1
+          fi
+
+      - name: Log trigger
+        run: |
+          echo "Perf Sentinel pipeline queued for issue #${{ github.event.issue.number }}"
+          echo "Issue: ${{ github.event.issue.title }}"
+          echo "Dashboard: ${{ secrets.PERF_SENTINEL_URL }}/dashboard"

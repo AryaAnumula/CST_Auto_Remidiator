@@ -1,0 +1,11 @@
+name: block scalar flagged
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Block scalar run
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          echo "Issue title is: $ISSUE_TITLE"

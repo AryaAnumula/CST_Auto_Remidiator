@@ -1,0 +1,13 @@
+--- C:\CST\testing\inputs\T001_single_untrusted.yml
+
++++ C:\CST\testing\output\T001_single_untrusted.output.yml
+
+@@ -4,4 +4,6 @@
+
+   test:
+     runs-on: ubuntu-latest
+     steps:
+-      - run: echo "${{ github.event.issue.title }}"
++      - env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: echo "$ISSUE_TITLE"

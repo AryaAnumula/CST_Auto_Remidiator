@@ -93,6 +93,11 @@ def verify_output(context: VerificationContext) -> VerificationReport:
         f"Total findings: {len(findings)}."
     )
 
+    block_scalar_metrics = {}
+    for p in passes:
+        if p.__class__.__name__ == "FormatPass":
+            block_scalar_metrics = getattr(p, "block_scalar_metrics", {})
+
     return VerificationReport(
         decision=decision,
         findings=findings,
@@ -102,4 +107,5 @@ def verify_output(context: VerificationContext) -> VerificationReport:
         compiler_version="1.0.0",
         verifier_version="1.0.0",
         timestamp=datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        block_scalar_metrics=block_scalar_metrics,
     )

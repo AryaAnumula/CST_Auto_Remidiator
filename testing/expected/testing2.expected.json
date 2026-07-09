@@ -4,16 +4,14 @@
     "job_id": "pr-convco-title-check",
     "step": 1,
     "step_id": null,
-    "action": "BAILED",
-    "reason": "CRLF_DETECTED",
+    "action": "SKIPPED",
+    "reason": "TRUSTED",
     "env_var_added": null,
     "expression_text": "${{ env.CONVCO_VERSION }}",
     "classification": "TRUSTED",
     "scalar_type": "block",
     "start_offset": 63,
-    "end_offset": 88,
-    "startOffset": 363,
-    "endOffset": 388
+    "end_offset": 88
   },
   {
     "file": "testing2.yml",
@@ -27,9 +25,7 @@
     "classification": "UNTRUSTED",
     "scalar_type": "plain",
     "start_offset": 6,
-    "end_offset": 44,
-    "startOffset": 544,
-    "endOffset": 582
+    "end_offset": 44
   },
   {
     "file": "testing2.yml",
@@ -43,72 +39,62 @@
     "classification": "TRUSTED",
     "scalar_type": "plain",
     "start_offset": 5,
-    "end_offset": 32,
-    "startOffset": 766,
-    "endOffset": 793
+    "end_offset": 32
   },
   {
     "file": "testing2.yml",
     "job_id": "dismiss-stale-pr-reviews",
     "step": 1,
     "step_id": null,
-    "action": "BAILED",
-    "reason": "CRLF_DETECTED",
+    "action": "SKIPPED",
+    "reason": "TRUSTED",
     "env_var_added": null,
     "expression_text": "${{ github.repository }}",
     "classification": "TRUSTED",
     "scalar_type": "block",
     "start_offset": 14,
-    "end_offset": 38,
-    "startOffset": 914,
-    "endOffset": 938
+    "end_offset": 38
   },
   {
     "file": "testing2.yml",
     "job_id": "dismiss-stale-pr-reviews",
     "step": 1,
     "step_id": null,
-    "action": "BAILED",
-    "reason": "CRLF_DETECTED",
-    "env_var_added": null,
+    "action": "PATCHED",
+    "reason": null,
+    "env_var_added": "NUMBER",
     "expression_text": "${{ github.event.number }}",
     "classification": "UNTRUSTED",
     "scalar_type": "block",
     "start_offset": 45,
-    "end_offset": 71,
-    "startOffset": 945,
-    "endOffset": 971
+    "end_offset": 71
   },
   {
     "file": "testing2.yml",
     "job_id": "dismiss-stale-pr-reviews",
     "step": 1,
     "step_id": null,
-    "action": "BAILED",
-    "reason": "CRLF_DETECTED",
+    "action": "SKIPPED",
+    "reason": "TRUSTED",
     "env_var_added": null,
     "expression_text": "${{ github.repository }}",
     "classification": "TRUSTED",
     "scalar_type": "block",
     "start_offset": 223,
-    "end_offset": 247,
-    "startOffset": 1153,
-    "endOffset": 1177
+    "end_offset": 247
   },
   {
     "file": "testing2.yml",
     "job_id": "dismiss-stale-pr-reviews",
     "step": 1,
     "step_id": null,
-    "action": "BAILED",
-    "reason": "CRLF_DETECTED",
-    "env_var_added": null,
+    "action": "PATCHED",
+    "reason": null,
+    "env_var_added": "NUMBER",
     "expression_text": "${{ github.event.number }}",
     "classification": "UNTRUSTED",
     "scalar_type": "block",
     "start_offset": 254,
-    "end_offset": 280,
-    "startOffset": 1184,
-    "endOffset": 1210
+    "end_offset": 280
   }
 ]

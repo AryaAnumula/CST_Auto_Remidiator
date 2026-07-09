@@ -59,7 +59,7 @@ def get_mutated_step_indices(context: Any) -> set[tuple[str, int]]:
             from cst_auto_remediator.yaml_cst.parser import parse_yaml
             from cst_auto_remediator.yaml_cst.builder import build_cst
             doc, meta = parse_yaml(context.remediated_yaml.encode("utf-8"))
-            rem_cst = build_cst(doc, meta)
+            rem_cst = build_cst(doc, meta, context.remediated_yaml)
             rem_sem = build_semantic_model(rem_cst)
         except Exception:
             pass

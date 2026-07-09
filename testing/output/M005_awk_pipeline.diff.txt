@@ -1,0 +1,16 @@
+--- C:\CST\testing\inputs\M005_awk_pipeline.yml
+
++++ C:\CST\testing\output\M005_awk_pipeline.output.yml
+
+@@ -4,6 +4,8 @@
+
+   test:
+     runs-on: ubuntu-latest
+     steps:
+-      - run: |
+-          body="${{ github.event.pull_request.body }}"
++      - env:
++          PULL_REQUEST_BODY: ${{ github.event.pull_request.body }}
++        run: |
++          body="$PULL_REQUEST_BODY"
+           echo "$body" | awk '{print $1}'

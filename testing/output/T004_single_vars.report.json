@@ -1,0 +1,16 @@
+[
+  {
+    "file": "testing/inputs/T004_single_vars.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "SKIPPED",
+    "reason": "TRUSTED",
+    "env_var_added": null,
+    "expression_text": "${{ vars.VERSION }}",
+    "classification": "TRUSTED",
+    "scalar_type": "plain",
+    "start_offset": 6,
+    "end_offset": 25
+  }
+]

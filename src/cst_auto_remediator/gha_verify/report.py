@@ -27,6 +27,7 @@ class InvariantCode(Enum):
     INV_COMM = "INV-COMM"
     INV_SECR = "INV-SECR"
     INV_SEME = "INV-SEME"
+    INV_SCALAR = "INV-SCALAR"
 
 
 @dataclass(frozen=True)
@@ -78,3 +79,4 @@ class VerificationReport:
     compiler_version: str = "1.0.0"
     verifier_version: str = "1.0.0"
     timestamp: str = ""
+    block_scalar_metrics: dict[str, int] = field(default_factory=dict)

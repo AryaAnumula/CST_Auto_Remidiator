@@ -1,0 +1,16 @@
+[
+  {
+    "file": "testing/inputs/T007_single_inputs.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "PATCHED",
+    "reason": null,
+    "env_var_added": "INPUTS_NAME",
+    "expression_text": "${{ github.event.inputs.name }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "plain",
+    "start_offset": 6,
+    "end_offset": 37
+  }
+]

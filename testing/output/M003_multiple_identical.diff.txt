@@ -1,0 +1,17 @@
+--- C:\CST\testing\inputs\M003_multiple_identical.yml
+
++++ C:\CST\testing\output\M003_multiple_identical.output.yml
+
+@@ -4,6 +4,8 @@
+
+   test:
+     runs-on: ubuntu-latest
+     steps:
+-      - run: |
+-          echo "${{ github.event.issue.title }}"
+-          git tag "${{ github.event.issue.title }}"
++      - env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: |
++          echo "$ISSUE_TITLE"
++          git tag "$ISSUE_TITLE"

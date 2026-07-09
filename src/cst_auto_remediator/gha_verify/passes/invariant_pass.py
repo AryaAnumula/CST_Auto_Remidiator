@@ -59,7 +59,7 @@ def get_mutated_paths(context: VerificationContext) -> set[tuple[str, ...]]:
             from cst_auto_remediator.yaml_cst.parser import parse_yaml
             from cst_auto_remediator.yaml_cst.builder import build_cst
             doc, meta = parse_yaml(context.remediated_yaml.encode("utf-8"))
-            rem_cst = build_cst(doc, meta)
+            rem_cst = build_cst(doc, meta, context.remediated_yaml)
             rem_sem = build_semantic_model(rem_cst)
         except Exception:
             pass
@@ -222,7 +222,7 @@ class InvariantPass:
         orig_wrapper = MetadataWrapper(orig_wf) if orig_wf else None
         try:
             rem_doc_for_span, rem_meta_for_span = parse_yaml(context.remediated_yaml.encode("utf-8"))
-            rem_cst_for_span = build_cst(rem_doc_for_span, rem_meta_for_span)
+            rem_cst_for_span = build_cst(rem_doc_for_span, rem_meta_for_span, context.remediated_yaml)
             rem_sem_for_span = build_semantic_model(rem_cst_for_span)
             rem_wf = rem_sem_for_span.workflow
             rem_wrapper = MetadataWrapper(rem_wf) if rem_wf else None

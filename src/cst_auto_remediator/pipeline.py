@@ -39,7 +39,7 @@ def semantic_verify(patched_yaml: str, patched_steps: set[tuple[str, int]]) -> b
 
     try:
         doc, meta = parse_yaml(patched_yaml.encode("utf-8"))
-        cst = build_cst(doc, meta)
+        cst = build_cst(doc, meta, patched_yaml)
         semantic = build_semantic_model(cst)
         if semantic.workflow is None:
             return False
@@ -213,7 +213,7 @@ def remediate_file(
     from cst_auto_remediator.gha_metadata.providers import PositionProvider, ExpressionProvider, ScopeProvider
     from cst_auto_remediator.validate import env_var_for_expression, is_step_already_remediated, _existing_env_keys
 
-    cst = build_cst(document, metadata)
+    cst = build_cst(document, metadata, original_text)
     semantic = build_semantic_model(cst)
     if semantic.workflow is None:
         return original_text, []
@@ -446,8 +446,9 @@ def remediate_file(
 
     if return_context:
         try:
+            from cst_auto_remediator.yaml_cst.parser import parse_yaml
             rem_doc, rem_meta = parse_yaml(output_text.encode("utf-8"))
-            rem_cst = build_cst(rem_doc, rem_meta)
+            rem_cst = build_cst(rem_doc, rem_meta, output_text)
             rem_semantic = build_semantic_model(rem_cst)
         except Exception:
             rem_doc = document

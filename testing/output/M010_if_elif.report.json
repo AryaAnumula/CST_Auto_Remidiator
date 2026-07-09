@@ -1,0 +1,30 @@
+[
+  {
+    "file": "testing/inputs/M010_if_elif.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "PATCHED",
+    "reason": null,
+    "env_var_added": "ISSUE_TITLE",
+    "expression_text": "${{ github.event.issue.title }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "block",
+    "start_offset": 7,
+    "end_offset": 38
+  },
+  {
+    "file": "testing/inputs/M010_if_elif.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "PATCHED",
+    "reason": null,
+    "env_var_added": "ISSUE_TITLE",
+    "expression_text": "${{ github.event.issue.title }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "block",
+    "start_offset": 80,
+    "end_offset": 111
+  }
+]

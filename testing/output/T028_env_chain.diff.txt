@@ -1,0 +1,11 @@
+--- C:\CST\testing\inputs\T028_env_chain.yml
+
++++ C:\CST\testing\output\T028_env_chain.output.yml
+
+@@ -7,4 +7,4 @@
+
+       - env:
+           VAL1: ${{ github.event.pull_request.title }}
+           VAL2: ${{ env.VAL1 }}
+-        run: echo "${{ env.VAL2 }}"
++        run: echo "$VAL2"

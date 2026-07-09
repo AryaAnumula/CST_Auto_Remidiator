@@ -50,7 +50,7 @@ The architecture of the CST Auto-Remediator is governed by the following core gu
 * **Immutable Green CST**: The syntax tree is entirely read-only. Modifying a node returns a new node, leaving original structures untouched. This allows structural sharing and safe multi-pass analysis.
 * **Copy-on-Write (CoW)**: When a subtree changes, only nodes on the path from the mutated node up to the tree root are duplicated. All untouched sibling subtrees are structurally shared by reference, minimizing memory allocation.
 * **Strict Separation of Concerns**: Compiler stages have exactly one responsibility. Structural parsing, semantic modeling, metadata generation, and security analysis are strictly separated. 
-* **Metadata Separation**: AST/Semantic nodes remain pure and syntax-oriented. Metadata facts (such as spans, parent linkages, scope variables, and runner shells) are calculated and cached externally in a `MetadataWrapper` using node object IDs (`id(node)`) as index keys.
+* **Metadata Separation**: CST/Semantic nodes remain pure and syntax-oriented. Metadata facts (such as spans, parent linkages, scope variables, and runner shells) are calculated and cached externally in a `MetadataWrapper` using node object IDs (`id(node)`) as index keys.
 * **Post-Serialization Certification**: To guarantee reliability, the verification framework is completely decoupled from the main compiler stages. It treats the serialized output as untrusted and certifies it via five independent read-only verification passes.
 
 ---
@@ -135,7 +135,7 @@ graph LR
 * **Major Files**: [nodes.py](file:///c:/CST/src/cst_auto_remediator/gha_semantic/nodes.py), [scanner.py](file:///c:/CST/src/cst_auto_remediator/gha_semantic/scanner.py), [builder.py](file:///c:/CST/src/cst_auto_remediator/gha_semantic/builder.py).
 
 ### Stage 4: Metadata Separation
-* **Purpose**: Accumulate positions, environment scopes, and runner shell properties without dirtying AST/Semantic nodes.
+* **Purpose**: Accumulate positions, environment scopes, and runner shell properties without dirtying CST/Semantic nodes.
 * **Consumes**: `Workflow` semantic hierarchy.
 * **Produces**: `MetadataWrapper` instance containing cached, resolved metadata providers.
 * **Allowed Dependencies**: `gha_metadata.nodes`, `gha_metadata.providers`, `gha_semantic.nodes`.
@@ -205,7 +205,7 @@ The correctness of the CST Auto-Remediator relies on eight core compiler design 
 | **Immutable Green CST** | All syntax nodes are read-only. Modifications return new instances. | Prevents side-effects during multi-pass analyses and enables clean backtracking. |
 | **Copy-on-Write (CoW)** | Mutating a node duplicates its ancestors up to the root, leaving others unchanged. | Optimizes memory usage by minimizing copying to modified paths. |
 | **Structural Sharing** | Untouched subtrees are shared by reference between original and mutated trees. | Drastically reduces allocation costs and preserves node references. |
-| **Metadata Separation** | Spans, scopes, and shells are cached in a wrapper indexed by node object ID (`id(node)`). | Keeps AST and semantic node classes pure, syntax-focused, and free of analysis state. |
+| **Metadata Separation** | Spans, scopes, and shells are cached in a wrapper indexed by node object ID (`id(node)`). | Keeps CST and semantic node classes pure, syntax-focused, and free of analysis state. |
 | **Semantic Reconstruction** | Walks the raw CST to build a model representing GHA steps and runs. | Decouples structural syntax details from domain-specific GitHub Actions workflow logic. |
 | **Deterministic Analysis** | Replaces statistical/LLM heuristics with exact, scope-based semantic rules. | Ensures builds are reproducible, predictable, and verifiable in safety-critical pipelines. |
 | **Format Preservation** | Detects spacing, restores blank lines, and preserves quote styles. | Ensures diff output contains only security changes, with no formatting drift. |
@@ -420,7 +420,7 @@ To prevent breaking workflow execution, Version 1 intentionally restricts its re
 
 ## 11. Verification Framework (Stage 8 Specification)
 
-Stage 8 acts as a separate certification layer that runs outside the main compiler pipeline to verify the serialized output. It prevents compiler bugs or AST corruption from silently introducing regressions.
+Stage 8 acts as a separate certification layer that runs outside the main compiler pipeline to verify the serialized output. It prevents compiler bugs or CST corruption from silently introducing regressions.
 
 ### Verification Passes
 
@@ -554,7 +554,7 @@ The test suite covers both unit and integration verification. As of Version 1, *
 
 The CST Auto-Remediator introduces seven core contributions to security research:
 
-1. **Deterministic Remediation**: Replaces heuristics with deterministic, AST-level transformations.
+1. **Deterministic Remediation**: Replaces heuristics with deterministic, CST-level transformations.
 2. **Lossless Format Preservation**: Demonstrates that security patches can be applied without altering formatting.
 3. **8-Stage Compiler Architecture**: Adapts compiler design principles to security remediation.
 4. **External Verification**: Separates compilation from verification, providing independent certification of correctness.
@@ -571,7 +571,7 @@ To maintain code quality, contributors must adhere to the following rules:
 ### Stage Decoupling Rules
 * Stage boundaries must be respected. Never import downstream modules from upstream packages (e.g. `yaml_cst` must never import `gha_analysis` or `gha_transform`).
 * Never run network requests, access databases, or write to the file system within a compiler stage. Stages must remain pure, in-memory transformations.
-* Keep AST and Semantic nodes pure and syntax-focused. Never add analysis state fields (e.g. `classification`, `remediated`, `bailout_reason`) to `YamlNode` or `Step` classes. Map these properties in metadata providers or analysis registries instead.
+* Keep CST and Semantic nodes pure and syntax-focused. Never add analysis state fields (e.g. `classification`, `remediated`, `bailout_reason`) to `YamlNode` or `Step` classes. Map these properties in metadata providers or analysis registries instead.
 
 ### Coding Conventions
 * All compiler changes must preserve idempotency.
@@ -597,7 +597,7 @@ python scripts/regenerate_expected.py
 * **Structural Sharing**: Sharing unmodified subtrees by reference between different versions of a data structure.
 * **Taint Analysis**: A security analysis technique that tracks the flow of untrusted input to sensitive command sinks.
 * **Semantic Model**: A model representing GHA workflow concepts (Jobs, Steps, Runs) constructed from raw syntax nodes.
-* **Metadata Wrapper**: An external registry that maps properties to AST/Semantic nodes without modifying the nodes.
+* **Metadata Wrapper**: An external registry that maps properties to CST/Semantic nodes without modifying the nodes.
 * **Verification Pass**: A check that evaluates the output document against syntax, semantic, or formatting invariants.
 * **Idempotence**: A property where applying an operation multiple times yields the same result.
 * **Determinism**: A property where an operation always produces the identical output for a given input.

@@ -1,0 +1,8 @@
+name: M016 Subshell Bailout
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          res=$(echo "${{ github.event.issue.title }}")

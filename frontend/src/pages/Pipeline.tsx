@@ -262,7 +262,7 @@ export const Pipeline: React.FC = () => {
 
             <div className="grid grid-cols-2 gap-3 font-mono text-xs">
               <div className="bg-zinc-950/40 p-3 border border-border/40 rounded-lg">
-                <span className="text-[9px] text-slate-500 block">AST LINES</span>
+                <span className="text-[9px] text-slate-500 block">CST LINES</span>
                 <span className="text-sm font-bold text-white mt-1 block">
                   {originalContent ? metrics.linesParsed.toLocaleString() : "--"}
                 </span>

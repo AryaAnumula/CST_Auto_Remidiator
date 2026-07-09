@@ -2,9 +2,7 @@
 Stage 4 — hardened taint-source classification.
 
 Pure functions: find ${{ ... }} spans (balanced closing) and classify expression
-bodies against UNTRUSTED / TRUSTED / AMBIGUOUS rules with obfuscation normalization.
-
-No YAML traversal — see traverse.py for orchestration.
+bodies against UNTRUSTED / TRUSTED / AMBIGUOUS rules with normalization.
 
 MAINTAINER NOTE: When you change this file, update explanation.md at the project root.
 """
@@ -20,40 +18,16 @@ warnings.warn(
 import re
 
 from cst_auto_remediator.models import Classification
+from cst_auto_remediator.gha_analysis.nodes import TrustLevel
+from cst_auto_remediator.gha_analysis.trust_registry import lookup_path_trust
 
-_UNTRUSTED_PREFIXES = (
-    "github.event.",
-)
-_UNTRUSTED_EXACT = frozenset({"github.head_ref", "github.base_ref"})
-_FROMJSON_INPUTS = re.compile(r"fromJSON\s*\(\s*inputs\.", re.IGNORECASE)
-
-_TRUSTED_PREFIXES = (
-    "secrets.",
-    "vars.",
-)
-_TRUSTED_EXACT = frozenset({"github.sha", "github.run_id"})
-
-# Embedded path detection after normalization (format/join/paren/bracket evasion).
-_UNTRUSTED_PATH_PATTERN = re.compile(
-    r"(?:"
-    r"github\.event(?:\.[\w]+|\[\s*['\"][\w]+['\"]\s*\])*"
-    r"|github\s*\[\s*['\"]event['\"]\s*\]"
-    r"|github\.(?:head_ref|base_ref)\b"
-    r"|github\s*\[\s*['\"](?:head_ref|base_ref)['\"]\s*\]"
-    r")",
-    re.IGNORECASE,
-)
-_TRUSTED_PATH_PATTERN = re.compile(
-    r"(?:"
-    r"(?:secrets|vars)\.(?:[\w]+|\[\s*['\"][\w]+['\"]\s*\])+"
-    r"|github\.(?:sha|run_id)\b"
-    r"|github\s*\[\s*['\"](?:sha|run_id)['\"]\s*\]"
-    r")",
-    re.IGNORECASE,
-)
-_AMBIGUOUS_INPUTS_PATTERN = re.compile(r"\binputs\.[\w]+", re.IGNORECASE)
-_BRACKET_SEGMENT = re.compile(r"([\w]+)\[\s*['\"]([\w]+)['\"]\s*\]")
+_BRACKET_SEGMENT = re.compile(r"([\w]+)\[\s*['\"]([\w-]+)['\"]\s*\]")
 _NUMERIC_INDEX = re.compile(r"\[(\d+)\]")
+
+_PATH_PATTERN = re.compile(
+    r"\b[a-zA-Z_][\w-]*(?:\.[\w-]+|\[\s*['\"][\w-]+['\"]\s*\])+",
+    re.IGNORECASE,
+)
 
 
 def extract_expression_body(expression_text: str) -> str:
@@ -65,9 +39,7 @@ def extract_expression_body(expression_text: str) -> str:
 def _find_expression_close(text: str, start: int) -> int:
     """
     Return the exclusive end index of a ``${{ ... }}`` span starting at *start*.
-
-    Uses balanced ``}}`` scanning so nested ``${{`` inside the body does not
-    terminate the match early (double-wrap / string-literal edge class).
+    Uses balanced ``}}`` scanning.
     """
     if start + 3 > len(text) or text[start : start + 3] != "${{":
         return -1
@@ -91,9 +63,6 @@ def _find_expression_close(text: str, start: int) -> int:
 def find_expressions(value: str) -> list[tuple[str, int, int]]:
     """
     Find all ``${{ ... }}`` spans in *value*.
-
-    Returns a list of (expression_text, start_offset, end_offset) tuples
-    relative to *value*. Offsets are byte-accurate across logical lines.
     """
     results: list[tuple[str, int, int]] = []
     offset = 0
@@ -138,7 +107,7 @@ def _unwrap_balanced_outer_parens(text: str) -> str | None:
 
 
 def _strip_inline_path_parens(text: str) -> str:
-    """Remove parens wrapping a ``github.*`` path segment: ``(github.event).x``."""
+    """Remove parens wrapping a segment: ``(github.event).x``."""
     pattern = re.compile(r"\(\s*(github\.[\w.]+)\s*\)")
     previous = None
     while previous != text:
@@ -150,10 +119,6 @@ def _strip_inline_path_parens(text: str) -> str:
 def normalize_for_classification(body: str) -> str:
     """
     Canonicalize an expression body for deterministic prefix / path matching.
-
-    Handles parenthetical wrapping, bracket property access, and numeric indices
-    without altering string-literal contents beyond bracket-to-dot conversion on
-    identifier paths.
     """
     text = body.strip()
 
@@ -173,67 +138,39 @@ def normalize_for_classification(body: str) -> str:
     return text
 
 
-def _contains_untrusted_path(text: str) -> bool:
-    normalized = normalize_for_classification(text)
-    compact = re.sub(r"\s+", "", normalized)
-
-    for prefix in _UNTRUSTED_PREFIXES:
-        if compact.startswith(prefix) or f".{prefix}" in compact:
-            return True
-    if compact in _UNTRUSTED_EXACT:
-        return True
-    if _FROMJSON_INPUTS.search(compact):
-        return True
-    if _UNTRUSTED_PATH_PATTERN.search(normalized):
-        return True
-    return False
-
-
-def _contains_trusted_path(text: str) -> bool:
-    normalized = normalize_for_classification(text)
-    if _TRUSTED_PATH_PATTERN.search(normalized):
-        return True
-    compact = re.sub(r"\s+", "", normalized)
-    for prefix in _TRUSTED_PREFIXES:
-        if compact.startswith(prefix):
-            return True
-    if compact in _TRUSTED_EXACT:
-        return True
-    return False
+def extract_paths(expr_body: str) -> list[str]:
+    """Find all context paths inside the expression body."""
+    results = []
+    for match in _PATH_PATTERN.finditer(expr_body):
+        results.append(match.group(0))
+    return results
 
 
 def classify_expression(expression_body: str) -> Classification:
     """
-    Classify a single expression body using hardened Stage 4 rules.
-
-    Order (bailout-first for ambiguous workflow inputs):
-
-    1. UNTRUSTED — direct prefix, fromJSON(inputs.*), or embedded github.event /
-       head_ref / base_ref after normalization (parens, brackets, format wrappers).
-    2. TRUSTED — secrets.*, vars.*, github.sha, github.run_id (no untrusted paths).
-    3. AMBIGUOUS — everything else (including bare ``inputs.*`` per architecture).
+    Classify a single expression body using centralized registry lookup.
     """
     body = expression_body.strip()
-    normalized = normalize_for_classification(body)
-
-    if _contains_untrusted_path(body):
-        return Classification.UNTRUSTED
-
-    for prefix in _UNTRUSTED_PREFIXES:
-        if normalized.startswith(prefix):
-            return Classification.UNTRUSTED
-    if normalized in _UNTRUSTED_EXACT:
-        return Classification.UNTRUSTED
-    if _FROMJSON_INPUTS.search(normalized):
-        return Classification.UNTRUSTED
-
-    if _contains_trusted_path(body):
+    normalized_body = normalize_for_classification(body)
+    paths = extract_paths(normalized_body)
+    if not paths:
         return Classification.TRUSTED
 
-    for prefix in _TRUSTED_PREFIXES:
-        if normalized.startswith(prefix):
-            return Classification.TRUSTED
-    if normalized in _TRUSTED_EXACT:
-        return Classification.TRUSTED
+    trusts = set()
+    for p in paths:
+        norm = normalize_for_classification(p)
+        t, _ = lookup_path_trust(norm, trigger_events=set())
 
-    return Classification.AMBIGUOUS
+        if t is TrustLevel.TRUSTED:
+            trusts.add(Classification.TRUSTED)
+        elif t is TrustLevel.UNTRUSTED:
+            trusts.add(Classification.UNTRUSTED)
+        else:
+            trusts.add(Classification.AMBIGUOUS)
+
+    if Classification.UNTRUSTED in trusts:
+        return Classification.UNTRUSTED
+    elif Classification.AMBIGUOUS in trusts:
+        return Classification.AMBIGUOUS
+    else:
+        return Classification.TRUSTED

@@ -1,0 +1,28 @@
+name: Build Notifications
+
+on: [pull_request]
+
+jobs:
+  build-notification:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+        
+      - name: Get PR title
+        id: prtitle
+        run: echo "::set-output name=title::$(echo ${{ github.event.pull_request.title }})"
+        shell: bash
+      
+      - name: Commit with PR title
+        run: |
+          git config --global user.email "actions@github.com"
+          git config --global user.name "GitHub Action"
+          git commit -am ${{ steps.prtitle.outputs.title }}
+        shell: bash
+        
+      - name: Notify build system
+        run: |
+          # Implement your notification system logic here
+          echo PR Title: ${{ steps.prtitle.outputs.title }}
+        shell: bash

@@ -1,0 +1,18 @@
+--- C:\CST\testing\inputs\M002_multiple_expressions.yml
+
++++ C:\CST\testing\output\M002_multiple_expressions.output.yml
+
+@@ -4,6 +4,9 @@
+
+   test:
+     runs-on: ubuntu-latest
+     steps:
+-      - run: |
+-          ref="${{ github.head_ref }}"
+-          base="${{ github.base_ref }}"
++      - env:
++          HEAD_REF: ${{ github.head_ref }}
++          BASE_REF: ${{ github.base_ref }}
++        run: |
++          ref="$HEAD_REF"
++          base="$BASE_REF"

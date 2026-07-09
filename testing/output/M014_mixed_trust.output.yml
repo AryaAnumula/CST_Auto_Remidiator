@@ -1,0 +1,11 @@
+name: M014 Mixed Trust
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          echo "${{ github.sha }}" # Trusted
+          echo "$ISSUE_TITLE" # Untrusted

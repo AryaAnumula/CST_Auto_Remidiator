@@ -1,0 +1,16 @@
+[
+  {
+    "file": "testing/inputs/M004_sed_pipeline.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "PATCHED",
+    "reason": null,
+    "env_var_added": "PULL_REQUEST_TITLE",
+    "expression_text": "${{ github.event.pull_request.title }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "block",
+    "start_offset": 7,
+    "end_offset": 45
+  }
+]

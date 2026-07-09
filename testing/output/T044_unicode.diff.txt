@@ -1,0 +1,13 @@
+--- C:\CST\testing\inputs\T044_unicode.yml
+
++++ C:\CST\testing\output\T044_unicode.output.yml
+
+@@ -4,4 +4,6 @@
+
+   test:
+     runs-on: ubuntu-latest
+     steps:
+-      - run: 'echo "Japanese: こんにちは - ${{ github.event.issue.title }}"'
++      - env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: 'echo "Japanese: こんにちは - $ISSUE_TITLE"'

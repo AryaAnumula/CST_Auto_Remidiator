@@ -1,0 +1,13 @@
+--- C:\CST\testing\inputs\T064_matrix.yml
+
++++ C:\CST\testing\output\T064_matrix.output.yml
+
+@@ -7,4 +7,6 @@
+
+       matrix:
+         os: [ubuntu-latest, windows-latest]
+     steps:
+-      - run: echo "${{ github.event.issue.title }}"
++      - env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: echo "$ISSUE_TITLE"

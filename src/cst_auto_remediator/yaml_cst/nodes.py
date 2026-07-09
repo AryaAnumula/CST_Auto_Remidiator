@@ -85,6 +85,8 @@ class YamlScalar(YamlNode):
     value: Any = None
     raw_text: str = ""
     style: str = "PLAIN"  # PLAIN, SINGLE_QUOTED, DOUBLE_QUOTED
+    chomping: str = ""
+    indent_indicator: str = ""
 
     def with_value(self, new_value: Any, new_raw: str | None = None) -> YamlScalar:
         raw = new_raw if new_raw is not None else str(new_value)

@@ -1,0 +1,30 @@
+[
+  {
+    "file": "testing/inputs/M006_git_commands.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "PATCHED",
+    "reason": null,
+    "env_var_added": "HEAD_REF",
+    "expression_text": "${{ github.head_ref }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "block",
+    "start_offset": 18,
+    "end_offset": 40
+  },
+  {
+    "file": "testing/inputs/M006_git_commands.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "PATCHED",
+    "reason": null,
+    "env_var_added": "HEAD_REF",
+    "expression_text": "${{ github.head_ref }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "block",
+    "start_offset": 56,
+    "end_offset": 78
+  }
+]

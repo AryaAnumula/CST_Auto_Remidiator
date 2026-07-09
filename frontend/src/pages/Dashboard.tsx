@@ -111,7 +111,7 @@ export const Dashboard: React.FC = () => {
               </div>
               <div className="flex items-center space-x-2.5 text-slate-300">
                 <CheckCircle className="h-4 w-4 text-emerald-500 shrink-0" />
-                <span>Copy-on-Write AST modifications</span>
+                <span>Copy-on-Write CST modifications</span>
               </div>
               <div className="flex items-center space-x-2.5 text-slate-300">
                 <CheckCircle className="h-4 w-4 text-emerald-500 shrink-0" />

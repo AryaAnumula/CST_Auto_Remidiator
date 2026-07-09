@@ -1,0 +1,12 @@
+--- C:\CST\testing\inputs\T024_job_env.yml
+
++++ C:\CST\testing\output\T024_job_env.output.yml
+
+@@ -6,4 +6,5 @@
+
+     env:
+       PR_TITLE: ${{ github.event.pull_request.title }}
+     steps:
+-      - run: echo "${{ env.PR_TITLE }}"
++      - env: {}
++        run: echo "$PR_TITLE"

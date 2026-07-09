@@ -1,0 +1,14 @@
+--- C:\CST\testing\inputs\T076_bash.yml
+
++++ C:\CST\testing\output\T076_bash.output.yml
+
+@@ -4,5 +4,7 @@
+
+   test:
+     runs-on: ubuntu-latest
+     steps:
+-      - run: echo "${{ github.event.issue.title }}"
++      - env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: echo "$ISSUE_TITLE"
+         shell: bash

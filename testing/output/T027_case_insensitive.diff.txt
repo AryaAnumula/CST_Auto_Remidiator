@@ -1,0 +1,11 @@
+--- C:\CST\testing\inputs\T027_case_insensitive.yml
+
++++ C:\CST\testing\output\T027_case_insensitive.output.yml
+
+@@ -6,4 +6,4 @@
+
+     steps:
+       - env:
+           PR_TITLE: ${{ github.event.pull_request.title }}
+-        run: echo "${{ env.pr_title }}"
++        run: echo "$PR_TITLE"

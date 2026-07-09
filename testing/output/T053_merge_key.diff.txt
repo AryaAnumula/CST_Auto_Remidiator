@@ -1,0 +1,24 @@
+--- C:\CST\testing\inputs\T053_merge_key.yml
+
++++ C:\CST\testing\output\T053_merge_key.output.yml
+
+@@ -1,11 +1,14 @@
+
+ name: T053_merge_key
+ on: push
+-
+-.default_step: &default_step
++.default_step:
+   runs-on: ubuntu-latest
+ 
+ jobs:
+   test:
+-    <<: *default_step
++    <<:
++      runs-on: ubuntu-latest
+     steps:
+-      - run: echo "${{ github.event.issue.title }}"
++      - env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: echo "$ISSUE_TITLE"
++    runs-on: ubuntu-latest

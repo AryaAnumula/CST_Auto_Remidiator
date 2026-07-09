@@ -1,0 +1,14 @@
+--- C:\CST\testing\inputs\T051_anchor.yml
+
++++ C:\CST\testing\output\T051_anchor.output.yml
+
+@@ -4,5 +4,6 @@
+
+   test:
+     runs-on: ubuntu-latest
+     steps:
+-      - &run_cmd
+-        run: echo "${{ github.event.issue.title }}"
++      - env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: echo "$ISSUE_TITLE"

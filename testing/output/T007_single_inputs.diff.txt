@@ -1,0 +1,13 @@
+--- C:\CST\testing\inputs\T007_single_inputs.yml
+
++++ C:\CST\testing\output\T007_single_inputs.output.yml
+
+@@ -4,4 +4,6 @@
+
+   test:
+     runs-on: ubuntu-latest
+     steps:
+-      - run: echo "${{ github.event.inputs.name }}"
++      - env:
++          INPUTS_NAME: ${{ github.event.inputs.name }}
++        run: echo "$INPUTS_NAME"

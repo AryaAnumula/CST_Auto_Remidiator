@@ -46,6 +46,26 @@ def _make_env_entry(entry: EnvVarEntry) -> YamlKeyValue:
     )
 
 
+def _preserve_trailing_newlines(original_text: str, new_text: str) -> str:
+    if not isinstance(original_text, str) or not isinstance(new_text, str):
+        return new_text
+    # Count trailing newlines/carriage returns in original_text
+    suffix_chars = []
+    for char in reversed(original_text):
+        if char in ("\n", "\r"):
+            suffix_chars.append(char)
+        else:
+            break
+    suffix = "".join(reversed(suffix_chars))
+    
+    # Strip any trailing newlines/carriage returns from new_text
+    new_text_stripped = new_text
+    while new_text_stripped and new_text_stripped[-1] in ("\n", "\r"):
+        new_text_stripped = new_text_stripped[:-1]
+        
+    return new_text_stripped + suffix
+
+
 class CSTTransformer:
     def transform(self, plan: MutationPlan) -> TransformationResult:
         if plan.workflow is None:
@@ -92,6 +112,7 @@ class CSTTransformer:
             raise Stage6InvariantError("run command value must be a string for transformation")
 
         new_script = apply_rtl_substitutions(command.value, mutation.replacements)
+        new_script = _preserve_trailing_newlines(command.value, new_script)
         new_command = command.with_value(new_script, new_script)
         new_run_entry = run_entry.with_value(new_command)
 

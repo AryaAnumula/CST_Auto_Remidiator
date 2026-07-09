@@ -20,6 +20,52 @@ from ruamel.yaml.scalarstring import (
     PlainScalarString,
     SingleQuotedScalarString,
 )
+from ruamel.yaml.representer import RoundTripRepresenter
+import ruamel.yaml.emitter
+
+class PreservedLiteralScalarString(LiteralScalarString):
+    __slots__ = ('preserved_indent', 'preserved_chomping')
+    def __new__(cls, value: str, anchor: Any = None, indent: str = "", chomping: str = "") -> Any:
+        self = LiteralScalarString.__new__(cls, value, anchor=anchor)
+        self.preserved_indent = indent
+        self.preserved_chomping = chomping
+        return self
+
+class PreservedFoldedScalarString(FoldedScalarString):
+    __slots__ = ('preserved_indent', 'preserved_chomping')
+    def __new__(cls, value: str, anchor: Any = None, indent: str = "", chomping: str = "") -> Any:
+        self = FoldedScalarString.__new__(cls, value, anchor=anchor)
+        self.preserved_indent = indent
+        self.preserved_chomping = chomping
+        return self
+
+RoundTripRepresenter.add_representer(PreservedLiteralScalarString, RoundTripRepresenter.represent_literal_scalarstring)
+RoundTripRepresenter.add_representer(PreservedFoldedScalarString, RoundTripRepresenter.represent_folded_scalarstring)
+
+# Monkeypatch Emitter.determine_block_hints to preserve original indicators if present
+if not hasattr(ruamel.yaml.emitter.Emitter, "_original_determine_block_hints"):
+    ruamel.yaml.emitter.Emitter._original_determine_block_hints = ruamel.yaml.emitter.Emitter.determine_block_hints
+    
+    def patched_determine_block_hints(self, text: Any) -> Any:
+        preserved_indent = getattr(text, "preserved_indent", "")
+        preserved_chomping = getattr(text, "preserved_chomping", "")
+        if preserved_indent or preserved_chomping:
+            indent = int(preserved_indent) if preserved_indent else 0
+            indicator = preserved_chomping
+            hints = (preserved_indent if preserved_indent else "") + (preserved_chomping if preserved_chomping else "")
+            # When an explicit indent indicator is set, adjust self.indent so
+            # the emitter writes content at the correct column.
+            if indent > 0:
+                parent_indent = 0
+                if self.indents and self.indents.values:
+                    val = self.indents.values[-1][0]
+                    parent_indent = val if val is not None else 0
+                self.indent = parent_indent + indent
+            return hints, indent, indicator
+        return self._original_determine_block_hints(text)
+        
+    ruamel.yaml.emitter.Emitter.determine_block_hints = patched_determine_block_hints
+
 
 from cst_auto_remediator.yaml_cst.nodes import (
     YamlDocument,
@@ -73,6 +119,57 @@ def _build_orig_to_copy(orig: Any, copied: Any, orig_to_copy: dict[int, Any]) ->
             _build_orig_to_copy(orig[idx], copied[idx], orig_to_copy)
 
 
+def _copy_anchors(orig: Any, copied: Any, visited: set[int] | None = None) -> None:
+    if visited is None:
+        visited = set()
+    if id(orig) in visited:
+        return
+    visited.add(id(orig))
+
+    if hasattr(orig, "yaml_anchor") and callable(orig.yaml_anchor):
+        anchor = orig.yaml_anchor()
+        if anchor is not None:
+            copied.yaml_set_anchor(anchor.value)
+            copied.yaml_anchor().always_dump = True
+
+    if isinstance(orig, dict) and isinstance(copied, dict):
+        for k in orig:
+            if k in copied:
+                _copy_anchors(orig[k], copied[k], visited)
+    elif isinstance(orig, list) and isinstance(copied, list):
+        for idx in range(min(len(orig), len(copied))):
+            _copy_anchors(orig[idx], copied[idx], visited)
+
+
+def _fix_deepcopy_references(orig: Any, copied: Any, orig_to_copy: dict[int, Any], visited: set[int] | None = None) -> None:
+    if visited is None:
+        visited = set()
+    if id(copied) in visited:
+        return
+    visited.add(id(copied))
+
+    if hasattr(orig, "_yaml_merge") and orig._yaml_merge:
+        # Clone the original MergeValue object using copy.copy to keep the custom type and attributes
+        new_merge = copy.copy(orig._yaml_merge)
+        new_list = []
+        for orig_item in orig._yaml_merge.value:
+            copied_item = orig_to_copy.get(id(orig_item))
+            if copied_item is not None:
+                new_list.append(copied_item)
+            else:
+                new_list.append(orig_item)
+        new_merge.value = new_list
+        copied._yaml_merge = new_merge
+
+    if isinstance(orig, dict) and isinstance(copied, dict):
+        for k in orig:
+            if k in copied:
+                _fix_deepcopy_references(orig[k], copied[k], orig_to_copy, visited)
+    elif isinstance(orig, list) and isinstance(copied, list):
+        for idx in range(min(len(orig), len(copied))):
+            _fix_deepcopy_references(orig[idx], copied[idx], orig_to_copy, visited)
+
+
 def to_ruamel(node: YamlNode) -> Any:
     """Construct new ruamel.yaml structures for brand-new/mutated nodes recursively."""
     if isinstance(node, YamlScalar):
@@ -81,15 +178,13 @@ def to_ruamel(node: YamlNode) -> Any:
         elif node.style == "DOUBLE_QUOTED":
             return DoubleQuotedScalarString(node.value)
         elif node.style == "FOLDED":
-            val = node.value
-            if isinstance(val, str) and not val.endswith("\n"):
-                val += "\n"
-            return FoldedScalarString(val)
+            if node.chomping:
+                return PreservedFoldedScalarString(node.value, indent="", chomping=node.chomping)
+            return FoldedScalarString(node.value)
         elif node.style == "LITERAL":
-            val = node.value
-            if isinstance(val, str) and not val.endswith("\n"):
-                val += "\n"
-            return LiteralScalarString(val)
+            if node.chomping:
+                return PreservedLiteralScalarString(node.value, indent="", chomping=node.chomping)
+            return LiteralScalarString(node.value)
         else:
             if node.value is None:
                 return None
@@ -306,12 +401,89 @@ def restore_blank_lines(original_text: str, serialized_text: str) -> str:
 
     final_lines = []
     for idx, line in enumerate(ser_non_blank):
+        if line.strip() == "..." and idx == len(ser_non_blank) - 1:
+            final_lines.extend(orig_trailing_blanks)
         final_lines.extend(ser_preceding_blanks[idx])
         final_lines.append(line)
 
-    final_lines.extend(orig_trailing_blanks)
+    if not (ser_non_blank and ser_non_blank[-1].strip() == "..."):
+        final_lines.extend(orig_trailing_blanks)
 
     return line_ending.join(final_lines) + line_ending
+
+
+def _preserve_ruamel_scalars(
+    mutated_node: YamlNode,
+    copy_ruamel: Any,
+    cst_to_ruamel: dict[int, Any],
+    orig_to_copy: dict[int, Any],
+) -> None:
+    """Replace ruamel scalar values with Preserved* subclasses that carry
+    the original chomping indicator so the emitter reproduces it exactly.
+
+    Explicit indentation indicators (|2, >4) are intentionally NOT preserved
+    because they are position-dependent — env-block injection shifts the
+    content column, making the original indicator semantically incorrect.
+    """
+    if isinstance(mutated_node, YamlMapping):
+        for entry in mutated_node.entries:
+            key_str = entry.key.value
+            if isinstance(copy_ruamel, dict) and key_str in copy_ruamel:
+                val_node = entry.value
+                current_copy_val = copy_ruamel[key_str]
+                if isinstance(val_node, YamlScalar):
+                    if val_node.style in ("LITERAL", "FOLDED") and val_node.chomping:
+                        anchor = getattr(current_copy_val, "_yaml_anchor", None)
+                        if val_node.style == "LITERAL":
+                            new_val = PreservedLiteralScalarString(
+                                val_node.value,
+                                anchor=anchor,
+                                indent="",
+                                chomping=val_node.chomping
+                            )
+                        else:
+                            new_val = PreservedFoldedScalarString(
+                                val_node.value,
+                                anchor=anchor,
+                                indent="",
+                                chomping=val_node.chomping
+                            )
+                        if hasattr(current_copy_val, "comment"):
+                            new_val.comment = current_copy_val.comment
+                        copy_ruamel[key_str] = new_val
+                elif isinstance(val_node, YamlMapping) and isinstance(current_copy_val, dict):
+                    _preserve_ruamel_scalars(val_node, current_copy_val, cst_to_ruamel, orig_to_copy)
+                elif isinstance(val_node, YamlSequence) and isinstance(current_copy_val, list):
+                    _preserve_ruamel_scalars(val_node, current_copy_val, cst_to_ruamel, orig_to_copy)
+                    
+    elif isinstance(mutated_node, YamlSequence):
+        for idx, item in enumerate(mutated_node.items):
+            if isinstance(copy_ruamel, list) and idx < len(copy_ruamel):
+                current_copy_item = copy_ruamel[idx]
+                if isinstance(item, YamlScalar):
+                    if item.style in ("LITERAL", "FOLDED") and item.chomping:
+                        anchor = getattr(current_copy_item, "_yaml_anchor", None)
+                        if item.style == "LITERAL":
+                            new_val = PreservedLiteralScalarString(
+                                item.value,
+                                anchor=anchor,
+                                indent="",
+                                chomping=item.chomping
+                            )
+                        else:
+                            new_val = PreservedFoldedScalarString(
+                                item.value,
+                                anchor=anchor,
+                                indent="",
+                                chomping=item.chomping
+                            )
+                        if hasattr(current_copy_item, "comment"):
+                            new_val.comment = current_copy_item.comment
+                        copy_ruamel[idx] = new_val
+                elif isinstance(item, YamlMapping) and isinstance(current_copy_item, dict):
+                    _preserve_ruamel_scalars(item, current_copy_item, cst_to_ruamel, orig_to_copy)
+                elif isinstance(item, YamlSequence) and isinstance(current_copy_item, list):
+                    _preserve_ruamel_scalars(item, current_copy_item, cst_to_ruamel, orig_to_copy)
 
 
 def serialize_document(
@@ -341,6 +513,10 @@ def serialize_document(
         final_ruamel = copy.deepcopy(original_ruamel_root)
         orig_to_copy: dict[int, Any] = {}
         _build_orig_to_copy(original_ruamel_root, final_ruamel, orig_to_copy)
+        
+        # Repair anchors and merge key references on the deepcopied structure
+        _copy_anchors(original_ruamel_root, final_ruamel)
+        _fix_deepcopy_references(original_ruamel_root, final_ruamel, orig_to_copy)
 
         if mutated_document.root is not None:
             sync_cst_to_ruamel(
@@ -349,6 +525,14 @@ def serialize_document(
                 context.cst_to_ruamel,
                 orig_to_copy,
             )
+
+            _preserve_ruamel_scalars(
+                mutated_document.root,
+                final_ruamel,
+                context.cst_to_ruamel,
+                orig_to_copy,
+            )
+
 
     # Output generation
     yaml_printer = YAML(typ="rt")

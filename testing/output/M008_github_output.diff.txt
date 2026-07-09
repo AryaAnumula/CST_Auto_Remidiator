@@ -1,0 +1,15 @@
+--- C:\CST\testing\inputs\M008_github_output.yml
+
++++ C:\CST\testing\output\M008_github_output.output.yml
+
+@@ -4,5 +4,7 @@
+
+   test:
+     runs-on: ubuntu-latest
+     steps:
+-      - run: |
+-          echo "title=${{ github.event.pull_request.title }}" >> "$GITHUB_OUTPUT"
++      - env:
++          PULL_REQUEST_TITLE: ${{ github.event.pull_request.title }}
++        run: |
++          echo "title=$PULL_REQUEST_TITLE" >> "$GITHUB_OUTPUT"

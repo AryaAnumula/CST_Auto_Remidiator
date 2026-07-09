@@ -30,7 +30,7 @@ backend/
 │   │
 │   ├── compiler/             # APPLICATION ADAPTER LAYER
 │   │   ├── adapter.py        # RealCompilerService implementation
-│   │   ├── mapper.py         # Data mapping (AST/coordinates to schemas)
+│   │   ├── mapper.py         # Data mapping (CST/coordinates to schemas)
 │   │   └── service.py        # CompilerService abstract interface
 │   │
 │   ├── schemas/              # PYDANTIC MODEL SCHEMAS

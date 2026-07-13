@@ -22,6 +22,7 @@ interface ScanState {
   jobQueueState: "idle" | "queued" | "running" | "finished" | "failed"
   progressState: "idle" | "uploading" | "analyzing" | "transforming" | "verifying" | "done"
   fileHistory: FileHistoryEntry[]
+  remediateScrollTop: number
   setOriginalContent: (content: string) => void
   setRemediatedContent: (content: string) => void
   setAnalysisResults: (results: AnalysisApiResponse | null) => void
@@ -30,6 +31,7 @@ interface ScanState {
   setSelectedDiagnostic: (diagnostic: DiagnosticEntry | null) => void
   setJobQueueState: (state: "idle" | "queued" | "running" | "finished" | "failed") => void
   setProgressState: (state: "idle" | "uploading" | "analyzing" | "transforming" | "verifying" | "done") => void
+  setRemediateScrollTop: (scrollTop: number) => void
   addFileHistory: (name: string, content: string) => void
   resetScan: () => void
 }
@@ -53,6 +55,7 @@ export const useScanStore = create<ScanState>((set, get) => ({
   jobQueueState: "idle",
   progressState: "idle",
   fileHistory: getStoredHistory(),
+  remediateScrollTop: 0,
 
   setOriginalContent: (content) => set({ originalContent: content }),
   setRemediatedContent: (content) => set({ remediatedContent: content }),
@@ -63,6 +66,7 @@ export const useScanStore = create<ScanState>((set, get) => ({
   
   setJobQueueState: (jobQueueState) => set({ jobQueueState }),
   setProgressState: (progressState) => set({ progressState }),
+  setRemediateScrollTop: (remediateScrollTop) => set({ remediateScrollTop }),
   
   addFileHistory: (name, content) => {
     const entry: FileHistoryEntry = {
@@ -86,6 +90,7 @@ export const useScanStore = create<ScanState>((set, get) => ({
       selectedDiagnostic: null,
       jobQueueState: "idle",
       progressState: "idle",
+      remediateScrollTop: 0,
     })
   },
 }))

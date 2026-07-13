@@ -14,6 +14,23 @@
   --warning: 38 92% 50%;
   --error: 0 84.2% 60.2%;
   --sidebar: 240 10% 4.9%;
+
+  /* Diff colors custom theme variables */
+  --diff-add: rgba(16, 185, 129, 0.12);
+  --diff-add-text: #6ee7b7;
+  --diff-add-border: rgba(16, 185, 129, 0.4);
+  --diff-delete: rgba(239, 68, 68, 0.12);
+  --diff-delete-text: #fca5a5;
+  --diff-delete-border: rgba(239, 68, 68, 0.4);
+  --diff-context-bg: transparent;
+  --sidebar-bg: hsl(240 10% 4.9%);
+  --card-bg: hsl(240 10% 5.9%);
+
+  --diff-delete-row: rgba(239, 68, 68, 0.05);
+  --diff-delete-token: rgba(239, 68, 68, 0.25);
+  --diff-add-row: rgba(16, 185, 129, 0.05);
+  --diff-add-token: rgba(16, 185, 129, 0.25);
+  --diff-current-glow: 0 0 0 2px rgba(16, 185, 129, 0.4), inset 0 0 10px rgba(16, 185, 129, 0.15);
 }
 
 .light {
@@ -30,6 +47,16 @@
   --warning: 38 92% 50%;
   --error: 0 84.2% 60.2%;
   --sidebar: 240 4.8% 95.9%;
+
+  /* Diff colors light mode */
+  --diff-add: rgba(16, 185, 129, 0.08);
+  --diff-add-text: #047857;
+  --diff-add-border: rgba(16, 185, 129, 0.3);
+  --diff-delete: rgba(220, 38, 38, 0.08);
+  --diff-delete-text: #b91c1c;
+  --diff-delete-border: rgba(220, 38, 38, 0.3);
+  --sidebar-bg: hsl(240 4.8% 95.9%);
+  --card-bg: hsl(0 0% 100%);
 }
 
 body {
@@ -44,3 +71,77 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+/* Code editor typography and styling */
+.code-font {
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-ligatures: common-ligatures;
+  tab-size: 2;
+  line-height: 1.75;
+}
+
+/* Flash highlight animation */
+@keyframes row-flash {
+  0% {
+    background-color: rgba(16, 185, 129, 0.3);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.animate-flash {
+  animation: row-flash 1.2s ease-out;
+}
+
+/* Modern thin scrollbars */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: hsla(240, 3.7%, 15.9%, 0.4);
+  border-radius: 3px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: hsla(142.1, 76.2%, 36.3%, 0.4);
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.diff-deletion {
+  background-color: var(--diff-delete-row, rgba(239, 68, 68, 0.04)) !important;
+  border-left: 4px solid var(--diff-delete-border, #ef4444) !important;
+}
+
+.diff-addition {
+  background-color: var(--diff-add-row, rgba(16, 185, 129, 0.03)) !important;
+  border-left: 4px solid var(--diff-add-border, #10b981) !important;
+}
+
+.row-active-glow {
+  box-shadow: var(--diff-current-glow, 0 0 0 2px rgba(16, 185, 129, 0.4), inset 0 0 10px rgba(16, 185, 129, 0.15)) !important;
+  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+}
+
+/* Thin Scrollbar overrides */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgba(162, 162, 162, 0.25) !important;
+  border-radius: 6px !important;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(16, 185, 129, 0.5) !important;
+}
+

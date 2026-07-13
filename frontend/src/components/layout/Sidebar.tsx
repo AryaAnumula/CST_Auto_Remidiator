@@ -9,7 +9,10 @@ import {
   BookOpen,
   Settings as SettingsIcon,
   FileText,
+  Menu,
+  ChevronLeft,
 } from "lucide-react"
+import { useSettingsStore } from "../../store/settings"
 
 interface NavItem {
   name: string
@@ -29,43 +32,88 @@ const navItems: NavItem[] = [
 ]
 
 export const Sidebar: React.FC = () => {
+  const { sidebarCollapsed, setSidebarCollapsed } = useSettingsStore()
+
+  const toggleCollapse = () => {
+    setSidebarCollapsed(!sidebarCollapsed)
+    // Dispatch window resize event so editor and charts adjust
+    setTimeout(() => {
+      window.dispatchEvent(new Event("resize"))
+    }, 100)
+  }
+
   return (
-    <aside className="w-64 bg-sidebar border-r border-border flex flex-col h-full shrink-0 select-none" role="complementary">
+    <aside
+      className={`${
+        sidebarCollapsed ? "w-16" : "w-64"
+      } bg-sidebar border-r border-border flex flex-col h-full shrink-0 select-none transition-all duration-300`}
+      role="complementary"
+    >
       {/* Brand Header */}
-      <div className="h-16 flex items-center px-6 border-b border-border space-x-3">
-        <div className="bg-primary/10 border border-primary/20 p-1.5 rounded-lg text-primary">
-          <Binary className="h-5 w-5 text-emerald-500" />
-        </div>
-        <div>
-          <h2 className="font-bold text-sm tracking-tight text-white leading-none">CST Remediation</h2>
-          <span className="text-[10px] text-slate-500 font-mono mt-1 block">DEVSECOPS ENGINE</span>
-        </div>
+      <div className={`h-16 flex items-center border-b border-border ${sidebarCollapsed ? "justify-center" : "px-6 justify-between"}`}>
+        {!sidebarCollapsed ? (
+          <>
+            <div className="flex items-center space-x-3">
+              <div className="bg-primary/10 border border-primary/20 p-1.5 rounded-lg text-primary">
+                <Binary className="h-5 w-5 text-emerald-500" />
+              </div>
+              <div>
+                <h2 className="font-bold text-sm tracking-tight text-white leading-none">CST Remediation</h2>
+                <span className="text-[10px] text-slate-500 font-mono mt-1 block">DEVSECOPS ENGINE</span>
+              </div>
+            </div>
+            <button
+              onClick={toggleCollapse}
+              className="text-slate-400 hover:text-slate-200 cursor-pointer p-1 rounded-md hover:bg-zinc-800 transition-colors"
+              title="Collapse Sidebar"
+              aria-label="Collapse Sidebar"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+          </>
+        ) : (
+          <button
+            onClick={toggleCollapse}
+            className="text-slate-400 hover:text-slate-200 cursor-pointer p-1.5 rounded-lg bg-primary/10 border border-primary/20 hover:bg-zinc-800 transition-colors"
+            title="Expand Sidebar"
+            aria-label="Expand Sidebar"
+          >
+            <Menu className="h-5 w-5 text-emerald-500" />
+          </button>
+        )}
       </div>
 
       {/* Navigation List */}
-      <nav className="flex-1 px-4 py-6 space-y-1 overflow-y-auto" role="navigation" aria-label="Sidebar Navigation">
+      <nav className={`flex-1 ${sidebarCollapsed ? "px-2" : "px-4"} py-6 space-y-1 overflow-y-auto`} role="navigation" aria-label="Sidebar Navigation">
         {navItems.map((item) => (
           <NavLink
             key={item.to}
             to={item.to}
             aria-label={item.name}
+            title={sidebarCollapsed ? item.name : undefined}
             className={({ isActive }) =>
-              `flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
+              `flex items-center rounded-lg text-sm font-medium transition-all ${
+                sidebarCollapsed ? "justify-center p-3" : "space-x-3 px-3 py-2.5"
+              } ${
                 isActive
                   ? "bg-primary/10 border border-primary/20 text-emerald-500"
                   : "text-slate-400 hover:text-slate-200 hover:bg-accent/40"
               }`
             }
           >
-            <item.icon className="h-4 w-4" />
-            <span>{item.name}</span>
+            <item.icon className="h-4 w-4 shrink-0" />
+            {!sidebarCollapsed && <span>{item.name}</span>}
           </NavLink>
         ))}
       </nav>
 
       {/* Footer Info */}
-      <div className="p-4 border-t border-border bg-black/20 text-center">
-        <p className="text-[10px] text-slate-600 font-mono">COMPILER CORE v1.0.0</p>
+      <div className="p-4 border-t border-border bg-black/20 text-center font-mono">
+        {sidebarCollapsed ? (
+          <span className="text-[8px] text-slate-600">v1.0</span>
+        ) : (
+          <p className="text-[10px] text-slate-600">COMPILER CORE v1.0.0</p>
+        )}
       </div>
     </aside>
   )

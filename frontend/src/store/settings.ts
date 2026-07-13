@@ -8,6 +8,7 @@ interface SettingsState {
   showStageTiming: boolean
   showJsonView: boolean
   showVerificationReport: boolean
+  sidebarCollapsed: boolean
   setAutoVerify: (enabled: boolean) => void
   setMaxFileSize: (size: number) => void
   setDeveloperMode: (enabled: boolean) => void
@@ -15,6 +16,7 @@ interface SettingsState {
   setShowStageTiming: (enabled: boolean) => void
   setShowJsonView: (enabled: boolean) => void
   setShowVerificationReport: (enabled: boolean) => void
+  setSidebarCollapsed: (collapsed: boolean) => void
 }
 
 export const useSettingsStore = create<SettingsState>((set) => ({
@@ -25,6 +27,7 @@ export const useSettingsStore = create<SettingsState>((set) => ({
   showStageTiming: localStorage.getItem("showStageTiming") !== "false",
   showJsonView: localStorage.getItem("showJsonView") === "true",
   showVerificationReport: localStorage.getItem("showVerificationReport") !== "false",
+  sidebarCollapsed: localStorage.getItem("sidebarCollapsed") === "true",
   setAutoVerify: (enabled) => {
     localStorage.setItem("autoVerify", String(enabled))
     set({ autoVerify: enabled })
@@ -52,5 +55,9 @@ export const useSettingsStore = create<SettingsState>((set) => ({
   setShowVerificationReport: (enabled) => {
     localStorage.setItem("showVerificationReport", String(enabled))
     set({ showVerificationReport: enabled })
+  },
+  setSidebarCollapsed: (collapsed) => {
+    localStorage.setItem("sidebarCollapsed", String(collapsed))
+    set({ sidebarCollapsed: collapsed })
   },
 }))

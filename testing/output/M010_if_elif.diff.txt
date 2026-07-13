@@ -1,0 +1,20 @@
+--- C:\CST\testing\inputs\M010_if_elif.yml
+
++++ C:\CST\testing\output\M010_if_elif.output.yml
+
+@@ -4,9 +4,11 @@
+
+   test:
+     runs-on: ubuntu-latest
+     steps:
+-      - run: |
+-          if [[ "${{ github.event.issue.title }}" == "bug" ]]; then
++      - env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: |
++          if [[ "$ISSUE_TITLE" == "bug" ]]; then
+             echo "bug"
+-          elif [[ "${{ github.event.issue.title }}" == "feature" ]]; then
++          elif [[ "$ISSUE_TITLE" == "feature" ]]; then
+             echo "feature"
+           fi

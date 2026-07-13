@@ -1,0 +1,8 @@
+name: M011 Unicode Emojis
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "🔥 ${{ github.event.issue.title }} 🚀"

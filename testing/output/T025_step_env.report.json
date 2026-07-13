@@ -1,0 +1,16 @@
+[
+  {
+    "file": "testing/inputs/T025_step_env.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "PATCHED",
+    "reason": null,
+    "env_var_added": "MY_VAR",
+    "expression_text": "${{ env.MY_VAR }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "plain",
+    "start_offset": 6,
+    "end_offset": 23
+  }
+]

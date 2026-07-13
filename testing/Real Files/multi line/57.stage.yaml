@@ -1,0 +1,101 @@
+name: CI - Stage Branch
+on:
+  push:
+    branches:
+      - stage
+    paths-ignore:
+      - "**/*.md"
+
+permissions:
+  contents: write
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    env:
+      DOCKER_IMAGE: ${{ secrets.DOCKER_REPO }}/weatherapp
+      GITHUB_SHA: ${{ github.sha }}
+
+    steps:
+    - name: Checkout repository code
+      uses: actions/checkout@v4
+    
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+        cache: 'pip'
+    
+    - name: Install runner python dependencies for stage branch
+      run: pip install -r ./web_app/tests/requirements/stage.txt
+
+    - name: Login to Docker Hub
+      uses: docker/login-action@v3
+      with:
+        username: ${{ secrets.DOCKER_USERNAME }}
+        password: ${{ secrets.DOCKER_TOKEN }}
+
+
+    - name: Build and Publish image
+      run: |
+        docker compose up --build -d
+        docker push ${DOCKER_IMAGE}:${GITHUB_SHA}
+        echo "for debugging look for ${GITHUB_SHA} image tag"
+
+
+    - name: Reachability
+      run: pytest ./web_app/tests/test_response.py
+    
+    - name: Increment Version based on commit message
+      run: |
+        COMMIT_MSG="${{ github.event.head_commit.message }}" 
+        
+        OLD_VERSION=$(yq e '.services.weatherapp.environment.APP_VERSION' compose.yaml)
+        IFS='.' read -r major minor patch <<< "${OLD_VERSION}"
+        
+        update=false
+
+        if [[ "${COMMIT_MSG}" == *"patch"* ]]; then
+          patch=$((patch + 1))
+          update=true
+        fi
+        if [[ "${COMMIT_MSG}" == *"minor"* ]]; then
+          minor=$((minor + 1))
+          patch=0
+          update=true
+        fi
+        if [[ "${COMMIT_MSG}" == *"major"* ]]; then
+          major=$((major + 1))
+          minor=0
+          patch=0
+          update=true
+        fi
+
+        if [[ "${update}" == false ]]; then
+          echo "Commit does not contain 'major', 'minor', or 'patch'."
+          echo "Using old version: $OLD_VERSION"
+          NEW_VERSION="$OLD_VERSION"
+        else
+          NEW_VERSION="${major}.${minor}.${patch}"
+        fi
+
+        echo "NEW_VERSION=${NEW_VERSION}" >> $GITHUB_ENV
+
+
+    - name: Update compose.yaml with new version
+      run: |
+        yq e -i '.services.weatherapp.environment.APP_VERSION =  strenv(NEW_VERSION)' compose.yaml
+
+
+    - name: Docker tag & Push New Version
+      run: |
+        docker tag ${DOCKER_IMAGE}:${GITHUB_SHA} ${DOCKER_IMAGE}:${{ env.NEW_VERSION }}
+        docker push ${DOCKER_IMAGE}:${{ env.NEW_VERSION }}
+
+
+    - name: Push git changes
+      uses: EndBug/add-and-commit@v9
+      with:
+        author_name: ${{ github.actor }}
+        author_email: githubactions@ishimtoharta.com
+        add: 'compose.yaml'
+        message: ${{ env.NEW_VERSION }}

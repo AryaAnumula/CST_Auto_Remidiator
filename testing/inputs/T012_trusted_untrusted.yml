@@ -1,0 +1,7 @@
+name: T012_trusted_untrusted
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.repository }}-${{ github.event.issue.title }}"

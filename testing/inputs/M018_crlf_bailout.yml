@@ -1,0 +1,8 @@
+name: M018 CRLF Bailout
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo ${{ github.event.issue.title }}

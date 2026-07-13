@@ -1,0 +1,18 @@
+[
+  {
+    "file": "T029_step_override.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "PATCHED",
+    "reason": null,
+    "env_var_added": "TITLE",
+    "expression_text": "${{ env.TITLE }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "plain",
+    "start_offset": 6,
+    "end_offset": 22,
+    "startOffset": 253,
+    "endOffset": 269
+  }
+]

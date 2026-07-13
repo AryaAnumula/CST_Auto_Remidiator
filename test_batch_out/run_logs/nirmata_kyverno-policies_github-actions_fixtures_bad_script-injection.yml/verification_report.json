@@ -1,0 +1,11 @@
+{
+  "decision": "NOT_RUN",
+  "findings": [],
+  "invariantResults": [],
+  "stats": {
+    "total_invariants_checked": 0,
+    "passed_invariants": 0,
+    "failed_invariants": 0,
+    "execution_time_ms": 0
+  }
+}

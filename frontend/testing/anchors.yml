@@ -1,0 +1,10 @@
+name: Anchors Workflow
+on: [push]
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Step 1
+        run: &anchor_run echo "Executing template step"
+      - name: Step 2
+        run: *anchor_run

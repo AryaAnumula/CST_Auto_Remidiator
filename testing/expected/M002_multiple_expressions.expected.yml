@@ -1,0 +1,12 @@
+name: M002 Multiple Expressions
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          HEAD_REF: ${{ github.head_ref }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          ref="$HEAD_REF"
+          base="$BASE_REF"

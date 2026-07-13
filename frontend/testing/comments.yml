@@ -1,0 +1,10 @@
+# Full line comment at file start
+name: Comments Workflow
+on: [push] # inline comment on event trigger
+jobs:
+  build: # job comment
+    runs-on: ubuntu-latest
+    steps:
+      # step comment
+      - name: Print info
+        run: echo "Comments ignored correctly by parser" # inline step run comment

@@ -1,0 +1,12 @@
+--- C:\CST\testing\inputs\T023_workflow_env.yml
+
++++ C:\CST\testing\output\T023_workflow_env.output.yml
+
+@@ -9,4 +9,5 @@
+
+       - run: 'echo "Workflow env is safe because it is not in run directly, but wait: run references it"'
+         env:
+           PR_TITLE: ${{ github.event.pull_request.title }}
+-      - run: echo "${{ env.PR_TITLE }}"
++      - env: {}
++        run: echo "$PR_TITLE"

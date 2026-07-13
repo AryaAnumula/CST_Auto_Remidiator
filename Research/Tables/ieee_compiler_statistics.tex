@@ -1,0 +1,17 @@
+% IEEE Table: Compiler Statistics
+\begin{table}[h]
+\centering
+\caption{Compiler Remediation and Verification Outcomes}
+\label{tab:compiler_outcomes}
+\begin{tabular}{lccccc}
+\hline
+Dataset & Patched & Bailed & Skipped & Verified (PASS) & Idempotent (\%) \\
+\hline
+Edge Cases & 3 & 1 & 12 & 3 & 100.0\% \\
+Frontend Fixture & 4 & 0 & 8 & 4 & 100.0\% \\
+Real & 98 & 10 & 2 & 97 & 100.0\% \\
+Regression & 48 & 6 & 7 & 48 & 100.0\% \\
+Synthetic & 10 & 0 & 0 & 10 & 100.0\% \\
+\hline
+\end{tabular}
+\end{table}

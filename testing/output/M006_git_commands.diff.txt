@@ -1,0 +1,17 @@
+--- C:\CST\testing\inputs\M006_git_commands.yml
+
++++ C:\CST\testing\output\M006_git_commands.output.yml
+
+@@ -4,6 +4,8 @@
+
+   test:
+     runs-on: ubuntu-latest
+     steps:
+-      - run: |
+-          git fetch origin "${{ github.head_ref }}"
+-          git checkout "${{ github.head_ref }}"
++      - env:
++          HEAD_REF: ${{ github.head_ref }}
++        run: |
++          git fetch origin "$HEAD_REF"
++          git checkout "$HEAD_REF"

@@ -1,0 +1,13 @@
+--- C:\CST\testing\inputs\T012_trusted_untrusted.yml
+
++++ C:\CST\testing\output\T012_trusted_untrusted.output.yml
+
+@@ -4,4 +4,6 @@
+
+   test:
+     runs-on: ubuntu-latest
+     steps:
+-      - run: echo "${{ github.repository }}-${{ github.event.issue.title }}"
++      - env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: echo "${{ github.repository }}-$ISSUE_TITLE"

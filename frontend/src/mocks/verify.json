@@ -1,0 +1,26 @@
+{
+  "decision": "PASS",
+  "findings": [
+    {
+      "code": "VER005",
+      "severity": "WARNING",
+      "message": "Block scalar warning: Job dismiss-stale-pr-reviews uses block scalars and was skipped (BLOCK_SCALAR_OUT_OF_SCOPE)."
+    }
+  ],
+  "invariantResults": [
+    { "code": "INV-LINE", "name": "Syntax Invariant Check", "decision": "PASS" },
+    { "code": "INV-SEME", "name": "Semantic Preservation", "decision": "PASS" },
+    { "code": "INV-COMM", "name": "Layout & Comment Preservation", "decision": "PASS" },
+    { "code": "INV-SECR", "name": "Vulnerability Mitigation", "decision": "PASS" },
+    { "code": "INV-IDEM", "name": "Compilation Idempotency", "decision": "PASS" },
+    { "code": "INV-COW", "name": "Copy-on-Write Subtree sharing", "decision": "PASS" }
+  ],
+  "stats": {
+    "totalInvariantsChecked": 6,
+    "passedInvariants": 6,
+    "failedInvariants": 0,
+    "executionTimeMs": 15
+  },
+  "summary": "Stage 8 verification certified the output. Syntactic, semantic, formatting, security, and idempotency invariants are intact.",
+  "compilerVersion": "1.0.0"
+}

@@ -1,0 +1,13 @@
+--- C:\CST\testing\inputs\T005_single_head_ref.yml
+
++++ C:\CST\testing\output\T005_single_head_ref.output.yml
+
+@@ -4,4 +4,6 @@
+
+   test:
+     runs-on: ubuntu-latest
+     steps:
+-      - run: echo "${{ github.head_ref }}"
++      - env:
++          HEAD_REF: ${{ github.head_ref }}
++        run: echo "$HEAD_REF"

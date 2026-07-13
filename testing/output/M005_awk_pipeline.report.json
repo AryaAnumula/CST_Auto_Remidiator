@@ -1,0 +1,16 @@
+[
+  {
+    "file": "testing/inputs/M005_awk_pipeline.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "PATCHED",
+    "reason": null,
+    "env_var_added": "PULL_REQUEST_BODY",
+    "expression_text": "${{ github.event.pull_request.body }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "block",
+    "start_offset": 6,
+    "end_offset": 43
+  }
+]

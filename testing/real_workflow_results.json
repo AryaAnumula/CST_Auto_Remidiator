@@ -1,0 +1,4794 @@
+[
+  {
+    "file": "1.publish.yml",
+    "rel_path": "multi line/1.publish.yml",
+    "jobs": 3,
+    "expressions": 4,
+    "patched": 0,
+    "skipped": 1,
+    "bailed": 3,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 330.05,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 1,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 2
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 1,
+      "BAIL": 2
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 2
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "10.pr-title-check.yml",
+    "rel_path": "multi line/10.pr-title-check.yml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 156.08,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "11.backend-ai-review.yml",
+    "rel_path": "multi line/11.backend-ai-review.yml",
+    "jobs": 1,
+    "expressions": 14,
+    "patched": 5,
+    "skipped": 4,
+    "bailed": 5,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 331.94,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 4,
+      "UNTRUSTED": 5,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 5
+    },
+    "context_stats": {
+      "PATCHABLE": 5,
+      "SKIP": 4,
+      "BAIL": 5
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 5
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "12.validate-branch.yml",
+    "rel_path": "multi line/12.validate-branch.yml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 0,
+    "skipped": 0,
+    "bailed": 1,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 74.58,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 0,
+      "SKIP": 0,
+      "BAIL": 1
+    },
+    "bailout_reasons": {
+      "B02": 1
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "13.tag-on-version-bump.yml",
+    "rel_path": "multi line/13.tag-on-version-bump.yml",
+    "jobs": 1,
+    "expressions": 2,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 1,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 195.69,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 1
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 1
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 1
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "14.pr.yml",
+    "rel_path": "multi line/14.pr.yml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 139.87,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "15.pr-validate.yaml",
+    "rel_path": "multi line/15.pr-validate.yaml",
+    "jobs": 7,
+    "expressions": 7,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 6,
+    "outcome": "REJECTED",
+    "category": "Category E",
+    "duration_ms": 406.82,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u274c"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 6
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 6
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 6
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Verification Failed: [\"Byte preservation failed: Step 1 of job 'pr-changes' had formatting changes\"]"
+  },
+  {
+    "file": "16.pr-validation.yml",
+    "rel_path": "multi line/16.pr-validation.yml",
+    "jobs": 3,
+    "expressions": 4,
+    "patched": 3,
+    "skipped": 1,
+    "bailed": 0,
+    "outcome": "REJECTED",
+    "category": "Category E",
+    "duration_ms": 271.47,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u274c"
+    },
+    "trust_stats": {
+      "TRUSTED": 1,
+      "UNTRUSTED": 3,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 3,
+      "SKIP": 1,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Verification Failed: [\"Byte preservation failed: Step 6 of job 'validate' had formatting changes\", \"Byte preservation failed: Step 2 of job 'test-installation' had formatting changes\"]"
+  },
+  {
+    "file": "17.sub_create_pr.yml",
+    "rel_path": "multi line/17.sub_create_pr.yml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 273.79,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 4,
+      "UNTRUSTED": 3,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 3
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 9,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "18.auto-fix-issue.yml",
+    "rel_path": "multi line/18.auto-fix-issue.yml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 282.15,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 1,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 3
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 4,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "19.create-wiki-page.yml",
+    "rel_path": "multi line/19.create-wiki-page.yml",
+    "jobs": 1,
+    "expressions": 16,
+    "patched": 3,
+    "skipped": 4,
+    "bailed": 9,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 227.75,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 4,
+      "UNTRUSTED": 3,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 9
+    },
+    "context_stats": {
+      "PATCHABLE": 3,
+      "SKIP": 4,
+      "BAIL": 9
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 9
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "2.Pr_notify.yml",
+    "rel_path": "multi line/2.Pr_notify.yml",
+    "jobs": 1,
+    "expressions": 5,
+    "patched": 3,
+    "skipped": 2,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 197.34,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 2,
+      "UNTRUSTED": 3,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 3,
+      "SKIP": 2,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "20.update-workflow.yml",
+    "rel_path": "multi line/20.update-workflow.yml",
+    "jobs": 1,
+    "expressions": 7,
+    "patched": 1,
+    "skipped": 1,
+    "bailed": 5,
+    "outcome": "REJECTED",
+    "category": "Category E",
+    "duration_ms": 199.85,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u274c"
+    },
+    "trust_stats": {
+      "TRUSTED": 5,
+      "UNTRUSTED": 2,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 2
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 3,
+      "BAIL": 5
+    },
+    "bailout_reasons": {
+      "ANA002": 5
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Verification Failed: [\"Byte preservation failed: Step 0 of job 'update-fork' had formatting changes\"]"
+  },
+  {
+    "file": "21.oz-speckit-on-assign.yml",
+    "rel_path": "multi line/21.oz-speckit-on-assign.yml",
+    "jobs": 1,
+    "expressions": 4,
+    "patched": 2,
+    "skipped": 2,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 163.91,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 3,
+      "UNTRUSTED": 2,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 2,
+      "SKIP": 3,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "22.feedback.yml",
+    "rel_path": "multi line/22.feedback.yml",
+    "jobs": 1,
+    "expressions": 5,
+    "patched": 3,
+    "skipped": 2,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 157.15,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 2,
+      "UNTRUSTED": 3,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 3,
+      "SKIP": 2,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "23.autotest.yml",
+    "rel_path": "multi line/23.autotest.yml",
+    "jobs": 14,
+    "expressions": 31,
+    "patched": 4,
+    "skipped": 2,
+    "bailed": 25,
+    "outcome": "REJECTED",
+    "category": "Category E",
+    "duration_ms": 2653.4,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u274c"
+    },
+    "trust_stats": {
+      "TRUSTED": 3,
+      "UNTRUSTED": 14,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 16
+    },
+    "context_stats": {
+      "PATCHABLE": 10,
+      "SKIP": 4,
+      "BAIL": 19
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 15,
+      "B02": 4
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Verification Failed: [\"Byte preservation failed: Step 4 of job 'parse' had formatting changes\"]"
+  },
+  {
+    "file": "24.create-jira-issue.yml",
+    "rel_path": "multi line/24.create-jira-issue.yml",
+    "jobs": 1,
+    "expressions": 6,
+    "patched": 1,
+    "skipped": 3,
+    "bailed": 2,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 394.13,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 3,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 5
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 6,
+      "BAIL": 2
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 2
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "25.rwf-auto-pull-request.yaml",
+    "rel_path": "multi line/25.rwf-auto-pull-request.yaml",
+    "jobs": 2,
+    "expressions": 6,
+    "patched": 2,
+    "skipped": 4,
+    "bailed": 0,
+    "outcome": "REJECTED",
+    "category": "Category E",
+    "duration_ms": 358.25,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u274c"
+    },
+    "trust_stats": {
+      "TRUSTED": 4,
+      "UNTRUSTED": 2,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 2,
+      "SKIP": 4,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Verification Failed: ['Trailing newline presence was altered.', \"Byte preservation failed: Step 3 of job 'create_pull_request' had formatting changes\"]"
+  },
+  {
+    "file": "26.issue-close-jira.yml",
+    "rel_path": "multi line/26.issue-close-jira.yml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 230.8,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 3,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 3,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "27.start-release-hotfix.yml",
+    "rel_path": "multi line/27.start-release-hotfix.yml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 381.26,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "28.chess.yml",
+    "rel_path": "multi line/28.chess.yml",
+    "jobs": 2,
+    "expressions": 2,
+    "patched": 2,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 457.81,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 2,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 2,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "29.create-epic-branch.yml",
+    "rel_path": "multi line/29.create-epic-branch.yml",
+    "jobs": 1,
+    "expressions": 2,
+    "patched": 1,
+    "skipped": 1,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 161.13,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 2,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 2,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "3.pr-slack-notify.yml",
+    "rel_path": "multi line/3.pr-slack-notify.yml",
+    "jobs": 1,
+    "expressions": 3,
+    "patched": 1,
+    "skipped": 2,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 232.67,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 1,
+      "UNTRUSTED": 3,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 3,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "30.create-branch-from-issue.yaml",
+    "rel_path": "multi line/30.create-branch-from-issue.yaml",
+    "jobs": 1,
+    "expressions": 4,
+    "patched": 1,
+    "skipped": 1,
+    "bailed": 2,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 148.96,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 1,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 2
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 1,
+      "BAIL": 2
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 2
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "31.issue-created.yml",
+    "rel_path": "multi line/31.issue-created.yml",
+    "jobs": 1,
+    "expressions": 4,
+    "patched": 3,
+    "skipped": 1,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 93.51,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 1,
+      "UNTRUSTED": 3,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 3,
+      "SKIP": 1,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "32.jira-sync-status.yml",
+    "rel_path": "multi line/32.jira-sync-status.yml",
+    "jobs": 1,
+    "expressions": 27,
+    "patched": 1,
+    "skipped": 10,
+    "bailed": 16,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 453.26,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 13,
+      "UNTRUSTED": 7,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 10
+    },
+    "context_stats": {
+      "PATCHABLE": 7,
+      "SKIP": 13,
+      "BAIL": 10
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 10
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "33.issue-to-discord.yml",
+    "rel_path": "multi line/33.issue-to-discord.yml",
+    "jobs": 1,
+    "expressions": 8,
+    "patched": 0,
+    "skipped": 4,
+    "bailed": 4,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 228.61,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 8,
+      "UNTRUSTED": 4,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 1
+    },
+    "context_stats": {
+      "PATCHABLE": 3,
+      "SKIP": 9,
+      "BAIL": 1
+    },
+    "bailout_reasons": {
+      "B02": 1
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "34.warp-agent.yml",
+    "rel_path": "multi line/34.warp-agent.yml",
+    "jobs": 1,
+    "expressions": 11,
+    "patched": 0,
+    "skipped": 5,
+    "bailed": 6,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 208.94,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 5,
+      "UNTRUSTED": 3,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 3
+    },
+    "context_stats": {
+      "PATCHABLE": 3,
+      "SKIP": 5,
+      "BAIL": 3
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 3
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "35.kiln.yml",
+    "rel_path": "multi line/35.kiln.yml",
+    "jobs": 9,
+    "expressions": 41,
+    "patched": 9,
+    "skipped": 32,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 2234.56,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 37,
+      "UNTRUSTED": 10,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 13
+    },
+    "context_stats": {
+      "PATCHABLE": 9,
+      "SKIP": 51,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "36.archive-closer.yml",
+    "rel_path": "multi line/36.archive-closer.yml",
+    "jobs": 1,
+    "expressions": 7,
+    "patched": 1,
+    "skipped": 2,
+    "bailed": 4,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 283.82,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 3,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 4
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 3,
+      "BAIL": 4
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 4
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "37.agent.yml",
+    "rel_path": "multi line/37.agent.yml",
+    "jobs": 1,
+    "expressions": 3,
+    "patched": 2,
+    "skipped": 1,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 294.32,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 1,
+      "UNTRUSTED": 2,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 2,
+      "SKIP": 1,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "38.project-automation.yml",
+    "rel_path": "multi line/38.project-automation.yml",
+    "jobs": 1,
+    "expressions": 38,
+    "patched": 6,
+    "skipped": 28,
+    "bailed": 4,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 755.34,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 28,
+      "UNTRUSTED": 7,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 3
+    },
+    "context_stats": {
+      "PATCHABLE": 7,
+      "SKIP": 28,
+      "BAIL": 3
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 3
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "39.ip_checker.yml",
+    "rel_path": "multi line/39.ip_checker.yml",
+    "jobs": 1,
+    "expressions": 7,
+    "patched": 3,
+    "skipped": 3,
+    "bailed": 1,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 294.19,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 3,
+      "UNTRUSTED": 4,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 3,
+      "SKIP": 3,
+      "BAIL": 1
+    },
+    "bailout_reasons": {
+      "B01": 1
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "4.pr-title-checker.yml",
+    "rel_path": "multi line/4.pr-title-checker.yml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 119.02,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "40.close-jira-issue.yml",
+    "rel_path": "multi line/40.close-jira-issue.yml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 202.13,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 3,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 3,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "41.ai-trigger.yml",
+    "rel_path": "multi line/41.ai-trigger.yml",
+    "jobs": 1,
+    "expressions": 4,
+    "patched": 1,
+    "skipped": 3,
+    "bailed": 0,
+    "outcome": "REJECTED",
+    "category": "Category E",
+    "duration_ms": 195.13,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u274c"
+    },
+    "trust_stats": {
+      "TRUSTED": 4,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 4,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Verification Failed: [\"Byte preservation failed: Step 2 of job 'trigger-agent' had formatting changes\"]"
+  },
+  {
+    "file": "42.perf-sentinel.yml",
+    "rel_path": "multi line/42.perf-sentinel.yml",
+    "jobs": 1,
+    "expressions": 5,
+    "patched": 1,
+    "skipped": 4,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 194.19,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 4,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 4,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "43.ci.yml",
+    "rel_path": "multi line/43.ci.yml",
+    "jobs": 1,
+    "expressions": 3,
+    "patched": 1,
+    "skipped": 1,
+    "bailed": 1,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 226.28,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 1,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 1
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 1,
+      "BAIL": 1
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 1
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "44.auto-test-criteria.yml",
+    "rel_path": "multi line/44.auto-test-criteria.yml",
+    "jobs": 1,
+    "expressions": 4,
+    "patched": 1,
+    "skipped": 3,
+    "bailed": 1,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 367.48,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 5,
+      "UNTRUSTED": 2,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 2
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 7,
+      "BAIL": 1
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 1
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "45.autonomous-orchestrator.yml",
+    "rel_path": "multi line/45.autonomous-orchestrator.yml",
+    "jobs": 9,
+    "expressions": 36,
+    "patched": 2,
+    "skipped": 22,
+    "bailed": 12,
+    "outcome": "REJECTED",
+    "category": "Category E",
+    "duration_ms": 1323.07,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u274c"
+    },
+    "trust_stats": {
+      "TRUSTED": 20,
+      "UNTRUSTED": 5,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 16
+    },
+    "context_stats": {
+      "PATCHABLE": 4,
+      "SKIP": 27,
+      "BAIL": 10
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 9,
+      "B02": 1
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Verification Failed: [\"Byte preservation failed: Step 5 of job 'analyze' had formatting changes\", \"Byte preservation failed: Step 4 of job 'test-and-build' had formatting changes\", \"Byte preservation failed: Step 2 of job 'security-scan' had formatting changes\"]"
+  },
+  {
+    "file": "46.ai-fix-bot-issues.yml",
+    "rel_path": "multi line/46.ai-fix-bot-issues.yml",
+    "jobs": 2,
+    "expressions": 2,
+    "patched": 2,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "REJECTED",
+    "category": "Category E",
+    "duration_ms": 192.43,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u274c"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 2,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 2,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Verification Failed: [\"Byte preservation failed: Step 1 of job 'copilot' had formatting changes\"]"
+  },
+  {
+    "file": "47.issue-auto-fix.yml",
+    "rel_path": "multi line/47.issue-auto-fix.yml",
+    "jobs": 1,
+    "expressions": 13,
+    "patched": 0,
+    "skipped": 11,
+    "bailed": 3,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 757.22,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 23,
+      "UNTRUSTED": 3,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 1
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 24,
+      "BAIL": 2
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 1,
+      "B01": 1
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "48.cd.yml",
+    "rel_path": "multi line/48.cd.yml",
+    "jobs": 2,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "REJECTED",
+    "category": "Category E",
+    "duration_ms": 392.96,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u274c"
+    },
+    "trust_stats": {
+      "TRUSTED": 7,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 7,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Verification Failed: [\"Byte preservation failed: Step 6 of job 'Android-App-Build' had formatting changes\"]"
+  },
+  {
+    "file": "49.ci.yml",
+    "rel_path": "multi line/49.ci.yml",
+    "jobs": 8,
+    "expressions": 33,
+    "patched": 1,
+    "skipped": 7,
+    "bailed": 25,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 1049.06,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 9,
+      "UNTRUSTED": 2,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 24
+    },
+    "context_stats": {
+      "PATCHABLE": 2,
+      "SKIP": 9,
+      "BAIL": 24
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 24
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "5.github_004.yaml",
+    "rel_path": "multi line/5.github_004.yaml",
+    "jobs": 1,
+    "expressions": 3,
+    "patched": 0,
+    "skipped": 0,
+    "bailed": 3,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 109.73,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 2
+    },
+    "context_stats": {
+      "PATCHABLE": 0,
+      "SKIP": 0,
+      "BAIL": 3
+    },
+    "bailout_reasons": {
+      "B02": 1,
+      "UNKNOWN_SOURCE": 2
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "50.ci.yml",
+    "rel_path": "multi line/50.ci.yml",
+    "jobs": 4,
+    "expressions": 3,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 2,
+    "outcome": "REJECTED",
+    "category": "Category E",
+    "duration_ms": 350.84,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u274c"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 2
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 2
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 2
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Verification Failed: [\"Byte preservation failed: Step 3 of job 'backend-check' had formatting changes\", \"Byte preservation failed: Step 5 of job 'frontend-check' had formatting changes\"]"
+  },
+  {
+    "file": "52.governance-layer-down-dispatch.yml",
+    "rel_path": "multi line/52.governance-layer-down-dispatch.yml",
+    "jobs": 1,
+    "expressions": 5,
+    "patched": 1,
+    "skipped": 3,
+    "bailed": 1,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 363.07,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 4,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 4
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 7,
+      "BAIL": 1
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 1
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "53.deploy-prod.yml",
+    "rel_path": "multi line/53.deploy-prod.yml",
+    "jobs": 2,
+    "expressions": 47,
+    "patched": 1,
+    "skipped": 46,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 936.65,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 47,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 47,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "54.update.yaml",
+    "rel_path": "multi line/54.update.yaml",
+    "jobs": 1,
+    "expressions": 2,
+    "patched": 1,
+    "skipped": 1,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 213.44,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 1,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 1,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "55.pr.yaml",
+    "rel_path": "multi line/55.pr.yaml",
+    "jobs": 4,
+    "expressions": 10,
+    "patched": 2,
+    "skipped": 7,
+    "bailed": 1,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 265.84,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 7,
+      "UNTRUSTED": 2,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 1
+    },
+    "context_stats": {
+      "PATCHABLE": 2,
+      "SKIP": 7,
+      "BAIL": 1
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 1
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "56.docs.yaml",
+    "rel_path": "multi line/56.docs.yaml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 170.59,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "57.stage.yaml",
+    "rel_path": "multi line/57.stage.yaml",
+    "jobs": 1,
+    "expressions": 3,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 2,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 253.4,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 2
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 2
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 2
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "58.production.yaml",
+    "rel_path": "multi line/58.production.yaml",
+    "jobs": 8,
+    "expressions": 7,
+    "patched": 1,
+    "skipped": 6,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 1342.86,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 6,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 6,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "59.actions.yaml",
+    "rel_path": "multi line/59.actions.yaml",
+    "jobs": 4,
+    "expressions": 13,
+    "patched": 0,
+    "skipped": 2,
+    "bailed": 11,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 606.43,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 7,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 7
+    },
+    "context_stats": {
+      "PATCHABLE": 0,
+      "SKIP": 4,
+      "BAIL": 11
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 7,
+      "ANA002": 4
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "6.jira-link.yaml",
+    "rel_path": "multi line/6.jira-link.yaml",
+    "jobs": 1,
+    "expressions": 4,
+    "patched": 4,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 109.13,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 4,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 4,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "60.dummy.yaml",
+    "rel_path": "multi line/60.dummy.yaml",
+    "jobs": 1,
+    "expressions": 2,
+    "patched": 2,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 119.19,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 3,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 2,
+      "SKIP": 1,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "60.push.yml",
+    "rel_path": "multi line/60.push.yml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 119.56,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "61.CD.yml",
+    "rel_path": "multi line/61.CD.yml",
+    "jobs": 6,
+    "expressions": 42,
+    "patched": 13,
+    "skipped": 28,
+    "bailed": 1,
+    "outcome": "REJECTED",
+    "category": "Category E",
+    "duration_ms": 1350.01,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u274c"
+    },
+    "trust_stats": {
+      "TRUSTED": 42,
+      "UNTRUSTED": 15,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 13,
+      "SKIP": 43,
+      "BAIL": 1
+    },
+    "bailout_reasons": {
+      "B02": 1
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Verification Failed: [\"Byte preservation failed: Step 2 of job 'setup' had formatting changes\", \"Byte preservation failed: Step 6 of job 'deploy-mobile-amplify' had formatting changes\"]"
+  },
+  {
+    "file": "62.ci.yml",
+    "rel_path": "multi line/62.ci.yml",
+    "jobs": 3,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 287.3,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "63.publish.yaml",
+    "rel_path": "multi line/63.publish.yaml",
+    "jobs": 1,
+    "expressions": 5,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 4,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 278.7,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 2,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 4
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 2,
+      "BAIL": 4
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 4
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "64.push-on-merge-staging.yaml",
+    "rel_path": "multi line/64.push-on-merge-staging.yaml",
+    "jobs": 1,
+    "expressions": 4,
+    "patched": 1,
+    "skipped": 3,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 391.97,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 3,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 3,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "65.ci.yml",
+    "rel_path": "multi line/65.ci.yml",
+    "jobs": 3,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 308.2,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "66.pr-demo.yaml",
+    "rel_path": "multi line/66.pr-demo.yaml",
+    "jobs": 1,
+    "expressions": 4,
+    "patched": 2,
+    "skipped": 2,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 143.39,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 2,
+      "UNTRUSTED": 2,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 2,
+      "SKIP": 2,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "67.cron-cd.yaml",
+    "rel_path": "multi line/67.cron-cd.yaml",
+    "jobs": 1,
+    "expressions": 18,
+    "patched": 4,
+    "skipped": 14,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 249.4,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 14,
+      "UNTRUSTED": 4,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 4,
+      "SKIP": 14,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "68.release.yaml",
+    "rel_path": "multi line/68.release.yaml",
+    "jobs": 1,
+    "expressions": 4,
+    "patched": 0,
+    "skipped": 0,
+    "bailed": 4,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 162.79,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 1,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 3
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 1,
+      "BAIL": 3
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 3
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "69.one.yaml",
+    "rel_path": "multi line/69.one.yaml",
+    "jobs": 1,
+    "expressions": 2,
+    "patched": 1,
+    "skipped": 1,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 109.82,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 1,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 1,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "7.pr-title.yml",
+    "rel_path": "multi line/7.pr-title.yml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 86.87,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "70.integration-tests.yaml",
+    "rel_path": "multi line/70.integration-tests.yaml",
+    "jobs": 1,
+    "expressions": 5,
+    "patched": 0,
+    "skipped": 3,
+    "bailed": 2,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 122.34,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 3,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 1
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 3,
+      "BAIL": 1
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 1
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "71.release.yaml",
+    "rel_path": "multi line/71.release.yaml",
+    "jobs": 1,
+    "expressions": 2,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 1,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 194.99,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 1,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 1
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 1,
+      "BAIL": 1
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 1
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "72.documentation-sync.yaml",
+    "rel_path": "multi line/72.documentation-sync.yaml",
+    "jobs": 2,
+    "expressions": 3,
+    "patched": 3,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "REJECTED",
+    "category": "Category E",
+    "duration_ms": 238.76,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u274c"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 3,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 3,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Verification Failed: [\"Byte preservation failed: Step 2 of job 'sync-repository-to-wiki' had formatting changes\"]"
+  },
+  {
+    "file": "73.continuous-delivery.yaml",
+    "rel_path": "multi line/73.continuous-delivery.yaml",
+    "jobs": 1,
+    "expressions": 3,
+    "patched": 0,
+    "skipped": 1,
+    "bailed": 2,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 253.35,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 1,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 1
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 1,
+      "BAIL": 1
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 1
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "74.action_version.yaml",
+    "rel_path": "multi line/74.action_version.yaml",
+    "jobs": 1,
+    "expressions": 2,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 1,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 192.44,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 1,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 2
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 2,
+      "BAIL": 1
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 1
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "75.main.yaml",
+    "rel_path": "multi line/75.main.yaml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 307.69,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "76.sunny-condition-01072025.yaml",
+    "rel_path": "multi line/76.sunny-condition-01072025.yaml",
+    "jobs": 3,
+    "expressions": 2,
+    "patched": 2,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 184.75,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 2,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 2,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "8.lint_check.yml",
+    "rel_path": "multi line/8.lint_check.yml",
+    "jobs": 1,
+    "expressions": 3,
+    "patched": 3,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 119.93,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 3,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 3,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "9.pr.yml",
+    "rel_path": "multi line/9.pr.yml",
+    "jobs": 1,
+    "expressions": 9,
+    "patched": 5,
+    "skipped": 4,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 250.9,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 4,
+      "UNTRUSTED": 5,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 5,
+      "SKIP": 4,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "1.pr.yaml",
+    "rel_path": "single line/1.pr.yaml",
+    "jobs": 2,
+    "expressions": 7,
+    "patched": 3,
+    "skipped": 4,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 165.79,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 4,
+      "UNTRUSTED": 3,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 3,
+      "SKIP": 4,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "10.issues.yml",
+    "rel_path": "single line/10.issues.yml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 80.82,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "11.issue_comment.yaml",
+    "rel_path": "single line/11.issue_comment.yaml",
+    "jobs": 2,
+    "expressions": 2,
+    "patched": 2,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 116.23,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 2,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 2,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "12.create-issues.yml",
+    "rel_path": "single line/12.create-issues.yml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 0,
+    "skipped": 0,
+    "bailed": 1,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 88.96,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 1,
+      "UNTRUSTED": 2,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 1
+    },
+    "context_stats": {
+      "PATCHABLE": 0,
+      "SKIP": 3,
+      "BAIL": 1
+    },
+    "bailout_reasons": {
+      "B02": 1
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "13.cmd.yml",
+    "rel_path": "single line/13.cmd.yml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 104.75,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "14.butler.yml",
+    "rel_path": "single line/14.butler.yml",
+    "jobs": 3,
+    "expressions": 2,
+    "patched": 0,
+    "skipped": 2,
+    "bailed": 0,
+    "outcome": "SKIPPED",
+    "category": "Category B",
+    "duration_ms": 118.14,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 1
+    },
+    "context_stats": {
+      "PATCHABLE": 0,
+      "SKIP": 2,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "15.butler.yml",
+    "rel_path": "single line/15.butler.yml",
+    "jobs": 2,
+    "expressions": 1,
+    "patched": 0,
+    "skipped": 1,
+    "bailed": 0,
+    "outcome": "SKIPPED",
+    "category": "Category B",
+    "duration_ms": 101.63,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 0,
+      "SKIP": 1,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "16.checks.yml",
+    "rel_path": "single line/16.checks.yml",
+    "jobs": 5,
+    "expressions": 3,
+    "patched": 3,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 249.45,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 3,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 3,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "17.commitlint.yml",
+    "rel_path": "single line/17.commitlint.yml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 184.49,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "18.welcomer.yml",
+    "rel_path": "single line/18.welcomer.yml",
+    "jobs": 0,
+    "expressions": 0,
+    "patched": 0,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "REJECTED",
+    "category": "Category D",
+    "duration_ms": 4.5,
+    "stages": {
+      "Stage1": "\u274c",
+      "Stage2": "\u2014",
+      "Stage3": "\u2014",
+      "Stage4": "\u2014",
+      "Stage5": "\u2014",
+      "Stage6": "\u2014",
+      "Stage7": "\u2014",
+      "Stage8": "\u2014"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 0,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 0,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Parser Error: Malformed YAML: mapping values are not allowed here\n  in \"<file>\", line 37, column 44"
+  },
+  {
+    "file": "19.build.yml",
+    "rel_path": "single line/19.build.yml",
+    "jobs": 1,
+    "expressions": 4,
+    "patched": 4,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 198.77,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 4,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 4,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "2.ci.yaml",
+    "rel_path": "single line/2.ci.yaml",
+    "jobs": 3,
+    "expressions": 3,
+    "patched": 3,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "REJECTED",
+    "category": "Category E",
+    "duration_ms": 255.68,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u274c"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 3,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 3,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Verification Failed: [\"Byte preservation failed: Step 3 of job 'test' had formatting changes\"]"
+  },
+  {
+    "file": "20.314_locustio_locust__tests.yml",
+    "rel_path": "single line/20.314_locustio_locust__tests.yml",
+    "jobs": 3,
+    "expressions": 13,
+    "patched": 2,
+    "skipped": 0,
+    "bailed": 11,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 584.0,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 2,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 11
+    },
+    "context_stats": {
+      "PATCHABLE": 2,
+      "SKIP": 0,
+      "BAIL": 11
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 11
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "21.ci-release.yml",
+    "rel_path": "single line/21.ci-release.yml",
+    "jobs": 0,
+    "expressions": 0,
+    "patched": 0,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "REJECTED",
+    "category": "Category D",
+    "duration_ms": 6.2,
+    "stages": {
+      "Stage1": "\u274c",
+      "Stage2": "\u2014",
+      "Stage3": "\u2014",
+      "Stage4": "\u2014",
+      "Stage5": "\u2014",
+      "Stage6": "\u2014",
+      "Stage7": "\u2014",
+      "Stage8": "\u2014"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 0,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 0,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Parser Error: Malformed YAML: mapping values are not allowed here\n  in \"<file>\", line 44, column 47"
+  },
+  {
+    "file": "22.lint-pr.yml",
+    "rel_path": "single line/22.lint-pr.yml",
+    "jobs": 1,
+    "expressions": 2,
+    "patched": 1,
+    "skipped": 1,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 126.08,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 1,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 1,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "23.ci.yml",
+    "rel_path": "single line/23.ci.yml",
+    "jobs": 1,
+    "expressions": 4,
+    "patched": 3,
+    "skipped": 1,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 210.63,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 1,
+      "UNTRUSTED": 3,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 3,
+      "SKIP": 1,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "24.commitlint.yml",
+    "rel_path": "single line/24.commitlint.yml",
+    "jobs": 1,
+    "expressions": 2,
+    "patched": 1,
+    "skipped": 1,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 164.48,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 2,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 1,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "25.Pr_notify.yml",
+    "rel_path": "single line/25.Pr_notify.yml",
+    "jobs": 1,
+    "expressions": 5,
+    "patched": 3,
+    "skipped": 2,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 174.02,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 2,
+      "UNTRUSTED": 3,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 3,
+      "SKIP": 2,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "26.ci-pr.yml",
+    "rel_path": "single line/26.ci-pr.yml",
+    "jobs": 4,
+    "expressions": 2,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 1,
+    "outcome": "REJECTED",
+    "category": "Category E",
+    "duration_ms": 430.9,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u274c"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 1
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 1
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 1
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Verification Failed: [\"Byte preservation failed: Step 4 of job 'setup' had formatting changes\"]"
+  },
+  {
+    "file": "27.filter-files.yml",
+    "rel_path": "single line/27.filter-files.yml",
+    "jobs": 1,
+    "expressions": 12,
+    "patched": 2,
+    "skipped": 1,
+    "bailed": 10,
+    "outcome": "REJECTED",
+    "category": "Category E",
+    "duration_ms": 354.49,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u274c"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 4,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 9
+    },
+    "context_stats": {
+      "PATCHABLE": 3,
+      "SKIP": 1,
+      "BAIL": 9
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 9
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Verification Failed: [\"Byte preservation failed: Step 11 of job 'files-changed' had formatting changes\"]"
+  },
+  {
+    "file": "28.pr-checker.yml",
+    "rel_path": "single line/28.pr-checker.yml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 102.04,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "29.commit-lint.yml",
+    "rel_path": "single line/29.commit-lint.yml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 184.62,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "3.pr.yaml",
+    "rel_path": "single line/3.pr.yaml",
+    "jobs": 4,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "REJECTED",
+    "category": "Category E",
+    "duration_ms": 454.14,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u274c"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Verification Failed: [\"Byte preservation failed: Step 6 of job 'test' had formatting changes\", \"Byte preservation failed: Step 5 of job 'black-check' had formatting changes\"]"
+  },
+  {
+    "file": "30.ci-pr.yml",
+    "rel_path": "single line/30.ci-pr.yml",
+    "jobs": 4,
+    "expressions": 2,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 1,
+    "outcome": "REJECTED",
+    "category": "Category E",
+    "duration_ms": 563.33,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u274c"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 1
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 1
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 1
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Verification Failed: [\"Byte preservation failed: Step 4 of job 'setup' had formatting changes\"]"
+  },
+  {
+    "file": "31.github_004.yaml",
+    "rel_path": "single line/31.github_004.yaml",
+    "jobs": 1,
+    "expressions": 3,
+    "patched": 0,
+    "skipped": 0,
+    "bailed": 3,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 172.82,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 2
+    },
+    "context_stats": {
+      "PATCHABLE": 0,
+      "SKIP": 0,
+      "BAIL": 3
+    },
+    "bailout_reasons": {
+      "B02": 1,
+      "UNKNOWN_SOURCE": 2
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "32.commitlint.yml",
+    "rel_path": "single line/32.commitlint.yml",
+    "jobs": 1,
+    "expressions": 2,
+    "patched": 2,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 359.83,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 2,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 2,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "33.pr-check.yml",
+    "rel_path": "single line/33.pr-check.yml",
+    "jobs": 3,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "REJECTED",
+    "category": "Category E",
+    "duration_ms": 540.71,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u274c"
+    },
+    "trust_stats": {
+      "TRUSTED": 2,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 2,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Verification Failed: [\"Byte preservation failed: Step 0 of job 'prepare' had formatting changes\"]"
+  },
+  {
+    "file": "34.github.yml",
+    "rel_path": "single line/34.github.yml",
+    "jobs": 2,
+    "expressions": 3,
+    "patched": 1,
+    "skipped": 2,
+    "bailed": 0,
+    "outcome": "REJECTED",
+    "category": "Category E",
+    "duration_ms": 594.51,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u274c"
+    },
+    "trust_stats": {
+      "TRUSTED": 2,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 2,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Verification Failed: [\"Byte preservation failed: Step 1 of job 'setup' had formatting changes\"]"
+  },
+  {
+    "file": "35.check-release-intent.yml",
+    "rel_path": "single line/35.check-release-intent.yml",
+    "jobs": 1,
+    "expressions": 9,
+    "patched": 0,
+    "skipped": 7,
+    "bailed": 2,
+    "outcome": "BAILED",
+    "category": "Category C",
+    "duration_ms": 325.4,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 3,
+      "UNTRUSTED": 5,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 1
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 7,
+      "BAIL": 1
+    },
+    "bailout_reasons": {
+      "UNKNOWN_SOURCE": 1
+    },
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "36.create_releases.yml",
+    "rel_path": "single line/36.create_releases.yml",
+    "jobs": 3,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 922.2,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 4,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 4,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "4.CI.yml",
+    "rel_path": "single line/4.CI.yml",
+    "jobs": 2,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "REJECTED",
+    "category": "Category E",
+    "duration_ms": 429.6,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u274c"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": "Verification Failed: [\"Byte preservation failed: Step 5 of job 'build' had formatting changes\"]"
+  },
+  {
+    "file": "5.vuln.yml",
+    "rel_path": "single line/5.vuln.yml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 95.21,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "6.gobang.yml",
+    "rel_path": "single line/6.gobang.yml",
+    "jobs": 1,
+    "expressions": 4,
+    "patched": 2,
+    "skipped": 2,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 223.63,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 1,
+      "UNTRUSTED": 3,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 2,
+      "SKIP": 2,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "7.brick.yml",
+    "rel_path": "single line/7.brick.yml",
+    "jobs": 1,
+    "expressions": 2,
+    "patched": 2,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 255.16,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 3,
+      "UNTRUSTED": 3,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 1
+    },
+    "context_stats": {
+      "PATCHABLE": 2,
+      "SKIP": 5,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "8.issues.yml",
+    "rel_path": "single line/8.issues.yml",
+    "jobs": 1,
+    "expressions": 3,
+    "patched": 2,
+    "skipped": 1,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 139.31,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 1,
+      "UNTRUSTED": 2,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 2,
+      "SKIP": 1,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  },
+  {
+    "file": "9.beta_release.yml",
+    "rel_path": "single line/9.beta_release.yml",
+    "jobs": 1,
+    "expressions": 1,
+    "patched": 1,
+    "skipped": 0,
+    "bailed": 0,
+    "outcome": "PATCHED",
+    "category": "Category A",
+    "duration_ms": 80.98,
+    "stages": {
+      "Stage1": "\u2705",
+      "Stage2": "\u2705",
+      "Stage3": "\u2705",
+      "Stage4": "\u2705",
+      "Stage5": "\u2705",
+      "Stage6": "\u2705",
+      "Stage7": "\u2705",
+      "Stage8": "\u2705"
+    },
+    "trust_stats": {
+      "TRUSTED": 0,
+      "UNTRUSTED": 1,
+      "AMBIGUOUS": 0,
+      "UNKNOWN": 0
+    },
+    "context_stats": {
+      "PATCHABLE": 1,
+      "SKIP": 0,
+      "BAIL": 0
+    },
+    "bailout_reasons": {},
+    "formatting_drift": {
+      "indentation_changes": 0,
+      "quote_changes": 0,
+      "comment_loss": 0,
+      "whitespace_changes": 0,
+      "key_reordering": 0
+    },
+    "bug_candidate": null
+  }
+]

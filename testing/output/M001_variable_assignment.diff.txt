@@ -1,0 +1,16 @@
+--- C:\CST\testing\inputs\M001_variable_assignment.yml
+
++++ C:\CST\testing\output\M001_variable_assignment.output.yml
+
+@@ -4,6 +4,8 @@
+
+   test:
+     runs-on: ubuntu-latest
+     steps:
+-      - run: |
+-          title="${{ github.event.pull_request.title }}"
++      - env:
++          PULL_REQUEST_TITLE: ${{ github.event.pull_request.title }}
++        run: |
++          title="$PULL_REQUEST_TITLE"
+           echo "$title"

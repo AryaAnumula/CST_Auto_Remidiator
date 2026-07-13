@@ -1,0 +1,9 @@
+name: T007_single_inputs
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          INPUTS_NAME: ${{ github.event.inputs.name }}
+        run: echo "$INPUTS_NAME"

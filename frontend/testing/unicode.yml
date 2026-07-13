@@ -1,0 +1,9 @@
+name: Unicode Workflow 🚀
+on: [push]
+jobs:
+  unicode_job:
+    name: UTF-8 Job 🎉
+    runs-on: ubuntu-latest
+    steps:
+      - name: Unicode step 💖
+        run: echo "Hello World 🌍"

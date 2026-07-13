@@ -1,0 +1,11 @@
+name: M012 Comments
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          # This is a comment
+          echo $ISSUE_TITLE # Inline comment

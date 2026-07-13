@@ -1,0 +1,13 @@
+--- C:\CST\testing\inputs\T006_single_body.yml
+
++++ C:\CST\testing\output\T006_single_body.output.yml
+
+@@ -4,4 +4,6 @@
+
+   test:
+     runs-on: ubuntu-latest
+     steps:
+-      - run: echo "${{ github.event.pull_request.body }}"
++      - env:
++          PULL_REQUEST_BODY: ${{ github.event.pull_request.body }}
++        run: echo "$PULL_REQUEST_BODY"

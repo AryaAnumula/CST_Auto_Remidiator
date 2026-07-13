@@ -1,0 +1,16 @@
+[
+  {
+    "file": "T101_malformed_yaml.yml",
+    "job_id": null,
+    "step": null,
+    "step_id": null,
+    "action": "BAILED",
+    "reason": "PARSE_ERROR",
+    "env_var_added": null,
+    "expression_text": null,
+    "classification": null,
+    "scalar_type": null,
+    "start_offset": null,
+    "end_offset": null
+  }
+]

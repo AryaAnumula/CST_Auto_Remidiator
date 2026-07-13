@@ -1,0 +1,11 @@
+--- C:\CST\testing\inputs\T029_step_override.yml
+
++++ C:\CST\testing\output\T029_step_override.output.yml
+
+@@ -10,4 +10,4 @@
+
+     steps:
+       - env:
+           TITLE: ${{ github.event.pull_request.title }}
+-        run: echo "${{ env.TITLE }}"
++        run: echo "$TITLE"

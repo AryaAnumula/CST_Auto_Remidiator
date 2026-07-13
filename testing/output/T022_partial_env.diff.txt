@@ -1,0 +1,11 @@
+--- C:\CST\testing\inputs\T022_partial_env.yml
+
++++ C:\CST\testing\output\T022_partial_env.output.yml
+
+@@ -6,4 +6,4 @@
+
+     steps:
+       - env:
+           PR_TITLE: ${{ github.event.pull_request.title }}
+-        run: 'echo "Vulnerable: ${{ github.event.pull_request.title }}"'
++        run: 'echo "Vulnerable: $PR_TITLE"'

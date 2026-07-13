@@ -1,0 +1,41 @@
+{
+  "file": "D:\\Cybersec\\internship\\CST_Auto_Remidiator-cst-engine-v2\\fixtures\\clean_passthrough.yml",
+  "decision": "REMEDIATE",
+  "diagnostics": [
+    {
+      "file": "fixtures/clean_passthrough.yml",
+      "job_id": "test",
+      "step": 0,
+      "step_id": null,
+      "action": "PATCHED",
+      "reason": null,
+      "env_var_added": "ISSUE_TITLE",
+      "expression_text": "${{ github.event.issue.title }}",
+      "classification": "UNTRUSTED",
+      "scalar_type": "plain",
+      "start_offset": 22,
+      "end_offset": 53,
+      "startOffset": 160,
+      "endOffset": 191
+    }
+  ],
+  "metrics": {
+    "expression_count": 1,
+    "trusted_count": 0,
+    "untrusted_count": 1,
+    "ambiguous_count": 0,
+    "patched_count": 1,
+    "skipped_count": 0,
+    "bailed_count": 0,
+    "bailout_codes": "",
+    "has_eval_sink": false,
+    "has_subshell": false,
+    "has_heredoc": false,
+    "has_block_scalar": false,
+    "has_already_remediated": false,
+    "steps_affected": 1,
+    "jobs_affected": 1,
+    "scalar_types_seen": "plain",
+    "pipeline_latency_ms": 21.687799991923384
+  }
+}

@@ -1,0 +1,16 @@
+--- C:\CST\testing\inputs\T061_multiple_jobs.yml
+
++++ C:\CST\testing\output\T061_multiple_jobs.output.yml
+
+@@ -4,7 +4,9 @@
+
+   first:
+     runs-on: ubuntu-latest
+     steps:
+-      - run: echo "${{ github.event.issue.title }}"
++      - env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: echo "$ISSUE_TITLE"
+   second:
+     runs-on: ubuntu-latest
+     steps:

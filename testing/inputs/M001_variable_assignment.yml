@@ -1,0 +1,9 @@
+name: M001 Variable Assignment
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          title="${{ github.event.pull_request.title }}"
+          echo "$title"

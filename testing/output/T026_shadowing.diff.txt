@@ -1,0 +1,11 @@
+--- C:\CST\testing\inputs\T026_shadowing.yml
+
++++ C:\CST\testing\output\T026_shadowing.output.yml
+
+@@ -8,4 +8,4 @@
+
+     steps:
+       - env:
+           PR_TITLE: ${{ github.event.pull_request.title }}
+-        run: echo "${{ env.PR_TITLE }}"
++        run: echo "$PR_TITLE"

@@ -1,0 +1,8 @@
+name: Mixed Workflow
+on: [issues]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mixed run
+        run: echo "${{ github.repository }} has issue ${{ github.event.issue.title }}"

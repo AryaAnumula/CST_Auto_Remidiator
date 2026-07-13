@@ -1,0 +1,848 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CST Auto-Remediator API",
+    "description": "Production-grade orchestration API backend for the CST Auto-Remediator. Deterministic parsing, concrete syntax tree manipulation, semantic analysis, transformation, serialization, and verification for GitHub Actions workflows.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Get Service Health",
+        "description": "Returns backend service health status, compiler version, current API version, uptime, and active compiler features.",
+        "operationId": "get_health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/version": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Get Version Info",
+        "description": "Provides versions, supported compiler stages (1-8), supported format extensions, and verification certification capability flags.",
+        "operationId": "get_version_api_v1_version_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyze": {
+      "post": {
+        "tags": [
+          "Compiler"
+        ],
+        "summary": "Analyze Workflow Security",
+        "description": "Analyzes GitHub Actions workflow YAML for security vulnerabilities. Supports both JSON body and multipart file upload.",
+        "operationId": "analyze_workflow_route_api_v1_analyze_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyzeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/remediate": {
+      "post": {
+        "tags": [
+          "Compiler"
+        ],
+        "summary": "Remediate Workflow",
+        "description": "Remediates untrusted command injection expressions in GitHub Actions workflow YAML. Supports both JSON body and multipart file upload.",
+        "operationId": "remediate_workflow_route_api_v1_remediate_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RemediateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/verify": {
+      "post": {
+        "tags": [
+          "Compiler"
+        ],
+        "summary": "Verify Remediation Outcomes",
+        "description": "Compares original and remediated workflow YAML inputs to verify semantic and structural correctness. Supports JSON payload or two uploaded files.",
+        "operationId": "verify_workflow_route_api_v1_verify_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifyResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pipeline": {
+      "post": {
+        "tags": [
+          "Compiler"
+        ],
+        "summary": "Execute Stages 1-8 Pipeline",
+        "description": "Orchestrates the full compilation, security verification, transformation, serialization and certification passes (Stages 1-8). Supports both JSON body and multipart file upload.",
+        "operationId": "pipeline_route_api_v1_pipeline_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PipelineResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalyzeMetrics": {
+        "properties": {
+          "expression_count": {
+            "type": "integer",
+            "title": "Expression Count"
+          },
+          "trusted_count": {
+            "type": "integer",
+            "title": "Trusted Count"
+          },
+          "untrusted_count": {
+            "type": "integer",
+            "title": "Untrusted Count"
+          },
+          "bailout_count": {
+            "type": "integer",
+            "title": "Bailout Count"
+          },
+          "expressionCount": {
+            "type": "integer",
+            "title": "Expressioncount"
+          },
+          "trustedCount": {
+            "type": "integer",
+            "title": "Trustedcount"
+          },
+          "untrustedCount": {
+            "type": "integer",
+            "title": "Untrustedcount"
+          },
+          "bailoutCount": {
+            "type": "integer",
+            "title": "Bailoutcount"
+          }
+        },
+        "type": "object",
+        "required": [
+          "expression_count",
+          "trusted_count",
+          "untrusted_count",
+          "bailout_count",
+          "expressionCount",
+          "trustedCount",
+          "untrustedCount",
+          "bailoutCount"
+        ],
+        "title": "AnalyzeMetrics"
+      },
+      "AnalyzeResponse": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "title": "File"
+          },
+          "decision": {
+            "type": "string",
+            "title": "Decision"
+          },
+          "diagnostics": {
+            "items": {
+              "$ref": "#/components/schemas/DiagnosticEntry"
+            },
+            "type": "array",
+            "title": "Diagnostics"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/AnalyzeMetrics"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file",
+          "decision",
+          "diagnostics",
+          "metrics"
+        ],
+        "title": "AnalyzeResponse"
+      },
+      "CompilerDecision": {
+        "properties": {
+          "syntaxState": {
+            "type": "string",
+            "title": "Syntaxstate"
+          },
+          "analysisState": {
+            "type": "string",
+            "title": "Analysisstate"
+          },
+          "transformationState": {
+            "type": "string",
+            "title": "Transformationstate"
+          },
+          "verificationState": {
+            "type": "string",
+            "title": "Verificationstate"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "syntaxState",
+          "analysisState",
+          "transformationState",
+          "verificationState"
+        ],
+        "title": "CompilerDecision"
+      },
+      "DiagnosticEntry": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "title": "File"
+          },
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "step": {
+            "type": "integer",
+            "title": "Step"
+          },
+          "step_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step Id"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "env_var_added": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Env Var Added"
+          },
+          "expression_text": {
+            "type": "string",
+            "title": "Expression Text"
+          },
+          "classification": {
+            "type": "string",
+            "title": "Classification"
+          },
+          "scalar_type": {
+            "type": "string",
+            "title": "Scalar Type"
+          },
+          "start_offset": {
+            "type": "integer",
+            "title": "Start Offset"
+          },
+          "end_offset": {
+            "type": "integer",
+            "title": "End Offset"
+          },
+          "startOffset": {
+            "type": "integer",
+            "title": "Startoffset"
+          },
+          "endOffset": {
+            "type": "integer",
+            "title": "Endoffset"
+          },
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "column": {
+            "type": "integer",
+            "title": "Column"
+          },
+          "expressionLength": {
+            "type": "integer",
+            "title": "Expressionlength"
+          },
+          "stepIndex": {
+            "type": "integer",
+            "title": "Stepindex"
+          },
+          "jobId": {
+            "type": "string",
+            "title": "Jobid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file",
+          "job_id",
+          "step",
+          "action",
+          "expression_text",
+          "classification",
+          "scalar_type",
+          "start_offset",
+          "end_offset",
+          "startOffset",
+          "endOffset",
+          "line",
+          "column",
+          "expressionLength",
+          "stepIndex",
+          "jobId"
+        ],
+        "title": "DiagnosticEntry"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "healthy"
+          },
+          "compilerVersion": {
+            "type": "string",
+            "title": "Compilerversion"
+          },
+          "apiVersion": {
+            "type": "string",
+            "title": "Apiversion"
+          },
+          "uptimeSeconds": {
+            "type": "integer",
+            "title": "Uptimeseconds"
+          },
+          "stages": {
+            "type": "integer",
+            "title": "Stages",
+            "default": 8
+          },
+          "verificationEnabled": {
+            "type": "boolean",
+            "title": "Verificationenabled",
+            "default": true
+          },
+          "mode": {
+            "type": "string",
+            "title": "Mode",
+            "default": "production"
+          }
+        },
+        "type": "object",
+        "required": [
+          "compilerVersion",
+          "apiVersion",
+          "uptimeSeconds"
+        ],
+        "title": "HealthResponse"
+      },
+      "InvariantResult": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "decision": {
+            "type": "string",
+            "title": "Decision"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "decision"
+        ],
+        "title": "InvariantResult"
+      },
+      "PipelineMetrics": {
+        "properties": {
+          "linesParsed": {
+            "type": "integer",
+            "title": "Linesparsed"
+          },
+          "stepsFound": {
+            "type": "integer",
+            "title": "Stepsfound"
+          },
+          "expressionsFound": {
+            "type": "integer",
+            "title": "Expressionsfound"
+          },
+          "untrustedFound": {
+            "type": "integer",
+            "title": "Untrustedfound"
+          },
+          "mutationsPlanned": {
+            "type": "integer",
+            "title": "Mutationsplanned"
+          },
+          "compilationTimeMs": {
+            "type": "number",
+            "title": "Compilationtimems"
+          },
+          "verificationTimeMs": {
+            "type": "number",
+            "title": "Verificationtimems"
+          }
+        },
+        "type": "object",
+        "required": [
+          "linesParsed",
+          "stepsFound",
+          "expressionsFound",
+          "untrustedFound",
+          "mutationsPlanned",
+          "compilationTimeMs",
+          "verificationTimeMs"
+        ],
+        "title": "PipelineMetrics"
+      },
+      "PipelineResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/StageExecution"
+            },
+            "type": "array",
+            "title": "Stages"
+          },
+          "decision": {
+            "$ref": "#/components/schemas/CompilerDecision"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/PipelineMetrics"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "stages",
+          "decision",
+          "metrics"
+        ],
+        "title": "PipelineResponse"
+      },
+      "RemediateContext": {
+        "properties": {
+          "original_yaml": {
+            "type": "string",
+            "title": "Original Yaml"
+          },
+          "remediated_yaml": {
+            "type": "string",
+            "title": "Remediated Yaml"
+          },
+          "original_cst": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Original Cst"
+          },
+          "remediated_cst": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remediated Cst"
+          }
+        },
+        "type": "object",
+        "required": [
+          "original_yaml",
+          "remediated_yaml"
+        ],
+        "title": "RemediateContext"
+      },
+      "RemediateResponse": {
+        "properties": {
+          "original_yaml": {
+            "type": "string",
+            "title": "Original Yaml"
+          },
+          "remediated_yaml": {
+            "type": "string",
+            "title": "Remediated Yaml"
+          },
+          "report": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Report"
+          },
+          "diff_summary": {
+            "type": "string",
+            "title": "Diff Summary"
+          },
+          "mutation_summary": {
+            "type": "string",
+            "title": "Mutation Summary"
+          },
+          "download_filename": {
+            "type": "string",
+            "title": "Download Filename"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RemediateContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "original_yaml",
+          "remediated_yaml",
+          "report",
+          "diff_summary",
+          "mutation_summary",
+          "download_filename"
+        ],
+        "title": "RemediateResponse"
+      },
+      "StageExecution": {
+        "properties": {
+          "stage": {
+            "type": "integer",
+            "title": "Stage"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "duration_ms": {
+            "type": "number",
+            "title": "Duration Ms"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "logs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Logs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stage",
+          "name",
+          "status",
+          "duration_ms",
+          "logs"
+        ],
+        "title": "StageExecution"
+      },
+      "VerificationFinding": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Path"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "severity",
+          "message"
+        ],
+        "title": "VerificationFinding"
+      },
+      "VerifyResponse": {
+        "properties": {
+          "decision": {
+            "type": "string",
+            "title": "Decision"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/VerificationFinding"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "invariantResults": {
+            "items": {
+              "$ref": "#/components/schemas/InvariantResult"
+            },
+            "type": "array",
+            "title": "Invariantresults"
+          },
+          "stats": {
+            "$ref": "#/components/schemas/VerifyStats"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "compilerVersion": {
+            "type": "string",
+            "title": "Compilerversion"
+          },
+          "verifierVersion": {
+            "type": "string",
+            "title": "Verifierversion"
+          }
+        },
+        "type": "object",
+        "required": [
+          "decision",
+          "findings",
+          "invariantResults",
+          "stats",
+          "summary",
+          "compilerVersion",
+          "verifierVersion"
+        ],
+        "title": "VerifyResponse"
+      },
+      "VerifyStats": {
+        "properties": {
+          "total_invariants_checked": {
+            "type": "integer",
+            "title": "Total Invariants Checked"
+          },
+          "passed_invariants": {
+            "type": "integer",
+            "title": "Passed Invariants"
+          },
+          "failed_invariants": {
+            "type": "integer",
+            "title": "Failed Invariants"
+          },
+          "execution_time_ms": {
+            "type": "number",
+            "title": "Execution Time Ms"
+          },
+          "totalInvariantsChecked": {
+            "type": "integer",
+            "title": "Totalinvariantschecked"
+          },
+          "passedInvariants": {
+            "type": "integer",
+            "title": "Passedinvariants"
+          },
+          "failedInvariants": {
+            "type": "integer",
+            "title": "Failedinvariants"
+          },
+          "executionTimeMs": {
+            "type": "number",
+            "title": "Executiontimems"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_invariants_checked",
+          "passed_invariants",
+          "failed_invariants",
+          "execution_time_ms",
+          "totalInvariantsChecked",
+          "passedInvariants",
+          "failedInvariants",
+          "executionTimeMs"
+        ],
+        "title": "VerifyStats"
+      },
+      "VersionResponse": {
+        "properties": {
+          "compilerVersion": {
+            "type": "string",
+            "title": "Compilerversion"
+          },
+          "apiVersion": {
+            "type": "string",
+            "title": "Apiversion"
+          },
+          "supportedStages": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Supportedstages",
+            "default": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "supportedFormats": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supportedformats",
+            "default": [
+              "yaml"
+            ]
+          },
+          "verification": {
+            "type": "boolean",
+            "title": "Verification",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "compilerVersion",
+          "apiVersion"
+        ],
+        "title": "VersionResponse"
+      }
+    }
+  }
+}

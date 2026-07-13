@@ -1,0 +1,9 @@
+name: T025_step_env
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          MY_VAR: ${{ github.event.pull_request.title }}
+        run: echo "$MY_VAR"

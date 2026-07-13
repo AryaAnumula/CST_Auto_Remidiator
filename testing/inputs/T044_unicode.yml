@@ -1,0 +1,7 @@
+name: T044_unicode_🚀
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: 'echo "Japanese: こんにちは - ${{ github.event.issue.title }}"'

@@ -1,0 +1,7 @@
+name: T008_single_actor
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.actor }}"

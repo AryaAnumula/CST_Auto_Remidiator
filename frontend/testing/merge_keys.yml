@@ -1,0 +1,11 @@
+name: Merge Keys Workflow
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - <<: &step_template
+          name: Template Step
+          run: echo "Hello Template"
+      - <<: *step_template
+        name: Merged Step

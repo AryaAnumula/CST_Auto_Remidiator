@@ -1,0 +1,14 @@
+name: M010 If Elif
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          if [[ "$ISSUE_TITLE" == "bug" ]]; then
+            echo "bug"
+          elif [[ "$ISSUE_TITLE" == "feature" ]]; then
+            echo "feature"
+          fi

@@ -1,0 +1,18 @@
+[
+  {
+    "file": "T008_single_actor.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "BAILED",
+    "reason": "UNKNOWN_SOURCE",
+    "env_var_added": null,
+    "expression_text": "${{ github.actor }}",
+    "classification": "AMBIGUOUS",
+    "scalar_type": "plain",
+    "start_offset": 6,
+    "end_offset": 25,
+    "startOffset": 104,
+    "endOffset": 123
+  }
+]

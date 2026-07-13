@@ -1,0 +1,13 @@
+name: M013 Blank Lines
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          echo "start"
+          echo $ISSUE_TITLE
+          
+          echo "end"

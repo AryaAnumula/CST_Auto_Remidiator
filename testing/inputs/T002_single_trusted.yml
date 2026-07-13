@@ -1,0 +1,7 @@
+name: T002_single_trusted
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.repository }}"

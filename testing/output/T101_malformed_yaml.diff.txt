@@ -1,0 +1,13 @@
+--- C:\CST\testing\inputs\T101_malformed_yaml.yml
+
++++ C:\CST\testing\output\T101_malformed_yaml.output.yml
+
+@@ -1,7 +0,0 @@
+
+-name: T101_malformed_yaml
+-on: push
+-jobs:
+-  test:
+-    runs-on: ubuntu-latest
+-    steps:
+-      - run: "echo "nested quotes without escape""

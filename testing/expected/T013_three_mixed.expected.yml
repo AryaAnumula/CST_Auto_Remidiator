@@ -1,0 +1,7 @@
+name: T013_three_mixed
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.actor }}-${{ github.event.issue.title }}-${{ github.sha }}"

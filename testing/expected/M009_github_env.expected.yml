@@ -1,0 +1,10 @@
+name: M009 GITHUB_ENV
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          PULL_REQUEST_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          echo "title=$PULL_REQUEST_TITLE" >> "$GITHUB_ENV"

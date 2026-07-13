@@ -1,0 +1,15 @@
+graph TD
+    User([User/CI Workflow]) --> Ingest[Ingest & Parse - Stage 1]
+    Ingest --> CST[CST Builder - Stage 2]
+    CST --> Semantic[Semantic Reconstruction - Stage 3]
+    Semantic --> Metadata[Metadata Wrap & Scope resolution - Stage 4]
+    Metadata --> Security[Security & Trust Analyzer - Stage 5]
+    Security --> Planner[Mutation Planner - Stage 6]
+    Planner --> Transformer[CST Transformer - Stage 6]
+    Transformer --> Serializer[CST Serializer - Stage 7]
+    Serializer --> Verifier[Verifier & Stage 8 parities]
+    Verifier --> Output([Secure Parity Output])
+    
+    style Verifier fill:#f9f,stroke:#333,stroke-width:2px
+    style Security fill:#bbf,stroke:#333,stroke-width:2px
+    style Ingest fill:#ff9,stroke:#333,stroke-width:2px

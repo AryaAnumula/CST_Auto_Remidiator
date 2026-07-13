@@ -1,0 +1,17 @@
+sequenceDiagram
+    autonumber
+    participant W as GHA YAML
+    participant C as Compiler Core
+    participant M as CST/Semantic
+    participant V as Verifier
+    
+    W->>C: Read raw text bytes
+    C->>M: Parse & Build YamlDocument CST
+    M->>C: Resolve positioning & scopes
+    C->>C: Analyze trust registry mapping
+    C->>M: Mutate matching steps env block
+    M->>C: Serialize modified CST tree
+    C->>V: Pass VerificationContext
+    V->>V: Execute Invariant & Parity passes
+    V-->>C: Decides (PASS / FAIL / WARN)
+    C-->>W: Atomic writeback safe YAML

@@ -1,0 +1,18 @@
+[
+  {
+    "file": "T030_circular_env.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "BAILED",
+    "reason": "UNKNOWN_SOURCE",
+    "env_var_added": null,
+    "expression_text": "${{ env.A }}",
+    "classification": "AMBIGUOUS",
+    "scalar_type": "plain",
+    "start_offset": 6,
+    "end_offset": 18,
+    "startOffset": 169,
+    "endOffset": 181
+  }
+]

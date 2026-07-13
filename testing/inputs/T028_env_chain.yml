@@ -1,0 +1,10 @@
+name: T028_env_chain
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          VAL1: ${{ github.event.pull_request.title }}
+          VAL2: ${{ env.VAL1 }}
+        run: echo "${{ env.VAL2 }}"

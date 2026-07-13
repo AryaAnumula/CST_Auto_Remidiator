@@ -1,0 +1,18 @@
+[
+  {
+    "file": "T002_single_trusted.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "SKIPPED",
+    "reason": "TRUSTED",
+    "env_var_added": null,
+    "expression_text": "${{ github.repository }}",
+    "classification": "TRUSTED",
+    "scalar_type": "plain",
+    "start_offset": 6,
+    "end_offset": 30,
+    "startOffset": 106,
+    "endOffset": 130
+  }
+]

@@ -1,0 +1,15 @@
+--- C:\CST\testing\inputs\M018_crlf_bailout.yml
+
++++ C:\CST\testing\output\M018_crlf_bailout.output.yml
+
+@@ -4,5 +4,7 @@
+
+   test:
+     runs-on: ubuntu-latest
+     steps:
+-      - run: |
+-          echo ${{ github.event.issue.title }}
++      - env:
++          ISSUE_TITLE: ${{ github.event.issue.title }}
++        run: |
++          echo $ISSUE_TITLE

@@ -1,0 +1,8 @@
+name: M017 Eval Bailout
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          eval "${{ github.event.issue.title }}"

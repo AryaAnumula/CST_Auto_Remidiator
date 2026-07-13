@@ -1,0 +1,8 @@
+name: Untrusted Workflow
+on: [issues]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Untrusted run
+        run: echo "Issue body: ${{ github.event.issue.body }}"

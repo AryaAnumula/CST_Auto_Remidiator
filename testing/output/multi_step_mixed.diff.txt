@@ -1,0 +1,23 @@
+--- C:\CST\testing\inputs\multi_step_mixed.yml
+
++++ C:\CST\testing\output\multi_step_mixed.output.yml
+
+@@ -15,11 +15,15 @@
+
+         run: 'echo "PR title: $PR_TITLE"'
+ 
+       - name: Vulnerable comment body
+-        run: 'echo "Body says: ${{ github.event.pull_request.body }}"'
++        env:
++          PULL_REQUEST_BODY: ${{ github.event.pull_request.body }}
++        run: 'echo "Body says: $PULL_REQUEST_BODY"'
+ 
+       - name: Block scalar audit only
++        env:
++          PULL_REQUEST_TITLE: ${{ github.event.pull_request.title }}
+         run: |
+-          echo "Still vulnerable in block: ${{ github.event.pull_request.title }}"
++          echo "Still vulnerable in block: $PULL_REQUEST_TITLE"
+ 
+       - name: Eval sink step
+         run: eval "echo ${{ github.event.pull_request.title }}"

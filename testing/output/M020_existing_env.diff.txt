@@ -1,0 +1,11 @@
+--- C:\CST\testing\inputs\M020_existing_env.yml
+
++++ C:\CST\testing\output\M020_existing_env.output.yml
+
+@@ -7,4 +7,4 @@
+
+       - env:
+           ISSUE_TITLE: ${{ github.event.issue.title }}
+         run: |
+-          echo "Issue: ${{ github.event.issue.title }}"
++          echo "Issue: $ISSUE_TITLE"

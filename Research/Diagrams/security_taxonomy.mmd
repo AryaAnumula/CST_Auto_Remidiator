@@ -1,0 +1,14 @@
+graph TD
+    Expr[GitHub Actions Expressions] --> Trusted[Trusted Contexts]
+    Expr --> Untrusted[Untrusted Contexts]
+    Expr --> Ambiguous[Ambiguous/Mixed]
+    
+    Trusted --> Skip[Skip Remediation]
+    Ambiguous --> Skip
+    
+    Untrusted --> Decision{Bailout check?}
+    Decision -->|Yes| Bailed[Graceful Bailout]
+    Decision -->|No| Patchable[Patchable/Substitute]
+    
+    Patchable --> Environment[Move to step-env mapping]
+    Bailed --> Log[Log as Security Warning]

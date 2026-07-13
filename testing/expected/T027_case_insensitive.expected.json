@@ -1,0 +1,18 @@
+[
+  {
+    "file": "T027_case_insensitive.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "PATCHED",
+    "reason": null,
+    "env_var_added": "PR_TITLE",
+    "expression_text": "${{ env.pr_title }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "plain",
+    "start_offset": 6,
+    "end_offset": 25,
+    "startOffset": 180,
+    "endOffset": 199
+  }
+]

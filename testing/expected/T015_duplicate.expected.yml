@@ -1,0 +1,9 @@
+name: T015_duplicate
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: echo "$ISSUE_TITLE-$ISSUE_TITLE"

@@ -1,0 +1,30 @@
+[
+  {
+    "file": "testing/inputs/M002_multiple_expressions.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "PATCHED",
+    "reason": null,
+    "env_var_added": "HEAD_REF",
+    "expression_text": "${{ github.head_ref }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "block",
+    "start_offset": 5,
+    "end_offset": 27
+  },
+  {
+    "file": "testing/inputs/M002_multiple_expressions.yml",
+    "job_id": "test",
+    "step": 0,
+    "step_id": null,
+    "action": "PATCHED",
+    "reason": null,
+    "env_var_added": "BASE_REF",
+    "expression_text": "${{ github.base_ref }}",
+    "classification": "UNTRUSTED",
+    "scalar_type": "block",
+    "start_offset": 35,
+    "end_offset": 57
+  }
+]

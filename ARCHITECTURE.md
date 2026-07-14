@@ -1,6 +1,6 @@
 # CST Auto-Remediator — Full Architecture & Process Document
 
-> **Version 2 (cst-engine-v2)**  
+> **Version 2 (cst-engine-v3)**  
 > A deterministic, CST-based security remediation system for GitHub Actions command injection.
 
 ---
@@ -76,7 +76,7 @@ flowchart LR
 ## 3. Repository Map
 
 ```
-CST_Auto_Remidiator-cst-engine-v2/
+CST_Auto_Remidiator-cst-engine-v3/
 |
 +-- src/cst_auto_remediator/        <- Core compiler package (Stages 1-8)
 |   +-- yaml_cst/                   <- Stage 1+2: YAML parser -> CST nodes

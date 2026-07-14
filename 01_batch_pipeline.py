@@ -127,6 +127,26 @@ def make_csv_row(
         stage8_latency = stats.get("execution_time_ms", 0.0)
         total_latency = pipeline_latency + stage8_latency
         
+        headline_passes = verification_report.get("headline_passes", {})
+        advisory_passes = verification_report.get("advisory_passes", {})
+        
+        syntax = headline_passes.get("syntax_pass", {})
+        semantic = headline_passes.get("semantic_pass", {})
+        security = headline_passes.get("security_pass", {})
+        env_binding = headline_passes.get("env_binding_pass", {})
+        mutation = headline_passes.get("mutation_boundary_pass", {})
+        
+        actionlint = advisory_passes.get("actionlint_pass", {})
+        
+        warning_count = 0
+        if verification_report.get("decision") == "PASS_WITH_WARNINGS":
+            warning_count = len(env_binding.get("warnings", [])) + len(mutation.get("warnings", []))
+
+        failure_reasons = []
+        for p in [syntax, semantic, security, env_binding, mutation]:
+            if p.get("failure_reasons"):
+                failure_reasons.extend(p["failure_reasons"])
+                
         return [
             row_number,
             query_expression,
@@ -159,7 +179,16 @@ def make_csv_row(
             pipeline_latency,
             stage8_latency,
             total_latency,
-            pipeline_error
+            pipeline_error,
+            syntax.get("status", "NOT_RUN"),
+            semantic.get("status", "NOT_RUN"),
+            security.get("status", "NOT_RUN"),
+            env_binding.get("status", "NOT_RUN"),
+            mutation.get("status", "NOT_RUN"),
+            ";".join(mutation.get("failure_reasons", [])),
+            actionlint.get("status", "NOT_RUN"),
+            actionlint.get("actionlint_exit_code", ""),
+            actionlint.get("actionlint_runtime_ms", 0.0)
         ]
     else:
         return [
@@ -171,8 +200,9 @@ def make_csv_row(
             sha256,
             file_size_bytes,
             triage_class,
-            "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
-            pipeline_error
+            "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
+            pipeline_error,
+            "", "", "", "", "", "", "", "", ""
         ]
 
 
@@ -192,6 +222,7 @@ def main():
     parser.add_argument("--cli-path", required=True, help="Absolute path to cli.py")
     parser.add_argument("--out-dir", required=True, help="Directory for all outputs")
     parser.add_argument("--no-verify", action="store_true", help="Skip Stage 8 verification")
+    parser.add_argument("--strict-actionlint", action="store_true", help="Make actionlint failure fatal")
     parser.add_argument("--sleep", type=float, default=0.3, help="Sleep between GitHub API calls")
     parser.add_argument("--start", type=int, default=0, help="Resume from this row index (0-based)")
     parser.add_argument("--limit", type=int, default=None, help="Stop processing after that many rows")
@@ -241,7 +272,10 @@ def main():
         "has_eval_sink", "has_subshell", "has_heredoc", "has_block_scalar",
         "has_already_remediated", "steps_affected", "jobs_affected",
         "scalar_types_seen", "stage8_decision", "stage8_passed", "stage8_failed",
-        "pipeline_latency_ms", "stage8_latency_ms", "total_latency_ms", "pipeline_error"
+        "pipeline_latency_ms", "stage8_latency_ms", "total_latency_ms", "pipeline_error",
+        "verify_syntax_status", "verify_semantic_status", "verify_security_status", "verify_env_binding_status",
+        "verify_mutation_boundary_status", "verify_mutation_boundary_failure_reasons",
+        "verify_actionlint_status", "verify_actionlint_exit_code", "verify_actionlint_runtime_ms"
     ]
     if not results_csv_path.exists():
         try:
@@ -363,6 +397,8 @@ def main():
             ]
             if args.no_verify:
                 cmd.append("--no-verify")
+            if args.strict_actionlint:
+                cmd.append("--strict-actionlint")
                 
             cli_res = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
             

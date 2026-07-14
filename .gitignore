@@ -15,9 +15,26 @@ venv/
 
 # Logs
 *.log
+errors.log
 
 # Temporary outputs
 *.out.txt
+run_logs/
+out/
+per_file_results.csv
+analysis_report.json
+verification_report.json
+
+# Reports and Batches
+batch_results/
+_cleanup_report/
+_cleanup_quarantine/
+
+# Scratch Scripts
+build_inventory.py
+cleanup_script.py
+summarize_failures.py
+dummy.yml
 
 # OS files
 .DS_Store

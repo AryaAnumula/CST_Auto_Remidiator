@@ -30,12 +30,12 @@ def test_stage8_certification_success() -> None:
     verification_report = verify_output(context)
 
     # Assert PASS decision
-    assert verification_report.decision in (VerificationDecision.PASS, VerificationDecision.WARNING)
+    assert verification_report.decision in (VerificationDecision.PASS, VerificationDecision.WARNING, VerificationDecision.PASS_WITH_WARNINGS)
     assert verification_report.stats.failed_invariants == 0
 
     # Assert invariant results details
     for res in verification_report.invariant_results:
-        assert res.decision in (VerificationDecision.PASS, VerificationDecision.WARNING)
+        assert res.decision in (VerificationDecision.PASS, VerificationDecision.WARNING, VerificationDecision.PASS_WITH_WARNINGS)
 
 
 def test_stage8_fail_syntax_validation() -> None:

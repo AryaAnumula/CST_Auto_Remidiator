@@ -11,6 +11,9 @@ import traceback
 import argparse
 from pathlib import Path
 
+# Add src to sys.path to allow imports without pip install
+sys.path.insert(0, str(Path(__file__).parent / "src"))
+
 # 1. Early check for --quiet flag to suppress all output, including import errors
 is_quiet = "--quiet" in sys.argv
 
@@ -104,7 +107,7 @@ def serialize_verification_report(report):
         "stats": stats,
     }
     
-    for attr in ("summary", "compiler_version", "verifier_version", "timestamp", "block_scalar_metrics"):
+    for attr in ("summary", "compiler_version", "verifier_version", "timestamp", "block_scalar_metrics", "headline_passes", "advisory_passes"):
         if hasattr(report, attr):
             out[attr] = getattr(report, attr)
             
@@ -118,6 +121,7 @@ def main():
     parser.add_argument("--no-verify", action="store_true", help="Skip Stage 8 verification")
     parser.add_argument("--json-only", action="store_true", help="Do not write the patched YAML file")
     parser.add_argument("--quiet", action="store_true", help="Suppress all terminal output")
+    parser.add_argument("--strict-actionlint", action="store_true", help="Make actionlint failure fatal")
 
     args = parser.parse_args()
 
@@ -322,7 +326,7 @@ def main():
         }
     else:
         try:
-            report_obj = verify_output(context)
+            report_obj = verify_output(context, strict_actionlint=args.strict_actionlint)
             verification_report_data = serialize_verification_report(report_obj)
         except Exception as e:
             tb_str = traceback.format_exc()

@@ -12,6 +12,7 @@ from cst_auto_remediator.yaml_cst.nodes import YamlDocument
 
 class VerificationDecision(Enum):
     PASS = "PASS"
+    PASS_WITH_WARNINGS = "PASS_WITH_WARNINGS"
     FAIL = "FAIL"
     WARNING = "WARNING"
     SKIP = "SKIP"
@@ -42,6 +43,7 @@ class VerificationContext:
     remediated_semantic: Any = None
     original_metadata: Any = None
     remediated_metadata: Any = None
+    remediation_manifest: list[dict[str, Any]] | None = None
 
 
 @dataclass(frozen=True)
@@ -80,3 +82,5 @@ class VerificationReport:
     verifier_version: str = "1.0.0"
     timestamp: str = ""
     block_scalar_metrics: dict[str, int] = field(default_factory=dict)
+    headline_passes: dict[str, Any] = field(default_factory=dict)
+    advisory_passes: dict[str, Any] = field(default_factory=dict)

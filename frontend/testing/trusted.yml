@@ -1,8 +1,0 @@
-name: Trusted Workflow
-on: [push]
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Trusted run
-        run: echo "Repository is ${{ github.repository }} and run ID is ${{ github.run_id }}"

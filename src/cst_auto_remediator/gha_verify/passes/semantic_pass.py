@@ -293,8 +293,11 @@ class SemanticPass:
                         )
                         continue
 
-                    # Extract expression sites from original run command
-                    sites = os.run_command.expression_sites if os.run_command else []
+                    # Extract expression sites from normalized original run command
+                    sites = []
+                    if run_orig:
+                        from cst_auto_remediator.gha_semantic.scanner import extract_expression_sites
+                        sites = extract_expression_sites(YamlScalar(value=run_orig))
                     
                     # Track which added env variables are actually used in run command replacement
                     used_vars = set()

@@ -18,7 +18,7 @@ from cst_auto_remediator.gha_transform.serializer import serialize_document
 from cst_auto_remediator.gha_verify.verify import verify_output, VerificationContext, VerificationDecision
 
 
-def run_pipeline(content: bytes) -> tuple[bytes, bytes, Any, Any, Any, Any, Any]:
+def run_pipeline(content: bytes) -> tuple[bytes, bytes, Any, Any, Any, Any, Any, Any]:
     """Helper to run Stage 1-7 and return execution results and CST trees."""
     # Pass 1
     doc, meta = parse_yaml(content)
@@ -40,7 +40,34 @@ def run_pipeline(content: bytes) -> tuple[bytes, bytes, Any, Any, Any, Any, Any]
     transform_res2 = CSTTransformer().transform(plan2)
     output_b = serialize_document(transform_res2.cst, doc2, cst2, output_a.decode("utf-8"))
 
-    return output_a, output_b, doc, cst, transform_res.cst, semantic, meta
+    remediation_manifest = []
+    for mutation in transform_res.applied_step_mutations:
+        job_id = mutation.job_id
+        step_idx = mutation.step_index
+        orig_run = ""
+        if semantic.workflow and job_id in semantic.workflow.jobs:
+            s = semantic.workflow.jobs[job_id].steps
+            if step_idx < len(s) and s[step_idx].run_command:
+                orig_run = str(s[step_idx].run_command.command.value) if hasattr(s[step_idx].run_command.command, 'value') else str(s[step_idx].run_command.command)
+        
+        patched_run = ""
+        if job_id in semantic2.workflow.jobs:
+            s = semantic2.workflow.jobs[job_id].steps
+            if step_idx < len(s) and s[step_idx].run_command:
+                patched_run = str(s[step_idx].run_command.command.value) if hasattr(s[step_idx].run_command.command, 'value') else str(s[step_idx].run_command.command)
+
+        for replacement in mutation.replacements:
+            remediation_manifest.append({
+                "job_id": job_id,
+                "step_index": step_idx,
+                "expression_text": replacement.original_text,
+                "env_var_name": replacement.env_var_name,
+                "original_run": orig_run,
+                "patched_run": patched_run,
+                "env_scope": "step"
+            })
+    
+    return output_a, output_b, doc, cst, transform_res.cst, semantic, meta, remediation_manifest
 
 
 def test_block_scalar_variants() -> None:
@@ -137,7 +164,7 @@ def test_block_scalar_variants() -> None:
     }
 
     for name, content in variants.items():
-        out_a, out_b, doc_orig, cst_orig, rem_cst_transform, semantic_orig, meta_orig = run_pipeline(content)
+        out_a, out_b, doc_orig, cst_orig, rem_cst_transform, semantic_orig, meta_orig, applied_mutations = run_pipeline(content)
 
         # 1. Idempotency Check: Output A must be identical to Output B
         assert out_a == out_b, f"Idempotency failed for {name}"
@@ -185,9 +212,9 @@ def test_block_scalar_variants() -> None:
             remediated_cst=rem_cst_transform,
             original_ruamel=doc_orig,
             remediated_ruamel=doc_rem,
-            original_semantic=semantic_orig,
             remediated_semantic=semantic_rem,
-            original_metadata=meta_orig
+            original_metadata=meta_orig,
+            remediation_manifest=applied_mutations
         )
         report = verify_output(context)
         assert report.decision != VerificationDecision.FAIL, f"Verification failed for {name}: {report.summary}"

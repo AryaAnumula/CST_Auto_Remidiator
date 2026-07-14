@@ -19,27 +19,46 @@ from cst_auto_remediator.gha_verify.passes.semantic_pass import SemanticPass
 from cst_auto_remediator.gha_verify.passes.format_pass import FormatPass
 from cst_auto_remediator.gha_verify.passes.security_pass import SecurityPass
 from cst_auto_remediator.gha_verify.passes.invariant_pass import InvariantPass
+from cst_auto_remediator.gha_verify.passes.env_binding_pass import EnvBindingPass
+from cst_auto_remediator.gha_verify.passes.mutation_boundary_pass import MutationBoundaryPass
+from cst_auto_remediator.gha_verify.passes.actionlint_pass import ActionlintPass
 
 
-def verify_output(context: VerificationContext) -> VerificationReport:
+def verify_output(context: VerificationContext, strict_actionlint: bool = False) -> VerificationReport:
     """
-    Execute Pass 1 to Pass 5 post-remediation checks and produce a Certification Report.
+    Execute 5-stage post-remediation checks and produce a Certification Report.
     """
     start_time = time.perf_counter()
 
     findings = []
     invariant_results = []
 
-    # Instantiate and run passes
-    passes = [
-        SyntaxPass(),
-        SemanticPass(),
-        FormatPass(),
-        SecurityPass(),
-        InvariantPass(),
+    # Instantiate headline passes
+    syntax = SyntaxPass()
+    semantic = SemanticPass()
+    security = SecurityPass()
+    env_binding = EnvBindingPass()
+    mutation = MutationBoundaryPass()
+
+    # Instantiate internal/invariant passes
+    format_pass = FormatPass()
+    invariant = InvariantPass()
+    
+    # Instantiate advisory passes
+    actionlint = ActionlintPass(strict=strict_actionlint)
+
+    all_passes = [
+        syntax,
+        semantic,
+        format_pass,
+        security,
+        invariant,
+        env_binding,
+        mutation,
+        actionlint
     ]
 
-    for p in passes:
+    for p in all_passes:
         try:
             p.run(context, findings, invariant_results)
         except Exception as e:
@@ -53,14 +72,45 @@ def verify_output(context: VerificationContext) -> VerificationReport:
                 )
             )
 
+    headline_passes = {
+        "syntax_pass": getattr(syntax, "pass_metrics", {"status": "NOT_RUN"}),
+        "semantic_pass": getattr(semantic, "pass_metrics", {"status": "NOT_RUN"}),
+        "security_pass": getattr(security, "pass_metrics", {"status": "NOT_RUN"}),
+        "env_binding_pass": getattr(env_binding, "pass_metrics", {"status": "NOT_RUN"}),
+        "mutation_boundary_pass": getattr(mutation, "pass_metrics", {"status": "NOT_RUN"}),
+    }
+    
+    advisory_passes = {
+        "actionlint_pass": getattr(actionlint, "pass_metrics", {"status": "NOT_RUN"})
+    }
+
     # Determine overall decision
+    req_passes = ["syntax_pass", "semantic_pass", "security_pass", "env_binding_pass", "mutation_boundary_pass"]
     has_fail = any(f.severity == VerificationDecision.FAIL for f in findings)
+    
+    for r in req_passes:
+        if headline_passes.get(r, {}).get("status") == "FAIL":
+            has_fail = True
+            break
+            
+    if strict_actionlint and advisory_passes["actionlint_pass"].get("status") == "FAIL":
+        has_fail = True
+
     has_warn = any(f.severity == VerificationDecision.WARNING for f in findings)
+    for r in req_passes:
+        if headline_passes.get(r, {}).get("status") == "PASS_WITH_WARNINGS":
+            has_warn = True
+            break
+            
+    # Also check if any headline passes had warnings listed
+    for r in req_passes:
+        if len(headline_passes.get(r, {}).get("warnings", [])) > 0:
+            has_warn = True
 
     if has_fail:
         decision = VerificationDecision.FAIL
     elif has_warn:
-        decision = VerificationDecision.WARNING
+        decision = VerificationDecision.PASS_WITH_WARNINGS
     else:
         decision = VerificationDecision.PASS
 
@@ -93,10 +143,7 @@ def verify_output(context: VerificationContext) -> VerificationReport:
         f"Total findings: {len(findings)}."
     )
 
-    block_scalar_metrics = {}
-    for p in passes:
-        if p.__class__.__name__ == "FormatPass":
-            block_scalar_metrics = getattr(p, "block_scalar_metrics", {})
+    block_scalar_metrics = getattr(format_pass, "block_scalar_metrics", {})
 
     return VerificationReport(
         decision=decision,
@@ -108,4 +155,6 @@ def verify_output(context: VerificationContext) -> VerificationReport:
         verifier_version="1.0.0",
         timestamp=datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         block_scalar_metrics=block_scalar_metrics,
+        headline_passes=headline_passes,
+        advisory_passes=advisory_passes,
     )

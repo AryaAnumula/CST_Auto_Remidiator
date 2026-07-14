@@ -34,4 +34,4 @@ jobs:
     assert context is not None
     from cst_auto_remediator.gha_verify import verify_output
     verify_res = verify_output(context)
-    assert verify_res.decision == VerificationDecision.PASS
+    assert verify_res.decision in (VerificationDecision.PASS, VerificationDecision.PASS_WITH_WARNINGS)

@@ -454,6 +454,34 @@ def remediate_file(
             rem_doc = document
             rem_semantic = None
 
+        remediation_manifest = []
+        if rem_semantic is not None and rem_semantic.workflow is not None:
+            for mutation in transform_res.applied_step_mutations:
+                job_id = mutation.job_id
+                step_idx = mutation.step_index
+                orig_run = ""
+                if semantic.workflow and job_id in semantic.workflow.jobs:
+                    s = semantic.workflow.jobs[job_id].steps
+                    if step_idx < len(s) and s[step_idx].run_command:
+                        orig_run = s[step_idx].run_command.command.value if hasattr(s[step_idx].run_command.command, 'value') else str(s[step_idx].run_command.command)
+                
+                patched_run = ""
+                if job_id in rem_semantic.workflow.jobs:
+                    s = rem_semantic.workflow.jobs[job_id].steps
+                    if step_idx < len(s) and s[step_idx].run_command:
+                        patched_run = s[step_idx].run_command.command.value if hasattr(s[step_idx].run_command.command, 'value') else str(s[step_idx].run_command.command)
+
+                for replacement in mutation.replacements:
+                    remediation_manifest.append({
+                        "job_id": job_id,
+                        "step_index": step_idx,
+                        "expression_text": replacement.original_text,
+                        "env_var_name": replacement.env_var_name,
+                        "original_run": orig_run,
+                        "patched_run": patched_run,
+                        "env_scope": "step"
+                    })
+
         from cst_auto_remediator.gha_verify.report import VerificationContext
         context = VerificationContext(
             original_yaml=original_text,
@@ -465,6 +493,7 @@ def remediate_file(
             original_semantic=semantic,
             remediated_semantic=rem_semantic,
             original_metadata=metadata,
+            remediation_manifest=remediation_manifest,
         )
         return output_text, report_entries, context
 

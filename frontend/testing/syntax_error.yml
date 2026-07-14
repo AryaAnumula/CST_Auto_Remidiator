@@ -1,8 +1,0 @@
-name: Syntax Error Workflow
-on: [push]
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Unclosed brace syntax error
-        run: echo "${{ github.repository"
